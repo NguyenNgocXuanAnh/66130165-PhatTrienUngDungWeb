@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "s9wdUqxbLlY=",
+  "dgSpecHash": "No/e5EofWpw=",
   "success": true,
-  "projectFilePath": "E:\\BAITAP\\PHATTRIENUNGDUNGWEB\\NguyenNgocXuanAnh66130165\\WebApp\\WebQLBH\\WebQLBH.csproj",
+  "projectFilePath": "E:\\BAITAP\\66130165-PhatTrienUngDungWeb\\WebApp\\WebQLBH\\WebQLBH.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Admin\\.nuget\\packages\\azure.core\\1.41.0\\azure.core.1.41.0.nupkg.sha512",
     "C:\\Users\\Admin\\.nuget\\packages\\azure.identity\\1.12.1\\azure.identity.1.12.1.nupkg.sha512",

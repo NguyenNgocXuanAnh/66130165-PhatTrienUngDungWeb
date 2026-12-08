@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "E:\\BAITAP\\PHATTRIENUNGDUNGWEB\\NguyenNgocXuanAnh66130165\\WebApp\\WebQLBH\\WebQLBH.csproj": {}
+    "E:\\BAITAP\\66130165-PhatTrienUngDungWeb\\WebApp\\WebQLBH\\WebQLBH.csproj": {}
   },
   "projects": {
-    "E:\\BAITAP\\PHATTRIENUNGDUNGWEB\\NguyenNgocXuanAnh66130165\\WebApp\\WebQLBH\\WebQLBH.csproj": {
+    "E:\\BAITAP\\66130165-PhatTrienUngDungWeb\\WebApp\\WebQLBH\\WebQLBH.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "E:\\BAITAP\\PHATTRIENUNGDUNGWEB\\NguyenNgocXuanAnh66130165\\WebApp\\WebQLBH\\WebQLBH.csproj",
+        "projectUniqueName": "E:\\BAITAP\\66130165-PhatTrienUngDungWeb\\WebApp\\WebQLBH\\WebQLBH.csproj",
         "projectName": "WebQLBH",
-        "projectPath": "E:\\BAITAP\\PHATTRIENUNGDUNGWEB\\NguyenNgocXuanAnh66130165\\WebApp\\WebQLBH\\WebQLBH.csproj",
+        "projectPath": "E:\\BAITAP\\66130165-PhatTrienUngDungWeb\\WebApp\\WebQLBH\\WebQLBH.csproj",
         "packagesPath": "C:\\Users\\Admin\\.nuget\\packages\\",
-        "outputPath": "E:\\BAITAP\\PHATTRIENUNGDUNGWEB\\NguyenNgocXuanAnh66130165\\WebApp\\WebQLBH\\obj\\",
+        "outputPath": "E:\\BAITAP\\66130165-PhatTrienUngDungWeb\\WebApp\\WebQLBH\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
