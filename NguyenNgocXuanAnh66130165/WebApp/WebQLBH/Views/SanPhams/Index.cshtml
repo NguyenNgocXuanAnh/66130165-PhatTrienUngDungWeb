@@ -1,0 +1,73 @@
+@model IEnumerable<WebQLBH.Models.SanPham>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.TenSP)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DonGia)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AnhSP)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.MoTaTT)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ThongTinCT)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DonViTinh)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.LoaiSP)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.TenSP)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.DonGia)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.AnhSP)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.MoTaTT)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.ThongTinCT)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.DonViTinh.TenDVT)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.LoaiSP.TenLSP)
+            </td>
+            <td>
+            </td>
+            <td>
+                @Html.ActionLink("Edit", "Edit", new { MaSP = item.MaSP }) |
+                @Html.ActionLink("Details", "Details", new { MaSP = item.MaSP }) |
+                @Html.ActionLink("Delete", "Delete", new { MaSP = item.MaSP })
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

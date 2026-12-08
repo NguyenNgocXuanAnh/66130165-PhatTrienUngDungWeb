@@ -1,0 +1,71 @@
+@model IEnumerable<WebQLBH.Models.NhanVien>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.HoNV)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TenNV)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DienThoai)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Email)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TenDN)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.AnhNV)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PhongBan)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.HoNV)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.TenNV)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.DienThoai)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Email)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.TenDN)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.AnhNV)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.PhongBan.TenPB)
+            </td>
+            <td>
+                @Html.ActionLink("Edit", "Edit", new { MaNV = item.MaNV }) |
+                @Html.ActionLink("Details", "Details", new { MaNV = item.MaNV }) |
+                @Html.ActionLink("Delete", "Delete", new { MaNV = item.MaNV })
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

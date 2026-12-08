@@ -1,0 +1,272 @@
+is_global = true
+build_property.TargetFramework = net8.0
+build_property.TargetFrameworkIdentifier = .NETCoreApp
+build_property.TargetFrameworkVersion = v8.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property.EntryPointFilePath = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = WebQLBH
+build_property.RootNamespace = WebQLBH
+build_property.ProjectDir = E:\BAITAP\PHATTRIENUNGDUNGWEB\NguyenNgocXuanAnh66130165\WebApp\WebQLBH\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 8.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = E:\BAITAP\PHATTRIENUNGDUNGWEB\NguyenNgocXuanAnh66130165\WebApp\WebQLBH
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 8.0
+build_property.EnableCodeStyleSeverity = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/DonViTinhs/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRG9uVmlUaW5oc1xDcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/DonViTinhs/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRG9uVmlUaW5oc1xEZWxldGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/DonViTinhs/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRG9uVmlUaW5oc1xEZXRhaWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/DonViTinhs/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRG9uVmlUaW5oc1xFZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/DonViTinhs/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRG9uVmlUaW5oc1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/Home/Privacy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/LoaiSPs/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTG9haVNQc1xDcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/LoaiSPs/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTG9haVNQc1xEZWxldGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/LoaiSPs/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTG9haVNQc1xEZXRhaWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/LoaiSPs/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTG9haVNQc1xFZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/LoaiSPs/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTG9haVNQc1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/NhaCCs/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTmhhQ0NzXENyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/NhaCCs/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTmhhQ0NzXERlbGV0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/NhaCCs/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTmhhQ0NzXERldGFpbHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/NhaCCs/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTmhhQ0NzXEVkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/NhaCCs/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTmhhQ0NzXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/NhanViens/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTmhhblZpZW5zXENyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/NhanViens/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTmhhblZpZW5zXERlbGV0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/NhanViens/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTmhhblZpZW5zXERldGFpbHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/NhanViens/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTmhhblZpZW5zXEVkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/NhanViens/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTmhhblZpZW5zXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/NhomSPs/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTmhvbVNQc1xDcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/NhomSPs/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTmhvbVNQc1xEZWxldGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/NhomSPs/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTmhvbVNQc1xEZXRhaWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/NhomSPs/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTmhvbVNQc1xFZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/NhomSPs/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTmhvbVNQc1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/PhanQuyens/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGhhblF1eWVuc1xDcmVhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/PhanQuyens/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGhhblF1eWVuc1xEZWxldGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/PhanQuyens/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGhhblF1eWVuc1xEZXRhaWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/PhanQuyens/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGhhblF1eWVuc1xFZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/PhanQuyens/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGhhblF1eWVuc1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/PhongBans/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGhvbmdCYW5zXENyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/PhongBans/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGhvbmdCYW5zXERlbGV0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/PhongBans/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGhvbmdCYW5zXERldGFpbHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/PhongBans/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGhvbmdCYW5zXEVkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/PhongBans/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGhvbmdCYW5zXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/Quyens/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUXV5ZW5zXENyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/Quyens/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUXV5ZW5zXERlbGV0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/Quyens/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUXV5ZW5zXERldGFpbHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/Quyens/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUXV5ZW5zXEVkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/Quyens/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUXV5ZW5zXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/SanPhams/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2FuUGhhbXNcQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/SanPhams/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2FuUGhhbXNcRGVsZXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/SanPhams/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2FuUGhhbXNcRGV0YWlscy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/SanPhams/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2FuUGhhbXNcRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/SanPhams/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2FuUGhhbXNcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/Shared/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/Tinhs/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGluaHNcQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/Tinhs/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGluaHNcRGVsZXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/Tinhs/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGluaHNcRGV0YWlscy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/Tinhs/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGluaHNcRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/Tinhs/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGluaHNcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/XaPhuongs/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcWGFQaHVvbmdzXENyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/XaPhuongs/Delete.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcWGFQaHVvbmdzXERlbGV0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/XaPhuongs/Details.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcWGFQaHVvbmdzXERldGFpbHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/XaPhuongs/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcWGFQaHVvbmdzXEVkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/XaPhuongs/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcWGFQaHVvbmdzXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/PHATTRIENUNGDUNGWEB/NguyenNgocXuanAnh66130165/WebApp/WebQLBH/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-11vnu8ucg5

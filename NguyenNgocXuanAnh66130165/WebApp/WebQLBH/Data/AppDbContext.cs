@@ -1,0 +1,563 @@
+﻿using Microsoft.Data.SqlClient;
+using Microsoft.EntityFrameworkCore;
+using System.Data;
+using WebQLBH.Models;
+
+namespace WebQLBH.Data
+{
+    public class AppDbContext : DbContext
+    {
+        public AppDbContext(DbContextOptions<AppDbContext> opts) : base(opts) { }
+
+        //1. Lập trình các hàm thao tác trên bảng DonViTinh
+        public DbSet<DonViTinh> DonViTinhs { get; set; }
+        public List<DonViTinh> DonViTinh_DS()
+        {
+            return DonViTinhs.FromSqlRaw("EXEC DonViTinh_DS").ToList();
+        }
+        public DonViTinh? DonViTinh_CT(byte MaDVT)
+        {
+            var p = new[]
+            {
+                new Microsoft.Data.SqlClient.SqlParameter("@MaDVT", MaDVT)
+            };
+            return DonViTinhs.FromSqlRaw("EXEC DonViTinh_CT @MaDVT", p).ToList().FirstOrDefault();
+        }
+        public int DonViTinh_Them(DonViTinh dvt)
+        {
+            var p = new[]
+            {
+                new Microsoft.Data.SqlClient.SqlParameter("@MaDVT", dvt.MaDVT),
+                new Microsoft.Data.SqlClient.SqlParameter("@TenDVT", dvt.TenDVT)
+            };
+            return Database.ExecuteSqlRaw("EXEC DonViTinh_Them @MaDVT, @TenDVT", p);
+        }
+        public int DonViTinh_Sua(DonViTinh dvt)
+        {
+            var p = new[]
+            {
+                new Microsoft.Data.SqlClient.SqlParameter("@MaDVT", dvt.MaDVT),
+                new Microsoft.Data.SqlClient.SqlParameter("@TenDVT", dvt.TenDVT)
+            };
+            return Database.ExecuteSqlRaw("EXEC DonViTinh_Sua @MaDVT, @TenDVT", p);
+        }
+        public int DonViTinh_Xoa(byte MaDVT)
+        {
+            var cmd = Database.GetDbConnection().CreateCommand();
+            cmd.CommandText = "DonViTinh_Xoa";
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.Add(new SqlParameter("@MaDVT", MaDVT));
+            Database.OpenConnection();
+            var kq = cmd.ExecuteNonQuery();
+            Database.CloseConnection();
+            return kq;
+        }
+        public DbSet<NhomSP> NhomSPs { get; set; }
+        public List<NhomSP> NhomSP_DS()
+        {
+            return NhomSPs.FromSqlRaw("EXEC NhomSP_DS").ToList();
+        }
+        public NhomSP? NhomSP_CT(byte MaNSP)
+        {
+            var p = new[]
+            {
+                new Microsoft.Data.SqlClient.SqlParameter("@MaNSP", MaNSP)
+            };
+            return NhomSPs.FromSqlRaw("EXEC NhomSP_CT @MaNSP", p).ToList().FirstOrDefault();
+        }
+        public int NhomSP_Them(NhomSP nhomsp)
+        {
+            var p = new[]
+            {
+                new Microsoft.Data.SqlClient.SqlParameter("@TenNSP", nhomsp.TenNSP)
+            };
+            return Database.ExecuteSqlRaw("EXEC NhomSP_Them @TenNSP", p);
+        }
+        public int NhomSP_Sua(NhomSP nhomsp)
+        {
+            var p = new[]
+            {
+                new Microsoft.Data.SqlClient.SqlParameter("@MaNSP", nhomsp.MaNSP),
+                new Microsoft.Data.SqlClient.SqlParameter("@TenNSP", nhomsp.TenNSP)
+            };
+            return Database.ExecuteSqlRaw("EXEC NhomSP_Sua @MaNSP, @TenNSP", p);
+        }
+        public int NhomSP_Xoa(byte MaNSP)
+        {
+            var cmd = Database.GetDbConnection().CreateCommand();
+            cmd.CommandText = "NhomSP_Xoa";
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.Add(new SqlParameter("@MaNSP", MaNSP));
+            Database.OpenConnection();
+            var kq = cmd.ExecuteNonQuery();
+            Database.CloseConnection();
+            return kq;
+        }
+        public DbSet<LoaiSP> LoaiSPs { get; set; }
+        public List<LoaiSP> LoaiSP_DS()
+        {
+            return LoaiSPs.FromSqlRaw("EXEC LoaiSP_DS").ToList();
+        }
+        public LoaiSP? LoaiSP_CT(short MaLSP)
+        {
+            var p = new[]
+            {
+                new Microsoft.Data.SqlClient.SqlParameter("@MaLSP", MaLSP)
+            };
+            return LoaiSPs.FromSqlRaw("EXEC LoaiSP_CT @MaLSP", p).ToList().FirstOrDefault();
+        }
+        public int LoaiSP_Them(LoaiSP loaisp)
+        {
+            var cmd = Database.GetDbConnection().CreateCommand();
+            cmd.CommandText = "LoaiSP_Them";
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@TenLSP", loaisp.TenLSP));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaNSP", loaisp.MaNSP));
+            Database.OpenConnection();
+            var kq = cmd.ExecuteNonQuery();
+            Database.CloseConnection();
+            return kq;
+        }
+        public int LoaiSP_Sua(LoaiSP loaisp)
+        {
+            var cmd = Database.GetDbConnection().CreateCommand();
+            cmd.CommandText = "LoaiSP_Sua";
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaLSP", loaisp.MaLSP));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@TenLSP", loaisp.TenLSP));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaNSP", loaisp.MaNSP));
+            Database.OpenConnection();
+            var kq = cmd.ExecuteNonQuery();
+            Database.CloseConnection();
+            return kq;
+        }
+        public int LoaiSP_Xoa(short MaLSP)
+        {
+            var cmd = Database.GetDbConnection().CreateCommand();
+            cmd.CommandText = "LoaiSP_Xoa";
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaLSP", MaLSP));
+            Database.OpenConnection();
+            var kq = cmd.ExecuteNonQuery();
+            Database.CloseConnection();
+            return kq;
+        }
+        public DbSet<SanPham> SanPhams { get; set; }
+        public List<SanPham> SanPham_DS()
+        {
+            return SanPhams.FromSqlRaw("EXEC SanPham_DS").ToList();
+        }
+        public SanPham? SanPham_CT(string MaSP)
+        {
+            var p = new[]
+            {
+                new Microsoft.Data.SqlClient.SqlParameter("@MaSP", MaSP)
+            };
+            return SanPhams.FromSqlRaw("EXEC SanPham_CT @MaSP", p).ToList().FirstOrDefault();
+        }
+        public int SanPham_Them(SanPham sanpham)
+        {
+            var cmd = Database.GetDbConnection().CreateCommand();
+            cmd.CommandText = "SanPham_Them";
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@TenSP", sanpham.TenSP));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@DonGia", sanpham.DonGia));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@AnhSP", sanpham.AnhSP ?? (object)DBNull.Value));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MoTaTT", sanpham.MoTaTT ?? (object)DBNull.Value));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@ThongTinCT", sanpham.ThongTinCT ?? (object)DBNull.Value));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaDVT", sanpham.MaDVT));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaLSP", sanpham.MaLSP));
+            Database.OpenConnection();
+            var kq = cmd.ExecuteNonQuery();
+            Database.CloseConnection();
+            return kq;
+        }
+        public int SanPham_Sua(SanPham sanpham)
+        {
+            var cmd = Database.GetDbConnection().CreateCommand();
+            cmd.CommandText = "SanPham_Sua";
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaSP", sanpham.MaSP));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@TenSP", sanpham.TenSP));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@DonGia", sanpham.DonGia));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@AnhSP", sanpham.AnhSP ?? (object)DBNull.Value));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MoTaTT", sanpham.MoTaTT ?? (object)DBNull.Value));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@ThongTinCT", sanpham.ThongTinCT ?? (object)DBNull.Value));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaDVT", sanpham.MaDVT));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaLSP", sanpham.MaLSP));
+            Database.OpenConnection();
+            var kq = cmd.ExecuteNonQuery();
+            Database.CloseConnection();
+            return kq;
+        }
+        public int SanPham_Xoa(string MaSP)
+        {
+            var cmd = Database.GetDbConnection().CreateCommand();
+            cmd.CommandText = "SanPham_Xoa";
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaSP", MaSP));
+            Database.OpenConnection();
+            var kq = cmd.ExecuteNonQuery();
+            Database.CloseConnection();
+            return kq;
+        }
+        public DbSet<Tinh> Tinhs { get; set; }
+        public List<Tinh> Tinh_DS()
+        {
+            return Tinhs.FromSqlRaw("EXEC Tinh_DS").ToList();
+        }
+        public Tinh? Tinh_CT(string MaTinh)
+        {
+            var p = new[]
+            {
+                new Microsoft.Data.SqlClient.SqlParameter("@MaTinh", MaTinh)
+            };
+            return Tinhs.FromSqlRaw("EXEC Tinh_CT @MaTinh", p).ToList().FirstOrDefault();
+        }
+        public int Tinh_Them(Tinh tinh)
+        {
+            var cmd = Database.GetDbConnection().CreateCommand();
+            cmd.CommandText = "Tinh_Them";
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@TenTinh", tinh.TenTinh));
+            Database.OpenConnection();
+            var kq = cmd.ExecuteNonQuery();
+            Database.CloseConnection();
+            return kq;
+        }
+        public int Tinh_Sua(Tinh tinh)
+        {
+            var cmd = Database.GetDbConnection().CreateCommand();
+            cmd.CommandText = "Tinh_Sua";
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaTinh", tinh.MaTinh));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@TenTinh", tinh.TenTinh));
+            Database.OpenConnection();
+            var kq = cmd.ExecuteNonQuery();
+            Database.CloseConnection();
+            return kq;
+        }
+        public int Tinh_Xoa(string MaTinh)
+        {
+            var cmd = Database.GetDbConnection().CreateCommand();
+            cmd.CommandText = "Tinh_Xoa";
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaTinh", MaTinh));
+            Database.OpenConnection();
+            var kq = cmd.ExecuteNonQuery();
+            Database.CloseConnection();
+            return kq;
+        }
+        public DbSet<XaPhuong> XaPhuongs { get; set; }
+        public List<XaPhuong> XaPhuong_DS()
+        {
+            return XaPhuongs.FromSqlRaw("EXEC XaPhuong_DS").ToList();
+        }
+        public XaPhuong? XaPhuong_CT(string MaXP)
+        {
+            var p = new[]
+            {
+                new Microsoft.Data.SqlClient.SqlParameter("@MaXP", MaXP)
+            };
+            return XaPhuongs.FromSqlRaw("EXEC XaPhuong_CT @MaXP", p).ToList().FirstOrDefault();
+        }
+        public int XaPhuong_Them(XaPhuong xaphuong)
+        {
+            var cmd = Database.GetDbConnection().CreateCommand();
+            cmd.CommandText = "XaPhuong_Them";
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@TenXP", xaphuong.TenXP));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaTinh", xaphuong.MaTinh));
+            Database.OpenConnection();
+            var kq = cmd.ExecuteNonQuery();
+            Database.CloseConnection();
+            return kq;
+        }
+        public int XaPhuong_Sua(XaPhuong xaphuong)
+        {
+            var cmd = Database.GetDbConnection().CreateCommand();
+            cmd.CommandText = "XaPhuong_Sua";
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaXP", xaphuong.MaXP));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@TenXP", xaphuong.TenXP));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaTinh", xaphuong.MaTinh));
+            Database.OpenConnection();
+            var kq = cmd.ExecuteNonQuery();
+            Database.CloseConnection();
+            return kq;
+        }
+        public int XaPhuong_Xoa(string MaXP)
+        {
+            var cmd = Database.GetDbConnection().CreateCommand();
+            cmd.CommandText = "XaPhuong_Xoa";
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaXP", MaXP));
+            Database.OpenConnection();
+            var kq = cmd.ExecuteNonQuery();
+            Database.CloseConnection();
+            return kq;
+        }
+        public DbSet<PhongBan> PhongBans { get; set; }
+        public List<PhongBan> PhongBan_DS()
+        {
+            return PhongBans.FromSqlRaw("EXEC PhongBan_DS").ToList();
+        }
+        public PhongBan? PhongBan_CT(byte MaPB)
+        {
+            var p = new[]
+            {
+                new Microsoft.Data.SqlClient.SqlParameter("@MaPB", MaPB)
+            };
+            return PhongBans.FromSqlRaw("EXEC PhongBan_CT @MaPB", p).ToList().FirstOrDefault();
+        }
+        public int PhongBan_Them(PhongBan phongban)
+        {
+            var cmd = Database.GetDbConnection().CreateCommand();
+            cmd.CommandText = "PhongBan_Them";
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@TenPB", phongban.TenPB));
+            Database.OpenConnection();
+            var kq = cmd.ExecuteNonQuery();
+            Database.CloseConnection();
+            return kq;
+        }
+        public int PhongBan_Sua(PhongBan phongban)
+        {
+            var cmd = Database.GetDbConnection().CreateCommand();
+            cmd.CommandText = "PhongBan_Sua";
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaPB", phongban.MaPB));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@TenPB", phongban.TenPB));
+            Database.OpenConnection();
+            var kq = cmd.ExecuteNonQuery();
+            Database.CloseConnection();
+            return kq;
+        }
+        public int PhongBan_Xoa(byte MaPB)
+        {
+            var cmd = Database.GetDbConnection().CreateCommand();
+            cmd.CommandText = "PhongBan_Xoa";
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaPB", MaPB));
+            Database.OpenConnection();
+            var kq = cmd.ExecuteNonQuery();
+            Database.CloseConnection();
+            return kq;
+        }
+        public DbSet<NhanVien> NhanViens { get; set; }
+        public List<NhanVien> NhanVien_DS()
+        {
+            return NhanViens.FromSqlRaw("EXEC NhanVien_DS").ToList();
+        }
+        public NhanVien? NhanVien_CT(byte MaNV)
+        {
+            var p = new[]
+            {
+                new Microsoft.Data.SqlClient.SqlParameter("@MaNV", MaNV)
+            };
+            return NhanViens.FromSqlRaw("EXEC NhanVien_CT @MaNV", p).ToList().FirstOrDefault();
+        }
+        public int NhanVien_Them(NhanVien nhanvien)
+        {
+            var cmd = Database.GetDbConnection().CreateCommand();
+            cmd.CommandText = "NhanVien_Them";
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@HoNV", nhanvien.HoNV));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@TenNV", nhanvien.TenNV));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@DienThoai", nhanvien.DienThoai));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@Email", nhanvien.Email));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@TenDN", nhanvien.TenDN));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MatKhau", nhanvien.MatKhau));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@AnhNV", nhanvien.AnhNV ?? (object)DBNull.Value));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaPB", nhanvien.MaPB));
+            Database.OpenConnection();
+            var kq = cmd.ExecuteNonQuery();
+            Database.CloseConnection();
+            return kq;
+        }
+        public int NhanVien_Sua(NhanVien nhanvien)
+        {
+            var cmd = Database.GetDbConnection().CreateCommand();
+            cmd.CommandText = "NhanVien_Sua";
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaNV", nhanvien.MaNV));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@HoNV", nhanvien.HoNV));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@TenNV", nhanvien.TenNV));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@DienThoai", nhanvien.DienThoai));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@Email", nhanvien.Email));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@TenDN", nhanvien.TenDN));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MatKhau", nhanvien.MatKhau));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@AnhNV", nhanvien.AnhNV ?? (object)DBNull.Value));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaPB", nhanvien.MaPB));
+            Database.OpenConnection();
+            var kq = cmd.ExecuteNonQuery();
+            Database.CloseConnection();
+            return kq;
+        }
+        public int NhanVien_Xoa(byte MaNV)
+        {
+            var cmd = Database.GetDbConnection().CreateCommand();
+            cmd.CommandText = "NhanVien_Xoa";
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaNV", MaNV));
+            Database.OpenConnection();
+            var kq = cmd.ExecuteNonQuery();
+            Database.CloseConnection();
+            return kq;
+        }
+        public DbSet<Quyen> Quyens { get; set; }
+        public List<Quyen> Quyen_DS()
+        {
+            return Quyens.FromSqlRaw("EXEC Quyen_DS").ToList();
+        }
+        public Quyen? Quyen_CT(byte MaQuyen)
+        {
+            var p = new[]
+            {
+                new Microsoft.Data.SqlClient.SqlParameter("@MaQuyen", MaQuyen)
+            };
+            return Quyens.FromSqlRaw("EXEC Quyen_CT @MaQuyen", p).ToList().FirstOrDefault();
+        }
+
+        public int Quyen_Them(Quyen quyen)
+        {
+            var cmd = Database.GetDbConnection().CreateCommand();
+            cmd.CommandText = "Quyen_Them";
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@TenQuyen", quyen.TenQuyen));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MoTa", quyen.MoTa ?? (object)DBNull.Value));
+            Database.OpenConnection();
+            var kq = cmd.ExecuteNonQuery();
+            Database.CloseConnection();
+            return kq;
+        }
+        public int Quyen_Sua(Quyen quyen)
+        {
+            var cmd = Database.GetDbConnection().CreateCommand();
+            cmd.CommandText = "Quyen_Sua";
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaQuyen", quyen.MaQuyen));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@TenQuyen", quyen.TenQuyen));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MoTa", quyen.MoTa ?? (object)DBNull.Value));
+            Database.OpenConnection();
+            var kq = cmd.ExecuteNonQuery();
+            Database.CloseConnection();
+            return kq;
+        }
+        public int Quyen_Xoa(byte MaQuyen)
+        {
+            var cmd = Database.GetDbConnection().CreateCommand();
+            cmd.CommandText = "Quyen_Xoa";
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaQuyen", MaQuyen));
+            Database.OpenConnection();
+            var kq = cmd.ExecuteNonQuery();
+            Database.CloseConnection();
+            return kq;
+        }
+        public DbSet<PhanQuyen> PhanQuyens { get; set; }
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<PhanQuyen>().HasKey(c => new { c.MaQuyen, c.MaNV });
+        }
+        public async Task<List<PhanQuyen>> PhanQuyen_DS()
+        {
+            return await PhanQuyens.FromSqlRaw("EXEC PhanQuyen_DS").ToListAsync();
+        }
+        public PhanQuyen? PhanQuyen_CT(byte MaQuyen, byte MaNV)
+        {
+            var p = new[]
+            {
+                new Microsoft.Data.SqlClient.SqlParameter("@MaQuyen", MaQuyen),
+                new Microsoft.Data.SqlClient.SqlParameter("@MaNV", MaNV)
+            };
+            return PhanQuyens.FromSqlRaw("EXEC PhanQuyen_CT @MaQuyen, @MaNV", p).ToList().FirstOrDefault();
+        }
+        public int PhanQuyen_Them(PhanQuyen pq)
+        {
+            var cmd = Database.GetDbConnection().CreateCommand();
+            cmd.CommandText = "PhanQuyen_Them";
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaQuyen", pq.MaQuyen));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaNV", pq.MaNV));
+            Database.OpenConnection();
+            var kq = cmd.ExecuteNonQuery();
+            Database.CloseConnection();
+            return kq;
+        }
+        public void PhanQuyen_Sua(byte maQuyenCu, byte maNVCu, PhanQuyen pq)
+        {
+            var p = new[]
+            {
+                new SqlParameter("@MaQuyenCu", maQuyenCu),
+                new SqlParameter("@MaNVCu", maNVCu),
+                new SqlParameter("@MaQuyen", pq.MaQuyen),
+                new SqlParameter("@MaNV", pq.MaNV)
+            };
+            Database.ExecuteSqlRaw("EXEC PhanQuyen_Sua @MaQuyenCu, @MaNVCu, @MaQuyen, @MaNV", p);
+        }
+        public int PhanQuyen_Xoa(byte MaQuyen, byte MaNV)
+        {
+            var cmd = Database.GetDbConnection().CreateCommand();
+            cmd.CommandText = "PhanQuyen_Xoa";
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaQuyen", MaQuyen));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaNV", MaNV));
+            Database.OpenConnection();
+            var kq = cmd.ExecuteNonQuery();
+            Database.CloseConnection();
+            return kq;
+        }
+        public DbSet <NhaCC> NhaCCs { get; set; }
+        public List<NhaCC> NhaCC_DS()
+        {
+            return NhaCCs.FromSqlRaw("EXEC NhaCC_DS").ToList();
+        }
+        public NhaCC? NhaCC_CT(short MaNCC)
+        {
+            var p = new[]
+            {
+                new Microsoft.Data.SqlClient.SqlParameter("@MaNCC", MaNCC)
+            };
+            return NhaCCs.FromSqlRaw("EXEC NhaCC_CT @MaNCC", p).ToList().FirstOrDefault();
+        }
+        public int NhaCC_Them(NhaCC ncc)
+        {
+            var cmd = Database.GetDbConnection().CreateCommand();
+            cmd.CommandText = "NhaCC_Them";
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@TenNCC", ncc.TenNCC));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@DienThoai", ncc.DienThoai));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@DiaChi", ncc.DiaChi));
+            Database.OpenConnection();
+            var kq = cmd.ExecuteNonQuery();
+            Database.CloseConnection();
+            return kq;
+        }
+        public int NhaCC_Sua(NhaCC ncc)
+        {
+            var cmd = Database.GetDbConnection().CreateCommand();
+            cmd.CommandText = "NhaCC_Sua";
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaNCC", ncc.MaNCC));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@TenNCC", ncc.TenNCC));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@DienThoai", ncc.DienThoai));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@DiaChi", ncc.DiaChi));
+            Database.OpenConnection();
+            var kq = cmd.ExecuteNonQuery();
+            Database.CloseConnection();
+            return kq;
+        }
+        public int NhaCC_Xoa(short MaNCC)
+        {
+            var cmd = Database.GetDbConnection().CreateCommand();
+            cmd.CommandText = "NhaCC_Xoa";
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaNCC", MaNCC));
+            Database.OpenConnection();
+            var kq = cmd.ExecuteNonQuery();
+            Database.CloseConnection();
+            return kq;
+        }
+    }
+}

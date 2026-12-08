@@ -1,0 +1,65 @@
+@model WebQLBH.Models.SanPham
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>SanPham</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group">
+                <label asp-for="TenSP" class="control-label"></label>
+                <input asp-for="TenSP" class="form-control" />
+                <span asp-validation-for="TenSP" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="DonGia" class="control-label"></label>
+                <input asp-for="DonGia" class="form-control" />
+                <span asp-validation-for="DonGia" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="AnhSP" class="control-label"></label>
+                <input asp-for="AnhSP" class="form-control" />
+                <span asp-validation-for="AnhSP" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="MoTaTT" class="control-label"></label>
+                <input asp-for="MoTaTT" class="form-control" />
+                <span asp-validation-for="MoTaTT" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="ThongTinCT" class="control-label"></label>
+                <input asp-for="ThongTinCT" class="form-control" />
+                <span asp-validation-for="ThongTinCT" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="MaDVT" class="control-label"></label>
+                <input asp-for="MaDVT" class="form-control" />
+                <span asp-validation-for="MaDVT" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MaLSP" class="control-label"></label>
+                <input asp-for="MaLSP" class="form-control" />
+                <span asp-validation-for="MaLSP" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
