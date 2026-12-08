@@ -1,0 +1,65 @@
+@model IEnumerable<WebQLBH.Models.DonMH>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.NgayDat)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NgayGiao)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.MaNV)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NhanVien)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.MaNCC)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NhaCC)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.NgayDat)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.NgayGiao)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.MaNV)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.NhanVien)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.MaNCC)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.NhaCC)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.MaDMH">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.MaDMH">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.MaDMH">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
