@@ -43,16 +43,11 @@
                 @Html.DisplayFor(model => item.NgayGiao)
             </td>
             <td>
-                @Html.DisplayFor(model => item.MaNV)
+                @Html.DisplayFor(model => item.NhanVien.HoNV)
+                @Html.DisplayFor(model => item.NhanVien.TenNV)
             </td>
             <td>
-                @Html.DisplayFor(model => item.NhanVien)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.MaNCC)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.NhaCC)
+                @Html.DisplayFor(model => item.NhaCC.TenNCC)
             </td>
             <td>
                 <a asp-action="Edit" asp-route-id="@item.MaDMH">Edit</a> |
