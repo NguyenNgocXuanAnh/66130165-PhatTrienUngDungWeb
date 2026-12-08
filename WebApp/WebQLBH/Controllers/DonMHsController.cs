@@ -16,7 +16,18 @@ public class DonMHsController : Controller
     // GET: DONMHS
     public async Task<IActionResult> Index()    
     {
-        return View(await _context.DonMHs.ToListAsync());
+        var dsDonMH = _context.DonMH_DS();
+        var dsNhanVien = _context.NhanVien_DS().ToList();
+        var dsNhaCC = _context.NhaCC_DS().ToList();
+
+        // Tự động ghép thông tin Tinh tương ứng với MaTinh
+        foreach (var item in dsDonMH)
+        {
+            item.NhanVien = dsNhanVien.FirstOrDefault(n => n.MaNV == item.MaNV);
+            item.NhaCC = dsNhaCC.FirstOrDefault(n => n.MaNCC == item.MaNCC);
+        }
+
+        return View(dsDonMH);
     }
 
     // GET: DONMHS/Details/5
