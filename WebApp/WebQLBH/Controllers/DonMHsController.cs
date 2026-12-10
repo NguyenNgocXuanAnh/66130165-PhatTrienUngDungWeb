@@ -31,21 +31,12 @@ public class DonMHsController : Controller
     }
 
     // GET: DONMHS/Details/5
-    public async Task<IActionResult> Details(string? madmh)
+    public async Task<IActionResult> Details(DonMH dmh)
     {
-        if (madmh == null)
-        {
-            return NotFound();
-        }
-
-        var donmh = await _context.DonMHs
-            .FirstOrDefaultAsync(m => m.MaDMH == madmh);
-        if (donmh == null)
-        {
-            return NotFound();
-        }
-
-        return View(donmh);
+        var dsDonMH = _context.DonMH_CT(dmh.MaDMH);
+        dsDonMH.NhanVien = _context.NhanVien_CT(dsDonMH.MaNV);
+        dsDonMH.NhaCC = _context.NhaCC_CT(dsDonMH.MaNCC);
+        return View(dsDonMH);
     }
 
     // GET: DONMHS/Create
@@ -59,31 +50,19 @@ public class DonMHsController : Controller
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create([Bind("MaDMH,NgayDat,NgayGiao,MaNV,NhanVien,MaNCC,NhaCC")] DonMH donmh)
+    public async Task<IActionResult> Create([Bind("MaDMH,NgayDat,NgayGiao,MaNV,NhanVien,MaNCC,NhaCC")] DonMH dmh)
     {
-        if (ModelState.IsValid)
-        {
-            _context.Add(donmh);
-            await _context.SaveChangesAsync();
-            return RedirectToAction(nameof(Index));
-        }
-        return View(donmh);
+        _context.DonMH_Them(dmh);
+        return RedirectToAction(nameof(Index));
     }
 
     // GET: DONMHS/Edit/5
-    public async Task<IActionResult> Edit(string? madmh)
+    public async Task<IActionResult> Edit(DonMH dmh)
     {
-        if (madmh == null)
-        {
-            return NotFound();
-        }
-
-        var donmh = await _context.DonMHs.FindAsync(madmh);
-        if (donmh == null)
-        {
-            return NotFound();
-        }
-        return View(donmh);
+        var dsDonMH = _context.DonMH_CT(dmh.MaDMH);
+        dsDonMH.NhanVien = _context.NhanVien_CT(dsDonMH.MaNV);
+        dsDonMH.NhaCC = _context.NhaCC_CT(dsDonMH.MaNCC);
+        return View(dsDonMH);
     }
 
     // POST: DONMHS/Edit/5
@@ -91,34 +70,10 @@ public class DonMHsController : Controller
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(string? madmh, [Bind("MaDMH,NgayDat,NgayGiao,MaNV,NhanVien,MaNCC,NhaCC")] DonMH donmh)
+    public async Task<IActionResult> Edit(string? Id, [Bind("MaDMH,NgayDat,NgayGiao,MaNV,NhanVien,MaNCC,NhaCC")] DonMH dmh)
     {
-        if (madmh != donmh.MaDMH)
-        {
-            return NotFound();
-        }
-
-        if (ModelState.IsValid)
-        {
-            try
-            {
-                _context.Update(donmh);
-                await _context.SaveChangesAsync();
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                if (!DonMHExists(donmh.MaDMH))
-                {
-                    return NotFound();
-                }
-                else
-                {
-                    throw;
-                }
-            }
-            return RedirectToAction(nameof(Index));
-        }
-        return View(donmh);
+        _context.DonMH_Sua(dmh);
+        return RedirectToAction(nameof(Index));
     }
 
     // GET: DONMHS/Delete/5

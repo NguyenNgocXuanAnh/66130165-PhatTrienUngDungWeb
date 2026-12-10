@@ -32,10 +32,12 @@
         </dd>
     </dl>
         <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.NhanVien)
+            
+	        @Html.DisplayNameFor(model => model.NhanVien)
         </dt>
         <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.NhanVien)
+            @Html.DisplayFor(model => model.NhanVien.HoNV)
+	        @Html.DisplayFor(model => model.NhanVien.TenNV) 
         </dd>
     </dl>
         <dt class = "col-sm-2">
@@ -46,10 +48,10 @@
         </dd>
     </dl>
         <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.NhaCC)
+            @Html.DisplayNameFor(model => model.NhaCC.TenNCC)
         </dt>
         <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.NhaCC)
+            @Html.DisplayFor(model => model.NhaCC.TenNCC)
         </dd>
     </dl>
 </div>
