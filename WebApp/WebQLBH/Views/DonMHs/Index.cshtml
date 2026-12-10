@@ -50,9 +50,9 @@
                 @Html.DisplayFor(model => item.NhaCC.TenNCC)
             </td>
             <td>
-                <a asp-action="Edit" asp-route-MaDMH="@item.MaDMH">Edit</a> |
-                <a asp-action="Details" asp-route-MaDMH="@item.MaDMH">Details</a> |
-                <a asp-action="Delete" asp-route-MaDMH="@item.MaDMH">Delete</a>
+			    @Html.ActionLink("Edit", "Edit", new { MaDMH = item.MaDMH }) |
+					@Html.ActionLink("Details", "Details", new { MaDMH = item.MaDMH }) |
+					@Html.ActionLink("Delete", "Delete", new { MaDMH = item.MaDMH })
             </td>
         </tr>
 }

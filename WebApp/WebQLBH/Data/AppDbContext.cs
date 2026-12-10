@@ -564,5 +564,27 @@ namespace WebQLBH.Data
         {
             return DonMHs.FromSqlRaw("EXEC DonMH_DS").ToList();
         }
+        public List<DonMH> DonMH_CT(short MaDMH)
+        {
+            var p = new[]
+            {
+                new Microsoft.Data.SqlClient.SqlParameter("@MaDMH", MaDMH)
+            };
+            return DonMHs.FromSqlRaw("EXEC DonMH_CT @MaDMH", p).ToList();
+        }
+        public int DonMH_Them(DonMH dmh)
+        {
+            var cmd = Database.GetDbConnection().CreateCommand();
+            cmd.CommandText = "DonMH_Them";
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@NgayDat", dmh.NgayDat));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@NgayGiao", dmh.NgayGiao));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaNV", dmh.MaNV));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaNCC", dmh.MaNCC));
+            Database.OpenConnection();
+            var kq = cmd.ExecuteNonQuery();
+            Database.CloseConnection();
+            return kq;
+        }
     }
 }
