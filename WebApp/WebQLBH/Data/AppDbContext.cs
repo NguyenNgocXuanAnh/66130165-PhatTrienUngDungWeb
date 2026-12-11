@@ -527,8 +527,10 @@ namespace WebQLBH.Data
             cmd.CommandText = "NhaCC_Them";
             cmd.CommandType = CommandType.StoredProcedure;
             cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@TenNCC", ncc.TenNCC));
-            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@DienThoai", ncc.DienThoai));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@DienThoai", ncc.DienThoai ?? (object)DBNull.Value));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@Email", ncc.Email ?? (object)DBNull.Value));
             cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@DiaChi", ncc.DiaChi));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaXP", ncc.MaXP));
             Database.OpenConnection();
             var kq = cmd.ExecuteNonQuery();
             Database.CloseConnection();
@@ -541,8 +543,10 @@ namespace WebQLBH.Data
             cmd.CommandType = CommandType.StoredProcedure;
             cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaNCC", ncc.MaNCC));
             cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@TenNCC", ncc.TenNCC));
-            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@DienThoai", ncc.DienThoai));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@DienThoai", ncc.DienThoai ?? (object)DBNull.Value));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@Email", ncc.Email ?? (object)DBNull.Value));
             cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@DiaChi", ncc.DiaChi));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaXP", ncc.MaXP));
             Database.OpenConnection();
             var kq = cmd.ExecuteNonQuery();
             Database.CloseConnection();
@@ -578,7 +582,7 @@ namespace WebQLBH.Data
             cmd.CommandText = "DonMH_Them";
             cmd.CommandType = CommandType.StoredProcedure;
             cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@NgayDat", dmh.NgayDat));
-            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@NgayGiao", dmh.NgayGiao));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@NgayGiao", dmh.NgayGiao ?? (object)DBNull.Value));
             cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaNV", dmh.MaNV));
             cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaNCC", dmh.MaNCC));
             Database.OpenConnection();
@@ -593,7 +597,7 @@ namespace WebQLBH.Data
             cmd.CommandType = CommandType.StoredProcedure;
             cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaDMH", dmh.MaDMH));
             cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@NgayDat", dmh.NgayDat));
-            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@NgayGiao", dmh.NgayGiao));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@NgayGiao", dmh.NgayGiao ?? (object)DBNull.Value));
             cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaNV", dmh.MaNV));
             cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaNCC", dmh.MaNCC));
             Database.OpenConnection();

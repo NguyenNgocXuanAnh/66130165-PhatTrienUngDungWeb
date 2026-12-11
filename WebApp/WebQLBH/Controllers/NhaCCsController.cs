@@ -47,7 +47,7 @@ public class NhaCCsController : Controller
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create([Bind("MaNCC,TenNCC,DienThoai,Email,DiaChi,MaXP,XaPhuong")] NhaCC ncc)
+    public async Task<IActionResult> Create([Bind("MaNCC,TenNCC,DienThoai,Email,DiaChi,MaXP")] NhaCC ncc)
     {
         _context.NhaCC_Them(ncc);
         return RedirectToAction(nameof(Index));
@@ -66,7 +66,7 @@ public class NhaCCsController : Controller
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(short? Id, [Bind("MaNCC,TenNCC,DienThoai,Email,DiaChi,MaXP,XaPhuong")] NhaCC ncc)
+    public async Task<IActionResult> Edit(short? Id, [Bind("MaNCC,TenNCC,DienThoai,Email,DiaChi,MaXP")] NhaCC ncc)
     {
         _context.NhaCC_Sua(ncc);
         return RedirectToAction(nameof(Index));

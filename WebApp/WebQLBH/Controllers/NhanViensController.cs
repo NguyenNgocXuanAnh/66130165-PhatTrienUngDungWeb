@@ -47,8 +47,11 @@ public class NhanViensController : Controller
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create([Bind("MaNV,HoNV,TenNV,DienThoai,Email,TenDN,MatKhau,AnhNV,MaPB,PhongBan")] NhanVien nv)
+    public async Task<IActionResult> Create([Bind("MaNV,HoNV,TenNV,DienThoai,Email,TenDN,MatKhau,AnhNV,MaPB")] NhanVien nv)
     {
+        // Đọc thẳng chuỗi chữ người dùng vừa gõ trên Form và tự chuyển sang mảng byte[] (UTF-8)
+        string matKhauNhap = Request.Form["MatKhau"].ToString();
+        nv.MatKhau = System.Text.Encoding.UTF8.GetBytes(matKhauNhap);
         _context.NhanVien_Them(nv);
         return RedirectToAction(nameof(Index));
     }

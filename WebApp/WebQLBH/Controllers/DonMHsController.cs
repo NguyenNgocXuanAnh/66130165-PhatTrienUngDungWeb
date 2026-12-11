@@ -50,7 +50,7 @@ public class DonMHsController : Controller
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create([Bind("MaDMH,NgayDat,NgayGiao,MaNV,NhanVien,MaNCC,NhaCC")] DonMH dmh)
+    public async Task<IActionResult> Create([Bind("MaDMH,NgayDat,NgayGiao,MaNV,MaNCC")] DonMH dmh)
     {
         _context.DonMH_Them(dmh);
         return RedirectToAction(nameof(Index));
@@ -70,42 +70,28 @@ public class DonMHsController : Controller
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(string? Id, [Bind("MaDMH,NgayDat,NgayGiao,MaNV,NhanVien,MaNCC,NhaCC")] DonMH dmh)
+    public async Task<IActionResult> Edit(string? Id, [Bind("MaDMH,NgayDat,NgayGiao,MaNV,MaNCC")] DonMH dmh)
     {
         _context.DonMH_Sua(dmh);
         return RedirectToAction(nameof(Index));
     }
 
     // GET: DONMHS/Delete/5
-    public async Task<IActionResult> Delete(string? madmh)
+    public async Task<IActionResult> Delete(DonMH dmh)
     {
-        if (madmh == null)
-        {
-            return NotFound();
-        }
+        var dsDonMH = _context.DonMH_CT(dmh.MaDMH);
+        dsDonMH.NhanVien = _context.NhanVien_CT(dsDonMH.MaNV);
+        dsDonMH.NhaCC = _context.NhaCC_CT(dsDonMH.MaNCC);
+        return View(dsDonMH);
 
-        var donmh = await _context.DonMHs
-            .FirstOrDefaultAsync(m => m.MaDMH == madmh);
-        if (donmh == null)
-        {
-            return NotFound();
-        }
-
-        return View(donmh);
     }
 
     // POST: DONMHS/Delete/5
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteConfirmed(string? madmh)
+    public async Task<IActionResult> DeleteConfirmed(DonMH dmh)
     {
-        var donmh = await _context.DonMHs.FindAsync(madmh);
-        if (donmh != null)
-        {
-            _context.DonMHs.Remove(donmh);
-        }
-
-        await _context.SaveChangesAsync();
+        _context.DonMH_Xoa(dmh.MaDMH);
         return RedirectToAction(nameof(Index));
     }
 
