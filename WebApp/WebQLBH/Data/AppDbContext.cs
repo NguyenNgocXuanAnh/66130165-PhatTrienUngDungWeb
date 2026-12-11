@@ -649,8 +649,8 @@ namespace WebQLBH.Data
             cmd.CommandType = CommandType.StoredProcedure;
             cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaDMH", ctmh.MaDMH));
             cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaSP", ctmh.MaSP));
-            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@SoLuong", ctmh.SLM));
-            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@DonGia", ctmh.DGM));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@SLM", ctmh.SLM));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@DGM", ctmh.DGM));
             Database.OpenConnection();
             var kq = cmd.ExecuteNonQuery();
             Database.CloseConnection();
@@ -663,8 +663,8 @@ namespace WebQLBH.Data
             cmd.CommandType = CommandType.StoredProcedure;
             cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaDMH", ctmh.MaDMH));
             cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaSP", ctmh.MaSP));
-            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@SoLuong", ctmh.SLM));
-            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@DonGia", ctmh.DGM));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@SLM", ctmh.SLM));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@DGM", ctmh.DGM));
             Database.OpenConnection();
             var kq = cmd.ExecuteNonQuery();
             Database.CloseConnection();
