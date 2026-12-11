@@ -1,52 +1,52 @@
-@model WebQLBH.Models.SanPham
+﻿@model WebQLBH.Models.SanPham
 
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Chi tiết sản phẩm";
 }
 
-<h1>Details</h1>
+<h1>Thông tin sản phẩm</h1>
 
 <div>
-    <h4>SanPham</h4>
+    <h4>Chi tiết</h4>
     <hr />
     <dl class="row">
         <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.TenSP)
+            <p>Tên sản phẩm</p>
         </dt>
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.TenSP)
         </dd>
     </dl>
         <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.DonGia)
+            <p>Đơn giá</p>
         </dt>
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.DonGia)
         </dd>
     </dl>
         <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.AnhSP)
+            <p>Ảnh sản phẩm</p>
         </dt>
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.AnhSP)
         </dd>
     </dl>
         <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.MoTaTT)
+            <p>Mô tả tóm tắt</p>
         </dt>
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.MoTaTT)
         </dd>
     </dl>
         <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.ThongTinCT)
+            <p>Thông tin chi tiết</p>
         </dt>
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.ThongTinCT)
         </dd>
     </dl>
         <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.MaDVT)
+            <p>Mã đơn vị tính</p>
         </dt>
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.MaDVT)
@@ -60,7 +60,7 @@
         </dd>
     </dl>
         <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.MaLSP)
+            <p>Mã loại sản phẩm</p>
         </dt>
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.MaLSP)
@@ -77,3 +77,7 @@
     <a asp-action="Edit" asp-route-id="@Model?.MaSP">Edit</a> |
     <a asp-action="Index">Back to List</a>
 </div>
+
+<style>
+dl { background-color: #e8e8e8; color: black; }
+</style>

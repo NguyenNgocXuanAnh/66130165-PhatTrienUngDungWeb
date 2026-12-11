@@ -1,18 +1,22 @@
-@model WebQLBH.Models.SanPham
+﻿@model WebQLBH.Models.SanPham
 
 @{
-    ViewData["Title"] = "Edit";
+    ViewData["Title"] = "Sửa sản phẩm";
 }
 
-<h1>Edit</h1>
+<h1>Sửa sản phẩm</h1>
 
-<h4>SanPham</h4>
+<h4>Sản phẩm</h4>
 <hr />
 <div class="row">
     <div class="col-md-4">
         <form asp-action="Edit">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <input type="hidden" asp-for="MaSP" />
+            <div class="form-group">
+                <label asp-for="MaSP" class="control-label"></label>
+                <input asp-for="MaSP" class="form-control" readonly />
+            </div>
             <div class="form-group">
                 <label asp-for="TenSP" class="control-label"></label>
                 <input asp-for="TenSP" class="form-control" />
@@ -49,7 +53,7 @@
                 <span asp-validation-for="MaLSP" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <input type="submit" value="Save" class="btn btn-primary" />
+                <input type="submit" value="Save" class="btn btn-primary btn-success" />
             </div>
         </form>
     </div>
@@ -62,3 +66,4 @@
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
 }
+

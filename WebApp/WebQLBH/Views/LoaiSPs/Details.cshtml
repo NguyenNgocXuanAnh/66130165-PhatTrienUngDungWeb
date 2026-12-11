@@ -1,31 +1,31 @@
-@model WebQLBH.Models.LoaiSP
+﻿@model WebQLBH.Models.LoaiSP
 
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Chi tiết loại sản phẩm";
 }
 
-<h1>Details</h1>
+<h1>Thông tin loại sản phẩm</h1>
 
 <div>
-    <h4>LoaiSP</h4>
+    <h4>Chi tiết</h4>
     <hr />
     <dl class="row">
         <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.TenLSP)
+            <p>Tên loại sản phẩm</p>
         </dt>
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.TenLSP)
         </dd>
     </dl>
         <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.MaNSP)
+            <p>Mã nhóm sản phẩm</p>
         </dt>
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.MaNSP)
         </dd>
     </dl>
         <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.NhomSP)
+            <p>N h o m S P</p>
         </dt>
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.NhomSP.TenNSP)
@@ -36,3 +36,7 @@
     <a asp-action="Edit" asp-route-id="@Model?.MaLSP">Edit</a> |
     <a asp-action="Index">Back to List</a>
 </div>
+
+<style>
+dl { background-color: #e8e8e8; color: black; }
+</style>

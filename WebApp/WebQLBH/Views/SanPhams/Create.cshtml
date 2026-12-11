@@ -1,12 +1,12 @@
-@model WebQLBH.Models.SanPham
+﻿@model WebQLBH.Models.SanPham
 
 @{
-    ViewData["Title"] = "Create";
+    ViewData["Title"] = "Thêm mới sản phẩm";
 }
 
-<h1>Create</h1>
+<h1>Thêm mới sản phẩm</h1>
 
-<h4>SanPham</h4>
+<h4>Nhập thông tin thêm</h4>
 <hr />
 <div class="row">
     <div class="col-md-4">
@@ -54,7 +54,7 @@
                 <span asp-validation-for="MaLSP" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <input type="submit" value="Create" class="btn btn-primary" />
+                <input type="submit" value="Create" class="btn btn-primary btn-success" />
             </div>
         </form>
     </div>
@@ -63,3 +63,4 @@
 <div>
     <a asp-action="Index">Back to List</a>
 </div>
+

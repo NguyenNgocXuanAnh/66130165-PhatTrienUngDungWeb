@@ -1,17 +1,17 @@
-@model WebQLBH.Models.NhomSP
+﻿@model WebQLBH.Models.NhomSP
 
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Chi tiết nhóm sản phẩm";
 }
 
-<h1>Details</h1>
+<h1>Thông tin nhóm sản phẩm</h1>
 
 <div>
-    <h4>NhomSP</h4>
+    <h4>Chi tiết</h4>
     <hr />
     <dl class="row">
         <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.TenNSP)
+            <p>Tên nhóm sản phẩm</p>
         </dt>
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.TenNSP)
@@ -22,3 +22,7 @@
     <a asp-action="Edit" asp-route-id="@Model?.MaNSP">Edit</a> |
     <a asp-action="Index">Back to List</a>
 </div>
+
+<style>
+dl { background-color: #e8e8e8; color: black; }
+</style>

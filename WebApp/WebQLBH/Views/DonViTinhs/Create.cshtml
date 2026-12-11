@@ -1,12 +1,12 @@
 ﻿@model WebQLBH.Models.DonViTinh
 
 @{
-    ViewData["Title"] = "Create";
+    ViewData["Title"] = "Thêm mới đơn vị tính";
 }
 
-<h1>Create</h1>
+<h1>Thêm mới đơn vị tính</h1>
 
-<h4>DonViTinh</h4>
+<h4>Nhập thông tin thêm</h4>
 <hr />
 <div class="row">
     <div class="col-md-4">
@@ -23,7 +23,7 @@
                 <span asp-validation-for="TenDVT" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <input type="submit" value="Create" class="btn btn-primary" />
+                <input type="submit" value="Create" class="btn btn-primary btn-success" />
             </div>
         </form>
     </div>
@@ -36,3 +36,4 @@
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
 }
+

@@ -1,39 +1,39 @@
-@model IEnumerable<WebQLBH.Models.SanPham>
+﻿@model IEnumerable<WebQLBH.Models.SanPham>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Quản lý sản phẩm";
 }
 
-<h1>Index</h1>
+<h1>Quản lý sản phẩm</h1>
 
 <p>
-    <a asp-action="Create">Create New</a>
+    <a asp-action="Create">+ Thêm mới ở đây nè</a>
 </p>
 <table class="table">
     <thead>
         <tr>
             <th>
-                @Html.DisplayNameFor(model => model.TenSP)
+                Tên sản phẩm
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.DonGia)
+                Đơn giá
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.AnhSP)
+                Ảnh sản phẩm
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.MoTaTT)
+                Mô tả tóm tắt
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.ThongTinCT)
+                Thông tin chi tiết
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.DonViTinh)
+                Đơn vị tính
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.LoaiSP)
+                Loại sản phẩm
             </th>
-            <th></th>
+            <th>Thao tác</th>
         </tr>
     </thead>
     <tbody>
@@ -61,13 +61,40 @@
                 @Html.DisplayFor(model => item.LoaiSP.TenLSP)
             </td>
             <td>
-            </td>
-            <td>
-                @Html.ActionLink("Edit", "Edit", new { MaSP = item.MaSP }) |
-                @Html.ActionLink("Details", "Details", new { MaSP = item.MaSP }) |
-                @Html.ActionLink("Delete", "Delete", new { MaSP = item.MaSP })
+                @Html.ActionLink("Sửa", "Edit", new { MaSP = item.MaSP }) |
+                @Html.ActionLink("Chi tiết", "Details", new { MaSP = item.MaSP }) |
+                @Html.ActionLink("Xóa", "Delete", new { MaSP = item.MaSP })
             </td>
         </tr>
 }
     </tbody>
 </table>
+
+<style>
+    .table {
+        width: 100%;
+        border-collapse: separate; /* Bắt buộc có để border-radius hoạt động */
+        border-spacing: 0;
+        border: 2px solid #8a9a5b;
+        border-radius: 20px;
+        overflow: hidden; /* Cắt phần nền/viền tràn ra ở 4 góc */
+    }
+
+        /* Bo viền trên cùng cho hàng tiêu đề */
+        .table th {
+            border-bottom: 1px solid #8a9a5b;
+            background-color: #8c8c8c; /* Màu nền cho bảng */
+        }
+
+        .table th, .table td {
+            border-right: 1px solid #8a9a5b;
+        }
+
+    p a {
+        background-color: #8a9a5b;
+        color: black;
+        padding: 8px 15px;
+        text-decoration: none;
+        border-radius: 5px;
+    }
+</style>

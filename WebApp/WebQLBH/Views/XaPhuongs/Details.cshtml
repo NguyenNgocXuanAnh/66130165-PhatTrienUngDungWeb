@@ -1,17 +1,17 @@
-@model WebQLBH.Models.XaPhuong
+﻿@model WebQLBH.Models.XaPhuong
 
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Chi tiết xã phường";
 }
 
-<h1>Details</h1>
+<h1>Thông tin xã phường</h1>
 
 <div>
-    <h4>XaPhuong</h4>
+    <h4>Chi tiết</h4>
     <hr />
     <dl class="row">
         <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.MaXP)
+            <p>Mã xã phường</p>
         </dt>
         <dd class="col-sm-10">
             @Html.DisplayFor(model => model.MaXP)
@@ -19,14 +19,14 @@
     </dl>
     <dl class="row">
         <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.TenXP)
+            <p>Tên xã phường</p>
         </dt>
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.TenXP)
         </dd>
     </dl>
         <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.MaTinh)
+            <p>Mã tỉnh</p>
         </dt>
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.MaTinh)
@@ -43,3 +43,7 @@
     <a asp-action="Edit" asp-route-id="@Model?.MaXP">Edit</a> |
     <a asp-action="Index">Back to List</a>
 </div>
+
+<style>
+dl { background-color: #e8e8e8; color: black; }
+</style>

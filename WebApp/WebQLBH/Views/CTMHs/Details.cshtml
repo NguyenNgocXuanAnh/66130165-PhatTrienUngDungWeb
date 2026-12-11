@@ -1,17 +1,17 @@
-@model WebQLBH.Models.CTMH
+﻿@model WebQLBH.Models.CTMH
 
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Chi tiết chi tiết mua hàng";
 }
 
-<h1>Details</h1>
+<h1>Thông tin chi tiết mua hàng</h1>
 
 <div>
-    <h4>CTMH</h4>
+    <h4>Chi tiết</h4>
     <hr />
     <dl class="row">
         <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.MaDMH)
+            <p>Mã đơn mua hàng</p>
         </dt>
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.MaDMH)
@@ -19,7 +19,7 @@
     </dl>
     <dl class="row">
         <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.MaSP)
+            <p>Mã sản phẩm</p>
         </dt>
         <dd class="col-sm-10">
             @Html.DisplayFor(model => model.MaSP)
@@ -27,7 +27,7 @@
     </dl>
     <dl class="row">
         <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.SanPham)
+            <p>Sản phẩm</p>
         </dt>
         <dd class="col-sm-10">
             @Html.DisplayFor(model => model.SanPham.TenSP)
@@ -35,7 +35,7 @@
     </dl>
     <dl class="row">
         <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.SLM)
+            <p>Số lượng mua</p>
         </dt>
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.SLM)
@@ -43,7 +43,7 @@
     </dl>
     <dl class="row">
         <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.DGM)
+            <p>Đơn giá mua</p>
         </dt>
         <dd class="col-sm-10">
             @Html.DisplayFor(model => model.DGM)
@@ -54,3 +54,7 @@
     <a asp-action="Edit" asp-route-id="@Model?.MaDMH">Edit</a> |
     <a asp-action="Index">Back to List</a>
 </div>
+
+<style>
+dl { background-color: #e8e8e8; color: black; }
+</style>

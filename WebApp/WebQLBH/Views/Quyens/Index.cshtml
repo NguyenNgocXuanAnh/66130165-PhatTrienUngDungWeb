@@ -1,24 +1,24 @@
-@model IEnumerable<WebQLBH.Models.Quyen>
+﻿@model IEnumerable<WebQLBH.Models.Quyen>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Quản lý quyền";
 }
 
-<h1>Index</h1>
+<h1>Quản lý quyền</h1>
 
 <p>
-    <a asp-action="Create">Create New</a>
+    <a asp-action="Create">+ Thêm mới ở đây nè</a>
 </p>
 <table class="table">
     <thead>
         <tr>
             <th>
-                @Html.DisplayNameFor(model => model.TenQuyen)
+                Tên quyền
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.MoTa)
+                M o T a
             </th>
-            <th></th>
+            <th>Thao tác</th>
         </tr>
     </thead>
     <tbody>
@@ -31,11 +31,40 @@
                 @Html.DisplayFor(model => item.MoTa)
             </td>
             <td>
-                @Html.ActionLink("Edit", "Edit", new { MaQuyen = item.MaQuyen }) |
-                @Html.ActionLink("Details", "Details", new { MaQuyen = item.MaQuyen }) |
-                @Html.ActionLink("Delete", "Delete", new { MaQuyen = item.MaQuyen })
+                @Html.ActionLink("Sửa", "Edit", new { MaQuyen = item.MaQuyen }) |
+                @Html.ActionLink("Chi tiết", "Details", new { MaQuyen = item.MaQuyen }) |
+                @Html.ActionLink("Xóa", "Delete", new { MaQuyen = item.MaQuyen })
             </td>
         </tr>
 }
     </tbody>
 </table>
+
+<style>
+    .table {
+        width: 100%;
+        border-collapse: separate; /* Bắt buộc có để border-radius hoạt động */
+        border-spacing: 0;
+        border: 2px solid #8a9a5b;
+        border-radius: 20px;
+        overflow: hidden; /* Cắt phần nền/viền tràn ra ở 4 góc */
+    }
+
+        /* Bo viền trên cùng cho hàng tiêu đề */
+        .table th {
+            border-bottom: 1px solid #8a9a5b;
+            background-color: #8c8c8c; /* Màu nền cho bảng */
+        }
+
+        .table th, .table td {
+            border-right: 1px solid #8a9a5b;
+        }
+
+    p a {
+        background-color: #8a9a5b;
+        color: black;
+        padding: 8px 15px;
+        text-decoration: none;
+        border-radius: 5px;
+    }
+</style>

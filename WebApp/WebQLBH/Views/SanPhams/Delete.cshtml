@@ -1,18 +1,18 @@
-@model WebQLBH.Models.SanPham
+﻿@model WebQLBH.Models.SanPham
 
 @{
-    ViewData["Title"] = "Delete";
+    ViewData["Title"] = "Xóa sản phẩm";
 }
 
-<h1>Delete</h1>
+<h1>Xóa sản phẩm</h1>
 
-<h3>Are you sure you want to delete this?</h3>
+<h3>Bạn chắc chắn muốn xóa sản phẩm này?</h3>
 <div>
-    <h4>WebQLBH.Models.SanPham</h4>
+    <h4>Hành động không thể hoàn tác</h4>
     <hr />
     <dl class="row">
         <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.TenSP)
+            <p>Tên sản phẩm</p>
         </dt>
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.TenSP)
@@ -20,7 +20,7 @@
     </dl>
     <dl class="row">
         <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.DonGia)
+            <p>Đơn giá</p>
         </dt>
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.DonGia)
@@ -28,7 +28,7 @@
     </dl>
     <dl class="row">
         <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.AnhSP)
+            <p>Ảnh sản phẩm</p>
         </dt>
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.AnhSP)
@@ -36,7 +36,7 @@
     </dl>
     <dl class="row">
         <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.MoTaTT)
+            <p>Mô tả tóm tắt</p>
         </dt>
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.MoTaTT)
@@ -44,7 +44,7 @@
     </dl>
     <dl class="row">
         <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.ThongTinCT)
+            <p>Thông tin chi tiết</p>
         </dt>
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.ThongTinCT)
@@ -52,7 +52,7 @@
     </dl>
     <dl class="row">
         <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.MaDVT)
+            <p>Mã đơn vị tính</p>
         </dt>
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.MaDVT)
@@ -68,7 +68,7 @@
     </dl>
     <dl class="row">
         <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.MaLSP)
+            <p>Mã loại sản phẩm</p>
         </dt>
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.MaLSP)
@@ -88,3 +88,8 @@
         <a asp-action="Index">Back to List</a>
     </form>
 </div>
+
+<style>
+h3 { color: red; }
+dl { background-color: #e8e8e8; }
+</style>

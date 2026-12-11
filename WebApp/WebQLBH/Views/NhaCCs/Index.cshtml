@@ -1,36 +1,36 @@
-@model IEnumerable<WebQLBH.Models.NhaCC>
+﻿@model IEnumerable<WebQLBH.Models.NhaCC>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Quản lý nhà cung cấp";
 }
 
-<h1>Index</h1>
+<h1>Quản lý nhà cung cấp</h1>
 
 <p>
-    <a asp-action="Create">Create New</a>
+    <a asp-action="Create">+ Thêm mới ở đây nè</a>
 </p>
 <table class="table">
     <thead>
         <tr>
             <th>
-                @Html.DisplayNameFor(model => model.TenNCC)
+                Tên nhà cung cấp
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.DienThoai)
+                Điện thoại
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.Email)
+                Email
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.DiaChi)
+                Địa chỉ
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.MaXP)
+                Mã xã phường
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.XaPhuong)
+                X a P h u o n g
             </th>
-            <th></th>
+            <th>Thao tác</th>
         </tr>
     </thead>
     <tbody>
@@ -55,11 +55,40 @@
                 @Html.DisplayFor(model => item.XaPhuong.TenXP)
             </td>
             <td>
-				@Html.ActionLink("Edit", "Edit", new { MaNCC = item.MaNCC }) |
-				@Html.ActionLink("Details", "Details", new { MaNCC = item.MaNCC }) |
-                @Html.ActionLink("Delete", "Delete", new { MaNCC = item.MaNCC })
+				@Html.ActionLink("Sửa", "Edit", new { MaNCC = item.MaNCC }) |
+				@Html.ActionLink("Chi tiết", "Details", new { MaNCC = item.MaNCC }) |
+                @Html.ActionLink("Xóa", "Delete", new { MaNCC = item.MaNCC })
             </td>
         </tr>
 }
     </tbody>
 </table>
+
+<style>
+    .table {
+        width: 100%;
+        border-collapse: separate; /* Bắt buộc có để border-radius hoạt động */
+        border-spacing: 0;
+        border: 2px solid #8a9a5b;
+        border-radius: 20px;
+        overflow: hidden; /* Cắt phần nền/viền tràn ra ở 4 góc */
+    }
+
+        /* Bo viền trên cùng cho hàng tiêu đề */
+        .table th {
+            border-bottom: 1px solid #8a9a5b;
+            background-color: #8c8c8c; /* Màu nền cho bảng */
+        }
+
+        .table th, .table td {
+            border-right: 1px solid #8a9a5b;
+        }
+
+    p a {
+        background-color: #8a9a5b;
+        color: black;
+        padding: 8px 15px;
+        text-decoration: none;
+        border-radius: 5px;
+    }
+</style>
