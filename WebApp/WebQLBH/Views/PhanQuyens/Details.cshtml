@@ -1,4 +1,4 @@
-﻿@model WebQLBH.Models.PhanQuyen
+@model WebQLBH.Models.PhanQuyen
 
 @{
     ViewData["Title"] = "Chi tiết phân quyền";
@@ -44,7 +44,8 @@
     </dl>
 </div>
 <div>
-    <a asp-action="Edit" asp-route-id="@Model?.MaQuyen">Edit</a> |
+    @* <a asp-action="Edit" asp-route-id="@Model?.MaQuyen">Edit</a> | *@
+    @Html.ActionLink("Sửa", "Edit", new { MaQuyen = Model?.MaQuyen, MaNV = Model?.MaNV }) |
     <a asp-action="Index">Back to List</a>
 </div>
 

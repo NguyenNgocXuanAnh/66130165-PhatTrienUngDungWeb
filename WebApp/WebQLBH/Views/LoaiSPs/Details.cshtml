@@ -1,4 +1,4 @@
-﻿@model WebQLBH.Models.LoaiSP
+@model WebQLBH.Models.LoaiSP
 
 @{
     ViewData["Title"] = "Chi tiết loại sản phẩm";
@@ -33,7 +33,8 @@
     </dl>
 </div>
 <div>
-    <a asp-action="Edit" asp-route-id="@Model?.MaLSP">Edit</a> |
+    @* <a asp-action="Edit" asp-route-id="@Model?.MaLSP">Edit</a> | *@
+    @Html.ActionLink("Sửa", "Edit", new { MaLSP = Model?.MaLSP }) |
     <a asp-action="Index">Back to List</a>
 </div>
 

@@ -1,4 +1,4 @@
-﻿@model WebQLBH.Models.NhaCC
+@model WebQLBH.Models.NhaCC
 
 @{
     ViewData["Title"] = "Chi tiết nhà cung cấp";
@@ -54,7 +54,8 @@
     </dl>
 </div>
 <div>
-    <a asp-action="Edit" asp-route-id="@Model?.MaNCC">Edit</a> |
+    @* <a asp-action="Edit" asp-route-id="@Model?.MaNCC">Edit</a> | *@
+    @Html.ActionLink("Sửa", "Edit", new { MaNCC = Model?.MaNCC }) |
     <a asp-action="Index">Back to List</a>
 </div>
 

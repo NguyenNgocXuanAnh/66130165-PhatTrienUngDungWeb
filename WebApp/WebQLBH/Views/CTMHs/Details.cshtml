@@ -1,4 +1,4 @@
-﻿@model WebQLBH.Models.CTMH
+@model WebQLBH.Models.CTMH
 
 @{
     ViewData["Title"] = "Chi tiết chi tiết mua hàng";
@@ -51,7 +51,8 @@
     </dl>
 </div>
 <div>
-    <a asp-action="Edit" asp-route-id="@Model?.MaDMH">Edit</a> |
+    @* <a asp-action="Edit" asp-route-id="@Model?.MaDMH">Edit</a> | *@
+    @Html.ActionLink("Sửa", "Edit", new { MaDMH = Model?.MaDMH, MaSP = Model?.MaSP }) |
     <a asp-action="Index">Back to List</a>
 </div>
 

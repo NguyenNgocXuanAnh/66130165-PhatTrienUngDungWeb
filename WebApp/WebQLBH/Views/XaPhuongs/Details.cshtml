@@ -1,4 +1,4 @@
-﻿@model WebQLBH.Models.XaPhuong
+@model WebQLBH.Models.XaPhuong
 
 @{
     ViewData["Title"] = "Chi tiết xã phường";
@@ -40,7 +40,8 @@
     </dl>
 </div>
 <div>
-    <a asp-action="Edit" asp-route-id="@Model?.MaXP">Edit</a> |
+    @* <a asp-action="Edit" asp-route-id="@Model?.MaXP">Edit</a> | *@
+    @Html.ActionLink("Sửa", "Edit", new { MaXP = Model?.MaXP }) |
     <a asp-action="Index">Back to List</a>
 </div>
 

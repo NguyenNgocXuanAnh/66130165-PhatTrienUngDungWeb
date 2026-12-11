@@ -1,4 +1,4 @@
-﻿@model WebQLBH.Models.SanPham
+@model WebQLBH.Models.SanPham
 
 @{
     ViewData["Title"] = "Chi tiết sản phẩm";
@@ -74,7 +74,8 @@
         </dd>
 </div>
 <div>
-    <a asp-action="Edit" asp-route-id="@Model?.MaSP">Edit</a> |
+    @* <a asp-action="Edit" asp-route-id="@Model?.MaSP">Edit</a> | *@
+    @Html.ActionLink("Sửa", "Edit", new { MaSP = Model?.MaSP }) |
     <a asp-action="Index">Back to List</a>
 </div>
 

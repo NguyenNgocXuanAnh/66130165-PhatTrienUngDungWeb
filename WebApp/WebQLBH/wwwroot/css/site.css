@@ -23,8 +23,9 @@ body {
 
 /* Custom Navbar Styling */
 .custom-navbar {
-  background: linear-gradient(180deg, #7c8d50 0%, #687840 100%);
-  border-bottom: 2px solid #556333 !important;
+  background-color: #242142;
+  box-shadow: none;
+  border-bottom: none;
   padding: 0;
 }
 
@@ -37,7 +38,7 @@ body {
 
 .custom-navbar .navbar-brand:hover,
 .custom-navbar .navbar-brand:focus {
-  color: #f0f5e1;
+  color: #e0ddf5;
 }
 
 .custom-navbar .navbar-nav {

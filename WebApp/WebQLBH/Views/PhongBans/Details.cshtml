@@ -1,4 +1,4 @@
-﻿@model WebQLBH.Models.PhongBan
+@model WebQLBH.Models.PhongBan
 
 @{
     ViewData["Title"] = "Chi tiết phòng ban";
@@ -19,7 +19,8 @@
     </dl>
 </div>
 <div>
-    <a asp-action="Edit" asp-route-id="@Model?.MaPB">Edit</a> |
+    @* <a asp-action="Edit" asp-route-id="@Model?.MaPB">Edit</a> | *@
+    @Html.ActionLink("Sửa", "Edit", new { MaPB = Model?.MaPB }) |
     <a asp-action="Index">Back to List</a>
 </div>
 

@@ -1,4 +1,4 @@
-﻿@model WebQLBH.Models.DonViTinh
+@model WebQLBH.Models.DonViTinh
 
 @{
     ViewData["Title"] = "Chi tiết đơn vị tính";
@@ -19,7 +19,8 @@
     </dl>
 </div>
 <div>
-    <a asp-action="Edit" asp-route-id="@Model?.MaDVT">Edit</a> |
+    @* <a asp-action="Edit" asp-route-id="@Model?.MaDVT">Edit</a> | *@
+    @Html.ActionLink("Sửa", "Edit", new { MaDVT = Model?.MaDVT }) |
     <a asp-action="Index">Back to List</a>
 </div>
 
