@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("WebQLBH")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+34bca5242a4b98e8a5117397543afee028197eb6")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2e1b04ad987a9c9ceaf0981d0b1284893d804ee9")]
 [assembly: System.Reflection.AssemblyProductAttribute("WebQLBH")]
 [assembly: System.Reflection.AssemblyTitleAttribute("WebQLBH")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

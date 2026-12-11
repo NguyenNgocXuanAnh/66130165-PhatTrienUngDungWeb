@@ -1,4 +1,4 @@
-@model IEnumerable<WebQLBH.Models.PhanQuyen>
+@model IEnumerable<WebQLBH.Models.CTMH>
 
 @{
     ViewData["Title"] = "Index";
@@ -13,10 +13,16 @@
     <thead>
         <tr>
             <th>
-                @Html.DisplayNameFor(model => model.Quyen)
+                @Html.DisplayNameFor(model => model.MaDMH)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.NhanVien)
+                @Html.DisplayNameFor(model => model.SanPham)
+            </th>
+            <th>
+				@Html.DisplayNameFor(model => model.SLM)
+            </th>
+            <th>
+				@Html.DisplayNameFor(model => model.DGM)
             </th>
             <th></th>
         </tr>
@@ -25,17 +31,21 @@
 @foreach (var item in Model) {
         <tr>
             <td>
-                @Html.DisplayFor(model => item.Quyen.TenQuyen)
+                @Html.DisplayFor(model => item.MaDMH)
             </td>
             <td>
-                @Html.DisplayFor(model => item.NhanVien.HoNV)
-				@Html.DisplayFor(model => item.NhanVien.TenNV)
+                @Html.DisplayFor(model => item.SanPham.TenSP)
             </td>
-
             <td>
-                @Html.ActionLink("Edit", "Edit", new { MaQuyen = item.MaQuyen, MaNV = item.MaNV }) |
-                @Html.ActionLink("Details", "Details", new { MaQuyen = item.MaQuyen, MaNV = item.MaNV }) |
-                @Html.ActionLink("Delete", "Delete", new { MaQuyen = item.MaQuyen, MaNV = item.MaNV })
+                @Html.DisplayFor(model => item.SLM)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.DGM)
+            </td>
+            <td>
+                @Html.ActionLink("Edit", "Edit", new { MaDMH = item.MaDMH, MaSP = item.MaSP }) |
+                @Html.ActionLink("Details", "Details", new { MaDMH = item.MaDMH, MaSP = item.MaSP }) |
+                @Html.ActionLink("Delete", "Delete", new { MaDMH = item.MaDMH, MaSP = item.MaSP })
             </td>
         </tr>
 }
