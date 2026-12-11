@@ -53,9 +53,9 @@ namespace WebQLBH.Controllers
             return RedirectToAction(nameof(Index));
         }
         // GET: CTMHs/Edit
-        public async Task<IActionResult> Edit(CTMH ctmh)
+        public async Task<IActionResult> Edit(string MaDMH, string MaSP)
         {
-            var dsCTMH = _context.CTMH_CT(ctmh.MaDMH, ctmh.MaSP);
+            var dsCTMH = _context.CTMH_CT(MaDMH, MaSP);
             var dsSanPham = _context.SanPham_CT(dsCTMH.MaSP);
             var dsDonMH = _context.DonMH_CT(dsCTMH.MaDMH);
             return View(dsCTMH);
@@ -64,7 +64,7 @@ namespace WebQLBH.Controllers
         // POST: CTMHs/Edit
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(string MaDMH, string MaSP, [Bind("MaDMH,MaSP,SLM,DGM")] CTMH ctmh)
+        public async Task<IActionResult> Edit([Bind("MaDMH,MaSP,SLM,DGM")] CTMH ctmh)
         {
             _context.CTMH_Sua(ctmh);
             return RedirectToAction(nameof(Index));

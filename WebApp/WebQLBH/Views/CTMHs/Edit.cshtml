@@ -1,4 +1,4 @@
-@model WebQLBH.Models.PhanQuyen
+@model WebQLBH.Models.CTMH
 
 @{
     ViewData["Title"] = "Edit";
@@ -6,26 +6,36 @@
 
 <h1>Edit</h1>
 
-<h4>Phan Quyen</h4>
+<h4>Chi Tiết Mua Hàng</h4>
 <hr />
 <div class="row">
     <div class="col-md-4">
         <form asp-action="Edit">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <input type="hidden" name="MaQuyenCu" value="@Model.MaQuyen" />
+            <input type="hidden" asp-for="MaDMH" />
+            <input type="hidden" asp-for="MaSP" />
             <div class="form-group">
-                <label asp-for="MaQuyen" class="control-label"></label>
-                <input asp-for="MaQuyen" class="form-control" />
-                <span asp-validation-for="MaQuyen" class="text-danger"></span>
+                <label asp-for="MaDMH" class="control-label"></label>
+                <input asp-for="MaDMH" class="form-control" disabled />
             </div>
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <input type="hidden" name="MaNVCu" value="@Model.MaNV" />
+
             <div class="form-group">
-                <label asp-for="MaNV" class="control-label"></label>
-                <input asp-for="MaNV" class="form-control" />
-                <span asp-validation-for="MaNV" class="text-danger"></span>
+                <label asp-for="MaSP" class="control-label"></label>
+                <input asp-for="MaSP" class="form-control" disabled />
             </div>
             <div class="form-group">
+                <label asp-for="SLM" class="control-label"></label>
+                <input asp-for="SLM" class="form-control" />
+                <span asp-validation-for="SLM" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="DGM" class="control-label"></label>
+                <input asp-for="DGM" class="form-control" />
+                <span asp-validation-for="DGM" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mt-3">
                 <input type="submit" value="Save" class="btn btn-primary" />
             </div>
         </form>
