@@ -1,4 +1,4 @@
-@model WebQLBH.Models.PhanQuyen
+@model WebQLBH.Models.CTMH 
 
 @{
     ViewData["Title"] = "Create";
@@ -6,7 +6,7 @@
 
 <h1>Create</h1>
 
-<h4>PhanQuyen</h4>
+<h4>CTMH</h4>
 <hr />
 <div class="row">
     <div class="col-md-4">
@@ -14,15 +14,26 @@
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
             <div class="form-group">
-                <label asp-for="MaQuyen" class="control-label"></label>
-                <input asp-for="MaQuyen" class="form-control" />
-                <span asp-validation-for="MaQuyen" class="text-danger"></span>
+                <label asp-for="MaDMH" class="control-label"></label>
+                <input asp-for="MaDMH" class="form-control" />
+                <span asp-validation-for="MaDMH" class="text-danger"></span>
             </div>
 
             <div class="form-group">
-                <label asp-for="MaNV" class="control-label"></label>
-                <input asp-for="MaNV" class="form-control" />
-                <span asp-validation-for="MaNV" class="text-danger"></span>
+                <label asp-for="MaSP" class="control-label"></label>
+                <input asp-for="MaSP" class="form-control" />
+                <span asp-validation-for="MaSP" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="SLM" class="control-label"></label>
+                <input asp-for="SLM" class="form-control" />
+                <span asp-validation-for="SLM" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="DGM" class="control-label"></label>
+                <input asp-for="DGM" class="form-control" />
+                <span asp-validation-for="DGM" class="text-danger"></span>
             </div>
             <div class="form-group">
                 <input type="submit" value="Create" class="btn btn-primary" />
