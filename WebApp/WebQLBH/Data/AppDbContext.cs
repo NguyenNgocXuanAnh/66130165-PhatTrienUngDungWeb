@@ -8,6 +8,12 @@ namespace WebQLBH.Data
     public class AppDbContext : DbContext
     {
         public AppDbContext(DbContextOptions<AppDbContext> opts) : base(opts) { }
+        // không có 2 hàm trùng tên (OnModelCreating) nên bảng nào có từ 2 khóa chính trở lên khai báo ở trên này
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<PhanQuyen>().HasKey(c => new { c.MaQuyen, c.MaNV });
+            modelBuilder.Entity<CTMH>().HasKey(c => new { c.MaDMH, c.MaSP });
+        }
 
         //1. Lập trình các hàm thao tác trên bảng DonViTinh
         public DbSet<DonViTinh> DonViTinhs { get; set; }
@@ -456,10 +462,6 @@ namespace WebQLBH.Data
             return kq;
         }
         public DbSet<PhanQuyen> PhanQuyens { get; set; }
-        protected override void OnModelCreating(ModelBuilder modelBuilder)
-        {
-            modelBuilder.Entity<PhanQuyen>().HasKey(c => new { c.MaQuyen, c.MaNV });
-        }
         public async Task<List<PhanQuyen>> PhanQuyen_DS()
         {
             return await PhanQuyens.FromSqlRaw("EXEC PhanQuyen_DS").ToListAsync();
@@ -611,6 +613,70 @@ namespace WebQLBH.Data
             cmd.CommandText = "DonMH_Xoa";
             cmd.CommandType = CommandType.StoredProcedure;
             cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaDMH", MaDMH));
+            Database.OpenConnection();
+            var kq = cmd.ExecuteNonQuery();
+            Database.CloseConnection();
+            return kq;
+        }
+        //public DbSet<PhanQuyen> PhanQuyens { get; set; }
+        //protected override void OnModelCreating(ModelBuilder modelBuilder)
+        //{
+        //    modelBuilder.Entity<PhanQuyen>().HasKey(c => new { c.MaQuyen, c.MaNV });
+        //}
+        //public async Task<List<PhanQuyen>> PhanQuyen_DS()
+        //{
+        //    return await PhanQuyens.FromSqlRaw("EXEC PhanQuyen_DS").ToListAsync();
+        //}
+        public DbSet<CTMH> CTMHs { get; set; }
+        
+        public async Task<List<CTMH>> CTMH_DS()
+        {
+            return await CTMHs.FromSqlRaw("EXEC CTMH_DS").ToListAsync();
+        }
+        public CTMH? CTMH_CT(string MaDMH, string MaSP)
+        {
+            var p = new[]
+            {
+                new Microsoft.Data.SqlClient.SqlParameter("@MaDMH", MaDMH),
+                new Microsoft.Data.SqlClient.SqlParameter("@MaSP", MaSP)
+            };
+            return CTMHs.FromSqlRaw("EXEC CTMH_CT @MaDMH, @MaSP", p).ToList().FirstOrDefault();
+        }
+        public int CTMH_Them(CTMH ctmh)
+        {
+            var cmd = Database.GetDbConnection().CreateCommand();
+            cmd.CommandText = "CTMH_Them";
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaDMH", ctmh.MaDMH));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaSP", ctmh.MaSP));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@SoLuong", ctmh.SLM));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@DonGia", ctmh.DGM));
+            Database.OpenConnection();
+            var kq = cmd.ExecuteNonQuery();
+            Database.CloseConnection();
+            return kq;
+        }
+        public int CTMH_Sua(CTMH ctmh)
+        {
+            var cmd = Database.GetDbConnection().CreateCommand();
+            cmd.CommandText = "CTMH_Sua";
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaDMH", ctmh.MaDMH));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaSP", ctmh.MaSP));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@SoLuong", ctmh.SLM));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@DonGia", ctmh.DGM));
+            Database.OpenConnection();
+            var kq = cmd.ExecuteNonQuery();
+            Database.CloseConnection();
+            return kq;
+        }
+        public int CTMH_Xoa(string MaDMH, string MaSP)
+        {
+            var cmd = Database.GetDbConnection().CreateCommand();
+            cmd.CommandText = "CTMH_Xoa";
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaDMH", MaDMH));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaSP", MaSP));
             Database.OpenConnection();
             var kq = cmd.ExecuteNonQuery();
             Database.CloseConnection();
