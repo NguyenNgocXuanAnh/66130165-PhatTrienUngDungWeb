@@ -3,6 +3,10 @@
   "WorkspaceRootPath": "E:\\BAITAP\\66130165-PhatTrienUngDungWeb\\WebApp\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{42C00685-87BB-4BD4-A450-134601A23C3F}|WebQLBH\\WebQLBH.csproj|e:\\baitap\\66130165-phattrienungdungweb\\webapp\\webqlbh\\views\\khachhangs\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{42C00685-87BB-4BD4-A450-134601A23C3F}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\khachhangs\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{42C00685-87BB-4BD4-A450-134601A23C3F}|WebQLBH\\WebQLBH.csproj|e:\\baitap\\66130165-phattrienungdungweb\\webapp\\webqlbh\\controllers\\khachhangscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{42C00685-87BB-4BD4-A450-134601A23C3F}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\controllers\\khachhangscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -13,10 +17,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{42C00685-87BB-4BD4-A450-134601A23C3F}|WebQLBH\\WebQLBH.csproj|e:\\baitap\\66130165-phattrienungdungweb\\webapp\\webqlbh\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{42C00685-87BB-4BD4-A450-134601A23C3F}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{42C00685-87BB-4BD4-A450-134601A23C3F}|WebQLBH\\WebQLBH.csproj|e:\\baitap\\66130165-phattrienungdungweb\\webapp\\webqlbh\\views\\khachhangs\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{42C00685-87BB-4BD4-A450-134601A23C3F}|WebQLBH\\WebQLBH.csproj|solutionrelative:webqlbh\\views\\khachhangs\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{42C00685-87BB-4BD4-A450-134601A23C3F}|WebQLBH\\WebQLBH.csproj|e:\\baitap\\66130165-phattrienungdungweb\\webapp\\webqlbh\\views\\loaisps\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
@@ -382,7 +382,7 @@
       "DocumentGroups": [
         {
           "DockedHeight": 414,
-          "SelectedChildIndex": 3,
+          "SelectedChildIndex": 2,
           "Children": [
             {
               "$type": "Bookmark",
@@ -390,7 +390,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "HomeController.cs",
               "DocumentMoniker": "E:\\BAITAP\\66130165-PhatTrienUngDungWeb\\WebApp\\WebQLBH\\Controllers\\HomeController.cs",
               "RelativeDocumentMoniker": "WebQLBH\\Controllers\\HomeController.cs",
@@ -403,20 +403,20 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 0,
               "Title": "Index.cshtml",
               "DocumentMoniker": "E:\\BAITAP\\66130165-PhatTrienUngDungWeb\\WebApp\\WebQLBH\\Views\\KhachHangs\\Index.cshtml",
               "RelativeDocumentMoniker": "WebQLBH\\Views\\KhachHangs\\Index.cshtml",
               "ToolTip": "E:\\BAITAP\\66130165-PhatTrienUngDungWeb\\WebApp\\WebQLBH\\Views\\KhachHangs\\Index.cshtml",
               "RelativeToolTip": "WebQLBH\\Views\\KhachHangs\\Index.cshtml",
-              "ViewState": "AgIAACAAAAAAAAAAAAAAAFMAAABIAAAAAAAAAA==",
+              "ViewState": "AgIAAAsAAAAAAAAAAAAAABwAAAARAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-12-16T06:31:44.95Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "KhachHangsController.cs",
               "DocumentMoniker": "E:\\BAITAP\\66130165-PhatTrienUngDungWeb\\WebApp\\WebQLBH\\Controllers\\KhachHangsController.cs",
               "RelativeDocumentMoniker": "WebQLBH\\Controllers\\KhachHangsController.cs",
@@ -429,7 +429,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "LoaiSPsController.cs",
               "DocumentMoniker": "E:\\BAITAP\\66130165-PhatTrienUngDungWeb\\WebApp\\WebQLBH\\Controllers\\LoaiSPsController.cs",
               "RelativeDocumentMoniker": "WebQLBH\\Controllers\\LoaiSPsController.cs",

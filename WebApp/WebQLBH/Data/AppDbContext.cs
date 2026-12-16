@@ -770,5 +770,33 @@ namespace WebQLBH.Data
             Database.CloseConnection();
             return kq;
         }
+        public int DonBH_Sua(DonBH dbh)
+        {
+            var cmd = Database.GetDbConnection().CreateCommand();
+            cmd.CommandText = "DonBH_Sua";
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaDBH", dbh.MaDBH));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@NgayDat", dbh.NgayDat));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@NgayGiao", dbh.NgayGiao ?? (object)DBNull.Value));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("DCGH", dbh.DCGH));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaXP", dbh.MaXP));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaNV", dbh.MaNV));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaKH", dbh.MaKH));
+            Database.OpenConnection();
+            var kq = cmd.ExecuteNonQuery();
+            Database.CloseConnection();
+            return kq;
+        }
+        public int DonBH_Xoa(string MaDBH)
+        {
+            var cmd = Database.GetDbConnection().CreateCommand();
+            cmd.CommandText = "DonBH_Xoa";
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaDBH", MaDBH));
+            Database.OpenConnection();
+            var kq = cmd.ExecuteNonQuery();
+            Database.CloseConnection();
+            return kq;
+        }
     }
 }

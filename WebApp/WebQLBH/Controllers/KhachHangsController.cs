@@ -26,21 +26,11 @@ public class KhachHangsController : Controller
     }
 
     // GET: KHACHHANGS/Details/5
-    public async Task<IActionResult> Details(short? makh)
+    public async Task<IActionResult> Details(KhachHang kh)
     {
-        if (makh == null)
-        {
-            return NotFound();
-        }
-
-        var khachhang = await _context.KhachHangs
-            .FirstOrDefaultAsync(m => m.MaKH == makh);
-        if (khachhang == null)
-        {
-            return NotFound();
-        }
-
-        return View(khachhang);
+        var dsKhachHang = _context.KhachHang_CT(kh.MaKH);
+        dsKhachHang.XaPhuong = _context.XaPhuong_CT(dsKhachHang.MaXP);
+        return View(dsKhachHang);
     }
 
     // GET: KHACHHANGS/Create
