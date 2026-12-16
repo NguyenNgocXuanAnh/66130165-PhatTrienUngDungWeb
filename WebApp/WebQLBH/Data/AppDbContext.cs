@@ -741,5 +741,10 @@ namespace WebQLBH.Data
             Database.CloseConnection();
             return kq;
         }
+        public DbSet <DonBH> DonBHs { get; set; }
+        public List<DonBH> DonBH_DS()
+        {
+            return DonBHs.FromSqlRaw("EXEC DonBH_DS").ToList();
+        }
     }
 }
