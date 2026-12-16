@@ -754,5 +754,13 @@ namespace WebQLBH.Data
             };
             return DonBHs.FromSqlRaw("EXEC DonBH_CT @MaDBH", p).ToList().FirstOrDefault(); 
         }
+        public int DonBH_Them(DonBH dbh)
+        {
+            var cmd = Database.GetDbConnection().CreateCommand();
+            cmd.CommandText = "DonBH_Them";
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@NgayDat", dbh.NgayDat));
+
+        }
     }
 }
