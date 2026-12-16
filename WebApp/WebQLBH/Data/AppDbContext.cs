@@ -683,6 +683,9 @@ namespace WebQLBH.Data
             return kq;
         }
         public DbSet<KhachHang> KhachHangs { get; set; }
-
+        public List<KhachHang> KhachHang_DS()
+        {
+            return KhachHangs.FromSqlRaw("EXEC KhachHang_DS").ToList();
+        }
     }
 }
