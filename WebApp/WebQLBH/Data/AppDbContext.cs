@@ -712,5 +712,34 @@ namespace WebQLBH.Data
             Database.CloseConnection();
             return kq;
         }
+        public int KhachHang_Sua(KhachHang kh)
+        {
+            var cmd = Database.GetDbConnection().CreateCommand();
+            cmd.CommandText = "KhachHang_Sua";
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaKH", kh.MaKH));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@TenKH", kh.TenKH));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@DienThoai", kh.DienThoai ?? (object)DBNull.Value));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@Email", kh.Email ?? (object)DBNull.Value));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@DiaChi", kh.DiaChi));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaXP", kh.MaXP));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@TenDN", kh.TenDN));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MatKhau", kh.MatKhau));
+            Database.OpenConnection();
+            var kq = cmd.ExecuteNonQuery();
+            Database.CloseConnection();
+            return kq;
+        }
+        public int KhachHang_Xoa(short MaKH)
+        {
+            var cmd = Database.GetDbConnection().CreateCommand();
+            cmd.CommandText = "KhachHang_Xoa";
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaKH", MaKH));
+            Database.OpenConnection();
+            var kq = cmd.ExecuteNonQuery();
+            Database.CloseConnection();
+            return kq;
+        }
     }
 }
