@@ -16,7 +16,7 @@ namespace WebQLBH.Controllers
         // GET: PhanQuyens
         public async Task<IActionResult> Index()
         {
-            var dsPhanQuyen = await _context.PhanQuyen_DS();
+            var dsPhanQuyen = _context.PhanQuyen_DS();
             var dsQuyen = _context.Quyen_DS().ToList();
             var dsNhanVien = _context.NhanVien_DS().ToList();
 

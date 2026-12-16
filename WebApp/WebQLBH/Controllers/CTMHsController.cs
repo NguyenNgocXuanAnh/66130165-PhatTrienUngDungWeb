@@ -16,7 +16,7 @@ namespace WebQLBH.Controllers
         // GET: CTMHs
         public async Task<IActionResult> Index()
         {
-            var dsCTMH = await _context.CTMH_DS();
+            var dsCTMH = _context.CTMH_DS();
             var dsSanPham = _context.SanPham_DS().ToList();
             var dsDonMH = _context.DonMH_DS().ToList();
 

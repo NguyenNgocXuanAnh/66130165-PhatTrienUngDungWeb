@@ -1,0 +1,83 @@
+@model IEnumerable<WebQLBH.Models.KhachHang>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.HoKH)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TenKH)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DienThoai)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Email)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DiaChi)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.MaXP)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.XaPhuong)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TenDN)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.MatKhau)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.HoKH)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.TenKH)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.DienThoai)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Email)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.DiaChi)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.MaXP)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.XaPhuong)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.TenDN)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.MatKhau)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.MaKH">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.MaKH">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.MaKH">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
