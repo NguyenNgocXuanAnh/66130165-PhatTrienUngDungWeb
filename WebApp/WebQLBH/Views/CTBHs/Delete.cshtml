@@ -1,0 +1,64 @@
+﻿@model WebQLBH.Models.CTMH
+
+@{
+    ViewData["Title"] = "Xóa chi tiết mua hàng";
+}
+
+<h1>Xóa chi tiết mua hàng</h1>
+
+<h3>Bạn chắc chắn muốn xóa chi tiết mua hàng này?</h3>
+<div>
+    <h4>Hành động không thể hoàn tác</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            <p>Mã đơn mua hàng</p>
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.MaDMH)
+        </dd>
+    </dl>
+    <dl class="row">
+        <dt class="col-sm-2">
+            <p>Mã sản phẩm</p>
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.MaSP)
+        </dd>
+    </dl>
+    <dl class="row">
+        <dt class="col-sm-2">
+            <p>Sản phẩm</p>
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.SanPham.TenSP)
+        </dd>
+    </dl>
+    <dl class="row">
+        <dt class="col-sm-2">
+            <p>Số lượng mua</p>
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.SLM)
+        </dd>
+    </dl>
+    <dl class="row">
+        <dt class="col-sm-2">
+            <p>Đơn giá mua</p>
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.DGM)
+        </dd>
+    </dl>
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="MaDMH" />
+        <input type="hidden" asp-for="MaSP" />
+        <input type="submit" value="Delete" class="btn btn-danger" /> |
+        <a asp-action="Index">Back to List</a>
+    </form>
+</div>
+
+<style>
+h3 { color: red; }
+dl { background-color: #e8e8e8; }
+</style>

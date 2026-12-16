@@ -1,0 +1,61 @@
+@model WebQLBH.Models.CTMH
+
+@{
+    ViewData["Title"] = "Chi tiết chi tiết mua hàng";
+}
+
+<h1>Thông tin chi tiết mua hàng</h1>
+
+<div>
+    <h4>Chi tiết</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            <p>Mã đơn mua hàng</p>
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.MaDMH)
+        </dd>
+    </dl>
+    <dl class="row">
+        <dt class="col-sm-2">
+            <p>Mã sản phẩm</p>
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.MaSP)
+        </dd>
+    </dl>
+    <dl class="row">
+        <dt class="col-sm-2">
+            <p>Sản phẩm</p>
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.SanPham.TenSP)
+        </dd>
+    </dl>
+    <dl class="row">
+        <dt class = "col-sm-2">
+            <p>Số lượng mua</p>
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.SLM)
+        </dd>
+    </dl>
+    <dl class="row">
+        <dt class="col-sm-2">
+            <p>Đơn giá mua</p>
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.DGM)
+        </dd>
+    </dl>
+</div>
+<div>
+    @* <a asp-action="Edit" asp-route-id="@Model?.MaDMH">Edit</a> | *@
+    @Html.ActionLink("Sửa", "Edit", new { MaDMH = Model?.MaDMH, MaSP = Model?.MaSP }) |
+    <a asp-action="Index">Back to List</a>
+</div>
+
+<style>
+dl { background-color: #e8e8e8; color: black; }
+</style>

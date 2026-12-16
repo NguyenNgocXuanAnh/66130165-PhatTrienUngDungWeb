@@ -12,12 +12,12 @@ namespace WebQLBH.Models
         public string DCGH { get; set; }
         public string MaXP { get; set; }
         [ForeignKey("MaXP")]
-        public XaPhuong XaPhuong { get; set; }
+        public XaPhuong? XaPhuong { get; set; }
         public byte MaNV { get; set; }
         [ForeignKey("MaNV")]
-        public NhanVien NhanVien { get; set; }
+        public NhanVien? NhanVien { get; set; }
         public short MaKH { get; set; }
         [ForeignKey("MaKH")]
-        public KhachHang Khachhang { get; set; }
+        public KhachHang? KhachHang { get; set; }
     }
 }

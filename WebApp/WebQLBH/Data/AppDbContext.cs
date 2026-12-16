@@ -13,6 +13,8 @@ namespace WebQLBH.Data
         {
             modelBuilder.Entity<PhanQuyen>().HasKey(c => new { c.MaQuyen, c.MaNV });
             modelBuilder.Entity<CTMH>().HasKey(c => new { c.MaDMH, c.MaSP });
+            modelBuilder.Entity<CTBH>().HasKey(c => new { c.MaDBH, c.MaSP });
+
         }
 
         //1. Lập trình các hàm thao tác trên bảng DonViTinh
@@ -793,6 +795,61 @@ namespace WebQLBH.Data
             cmd.CommandText = "DonBH_Xoa";
             cmd.CommandType = CommandType.StoredProcedure;
             cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaDBH", MaDBH));
+            Database.OpenConnection();
+            var kq = cmd.ExecuteNonQuery();
+            Database.CloseConnection();
+            return kq;
+        }
+        public DbSet<CTBH> CTBHs { get; set; }
+        public List<CTBH> CTBH_DS()
+        {
+            return CTBHs.FromSqlRaw("EXEC CTBH_DS").ToList();
+        }
+        public CTBH? CTBH_CT(string MaDBH, string MaSP)
+        {
+            var p = new[]
+            {
+                new Microsoft.Data.SqlClient.SqlParameter("@MaDBH", MaDBH),
+                new Microsoft.Data.SqlClient.SqlParameter("@MaSP", MaSP)
+            };
+            return CTBHs.FromSqlRaw("EXEC CTBH_CT @MaDBH, @MaSP", p).ToList().FirstOrDefault();
+        }
+
+        public int CTBH_Them(CTBH ctbh)
+        {
+            var cmd = Database.GetDbConnection().CreateCommand();
+            cmd.CommandText = "CTBH_Them";
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaDBH", ctbh.MaDBH));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaSP", ctbh.MaSP));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@SLB", ctbh.SLB));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@DGB", ctbh.DGB));
+            Database.OpenConnection();
+            var kq = cmd.ExecuteNonQuery();
+            Database.CloseConnection();
+            return kq;
+        }
+        public int CTBH_Sua(CTBH ctbh)
+        {
+            var cmd = Database.GetDbConnection().CreateCommand();
+            cmd.CommandText = "CTBH_Sua";
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaDBH", ctbh.MaDBH));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaSP", ctbh.MaSP));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@SLM", ctbh.SLB));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@DGM", ctbh.DGB));
+            Database.OpenConnection();
+            var kq = cmd.ExecuteNonQuery();
+            Database.CloseConnection();
+            return kq;
+        }
+        public int CTBH_Xoa(string MaDBH, string MaSP)
+        {
+            var cmd = Database.GetDbConnection().CreateCommand();
+            cmd.CommandText = "CTBH_Xoa";
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaDBH", MaDBH));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaSP", MaSP));
             Database.OpenConnection();
             var kq = cmd.ExecuteNonQuery();
             Database.CloseConnection();
