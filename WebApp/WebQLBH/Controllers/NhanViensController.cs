@@ -71,6 +71,8 @@ public class NhanViensController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(byte? Id, [Bind("MaNV,HoNV,TenNV,DienThoai,Email,TenDN,MatKhau,AnhNV,MaPB,PhongBan")] NhanVien nv)
     {
+        string matKhauNhap = Request.Form["MatKhau"].ToString();
+        nv.MatKhau = System.Text.Encoding.UTF8.GetBytes(matKhauNhap);
         _context.NhanVien_Sua(nv);
         return RedirectToAction(nameof(Index));
     }

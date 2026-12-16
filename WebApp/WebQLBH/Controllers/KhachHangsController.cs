@@ -67,6 +67,8 @@ public class KhachHangsController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(short? Id, [Bind("MaKH,HoKH,TenKH,DienThoai,Email,DiaChi,MaXP,TenDN,MatKhau")] KhachHang kh)
     {
+        string matKhauNhap = Request.Form["MatKhau"].ToString();
+        kh.MatKhau = System.Text.Encoding.UTF8.GetBytes(matKhauNhap);
         _context.KhachHang_Sua(kh);
         return RedirectToAction(nameof(Index));
     }

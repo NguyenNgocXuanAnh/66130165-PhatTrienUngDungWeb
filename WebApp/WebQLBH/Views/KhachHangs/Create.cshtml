@@ -1,12 +1,12 @@
 @model WebQLBH.Models.KhachHang
 
 @{
-    ViewData["Title"] = "Create";
+    ViewData["Title"] = "Thêm mới khách hàng";
 }
 
-<h1>Create</h1>
+<h1>Thêm mới khách hàng</h1>
 
-<h4>KhachHang</h4>
+<h4>Nhập thông tin thêm</h4>
 <hr />
 <div class="row">
     <div class="col-md-4">
@@ -50,12 +50,6 @@
             </div>
 
             <div class="form-group">
-                <label asp-for="XaPhuong" class="control-label"></label>
-                <input asp-for="XaPhuong" class="form-control" />
-                <span asp-validation-for="XaPhuong" class="text-danger"></span>
-            </div>
-
-            <div class="form-group">
                 <label asp-for="TenDN" class="control-label"></label>
                 <input asp-for="TenDN" class="form-control" />
                 <span asp-validation-for="TenDN" class="text-danger"></span>
@@ -67,7 +61,7 @@
                 <span asp-validation-for="MatKhau" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <input type="submit" value="Create" class="btn btn-primary" />
+                <input type="submit" value="Create" class="btn btn-primary btn-success" />
             </div>
         </form>
     </div>

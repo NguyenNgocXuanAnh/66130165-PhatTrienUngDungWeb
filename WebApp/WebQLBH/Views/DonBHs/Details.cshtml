@@ -1,80 +1,95 @@
 @model WebQLBH.Models.DonBH
 
 @{
-    ViewData["Title"] = "Details";
+    ViewData["Title"] = "Chi tiết đơn bán hàng";
 }
 
-<h1>Details</h1>
+<h1>Thông tin đơn bán hàng</h1>
 
 <div>
-    <h4>DonBH</h4>
+    <h4>Chi tiết</h4>
     <hr />
     <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.NgayDat)
+        <dt class="col-sm-2">
+            <p>Ngày đặt</p>
         </dt>
-        <dd class = "col-sm-10">
+        <dd class="col-sm-10">
             @Html.DisplayFor(model => model.NgayDat)
         </dd>
     </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.NgayGiao)
+    <dl class="row">
+        <dt class="col-sm-2">
+            <p>Ngày giao</p>
         </dt>
-        <dd class = "col-sm-10">
+        <dd class="col-sm-10">
             @Html.DisplayFor(model => model.NgayGiao)
         </dd>
     </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.DCGH)
+    <dl class="row">
+        <dt class="col-sm-2">
+            <p>Địa chỉ giao hàng</p>
         </dt>
-        <dd class = "col-sm-10">
+        <dd class="col-sm-10">
             @Html.DisplayFor(model => model.DCGH)
         </dd>
     </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.MaXP)
+    <dl class="row">
+        <dt class="col-sm-2">
+            <p>Mã xã phường</p>
         </dt>
-        <dd class = "col-sm-10">
+        <dd class="col-sm-10">
             @Html.DisplayFor(model => model.MaXP)
         </dd>
     </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.XaPhuong)
+    <dl class="row">
+        <dt class="col-sm-2">
+            <p>Xã phường</p>
         </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.XaPhuong)
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.XaPhuong.TenXP)
         </dd>
     </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.MaNV)
+    <dl class="row">
+        <dt class="col-sm-2">
+            <p>Mã nhân viên</p>
         </dt>
-        <dd class = "col-sm-10">
+        <dd class="col-sm-10">
             @Html.DisplayFor(model => model.MaNV)
         </dd>
     </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.NhanVien)
+    <dl class="row">
+        <dt class="col-sm-2">
+            <p>Nhân viên</p>
         </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.NhanVien)
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.NhanVien.HoNV)
+            @Html.DisplayFor(model => model.NhanVien.TenNV)
         </dd>
     </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.MaKH)
+    <dl class="row">
+        <dt class="col-sm-2">
+            <p>Mã khách hàng</p>
         </dt>
-        <dd class = "col-sm-10">
+        <dd class="col-sm-10">
             @Html.DisplayFor(model => model.MaKH)
         </dd>
     </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Khachhang)
+    <dl class="row">
+        <dt class="col-sm-2">
+            <p>Khách hàng</p>
         </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Khachhang)
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.KhachHang.HoKH)
+            @Html.DisplayFor(model => model.KhachHang.TenKH)
         </dd>
     </dl>
 </div>
 <div>
-    <a asp-action="Edit" asp-route-id="@Model?.MaDBH">Edit</a> |
+    @* <a asp-action="Edit" asp-route-id="@Model?.MaDBH">Edit</a> | *@
+    @Html.ActionLink("Sửa", "Edit", new { MaDBH = Model?.MaDBH }) |
     <a asp-action="Index">Back to List</a>
 </div>
+
+<style>
+dl { background-color: #e8e8e8; color: black; }
+</style>

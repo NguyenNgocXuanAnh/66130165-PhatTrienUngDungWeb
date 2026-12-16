@@ -1,18 +1,22 @@
 @model WebQLBH.Models.DonBH
 
 @{
-    ViewData["Title"] = "Edit";
+    ViewData["Title"] = "Sửa đơn bán hàng";
 }
 
-<h1>Edit</h1>
+<h1>Sửa thông tin đơn bán hàng</h1>
 
-<h4>DonBH</h4>
+<h4>Đơn bán hàng</h4>
 <hr />
 <div class="row">
     <div class="col-md-4">
         <form asp-action="Edit">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <input type="hidden" asp-for="MaDBH" />
+            <div class="form-group">
+                <label asp-for="MaDBH" class="control-label"></label>
+                <input asp-for="MaDBH" class="form-control" disabled />
+            </div>
             <div class="form-group">
                 <label asp-for="NgayDat" class="control-label"></label>
                 <input asp-for="NgayDat" class="form-control" />
@@ -34,19 +38,9 @@
                 <span asp-validation-for="MaXP" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="XaPhuong" class="control-label"></label>
-                <input asp-for="XaPhuong" class="form-control" />
-                <span asp-validation-for="XaPhuong" class="text-danger"></span>
-            </div>
-            <div class="form-group">
                 <label asp-for="MaNV" class="control-label"></label>
                 <input asp-for="MaNV" class="form-control" />
                 <span asp-validation-for="MaNV" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="NhanVien" class="control-label"></label>
-                <input asp-for="NhanVien" class="form-control" />
-                <span asp-validation-for="NhanVien" class="text-danger"></span>
             </div>
             <div class="form-group">
                 <label asp-for="MaKH" class="control-label"></label>
@@ -54,12 +48,7 @@
                 <span asp-validation-for="MaKH" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="Khachhang" class="control-label"></label>
-                <input asp-for="Khachhang" class="form-control" />
-                <span asp-validation-for="Khachhang" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <input type="submit" value="Save" class="btn btn-primary" />
+                <input type="submit" value="Save" class="btn btn-primary btn-success" />
             </div>
         </form>
     </div>

@@ -47,7 +47,7 @@ namespace WebQLBH.Controllers
         // POST: CTBHs/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("MaDBH,MaSP,SLM,DGM")] CTBH ctbh)
+        public async Task<IActionResult> Create([Bind("MaDBH,MaSP,SLB,DGB")] CTBH ctbh)
         {
             _context.CTBH_Them(ctbh);
             return RedirectToAction(nameof(Index));

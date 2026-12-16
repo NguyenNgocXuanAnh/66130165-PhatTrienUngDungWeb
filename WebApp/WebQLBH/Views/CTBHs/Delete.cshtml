@@ -1,21 +1,21 @@
-﻿@model WebQLBH.Models.CTMH
+@model WebQLBH.Models.CTBH
 
 @{
-    ViewData["Title"] = "Xóa chi tiết mua hàng";
+    ViewData["Title"] = "Xóa chi tiết bán hàng";
 }
 
-<h1>Xóa chi tiết mua hàng</h1>
+<h1>Xóa chi tiết bán hàng</h1>
 
-<h3>Bạn chắc chắn muốn xóa chi tiết mua hàng này?</h3>
+<h3>Bạn chắc chắn muốn xóa chi tiết bán hàng này?</h3>
 <div>
     <h4>Hành động không thể hoàn tác</h4>
     <hr />
     <dl class="row">
         <dt class="col-sm-2">
-            <p>Mã đơn mua hàng</p>
+            <p>Mã đơn bán hàng</p>
         </dt>
         <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.MaDMH)
+            @Html.DisplayFor(model => model.MaDBH)
         </dd>
     </dl>
     <dl class="row">
@@ -36,22 +36,22 @@
     </dl>
     <dl class="row">
         <dt class="col-sm-2">
-            <p>Số lượng mua</p>
+            <p>Số lượng bán</p>
         </dt>
         <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.SLM)
+            @Html.DisplayFor(model => model.SLB)
         </dd>
     </dl>
     <dl class="row">
         <dt class="col-sm-2">
-            <p>Đơn giá mua</p>
+            <p>Đơn giá bán</p>
         </dt>
         <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.DGM)
+            @Html.DisplayFor(model => model.DGB)
         </dd>
     </dl>
     <form asp-action="Delete">
-        <input type="hidden" asp-for="MaDMH" />
+        <input type="hidden" asp-for="MaDBH" />
         <input type="hidden" asp-for="MaSP" />
         <input type="submit" value="Delete" class="btn btn-danger" /> |
         <a asp-action="Index">Back to List</a>

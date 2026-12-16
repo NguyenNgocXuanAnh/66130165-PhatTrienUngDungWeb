@@ -1,20 +1,20 @@
-@model WebQLBH.Models.CTMH
+@model WebQLBH.Models.CTBH
 
 @{
-    ViewData["Title"] = "Chi tiết chi tiết mua hàng";
+    ViewData["Title"] = "Chi tiết bán hàng";
 }
 
-<h1>Thông tin chi tiết mua hàng</h1>
+<h1>Thông tin chi tiết bán hàng</h1>
 
 <div>
     <h4>Chi tiết</h4>
     <hr />
     <dl class="row">
-        <dt class = "col-sm-2">
-            <p>Mã đơn mua hàng</p>
+        <dt class="col-sm-2">
+            <p>Mã đơn bán hàng</p>
         </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.MaDMH)
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.MaDBH)
         </dd>
     </dl>
     <dl class="row">
@@ -34,25 +34,25 @@
         </dd>
     </dl>
     <dl class="row">
-        <dt class = "col-sm-2">
-            <p>Số lượng mua</p>
+        <dt class="col-sm-2">
+            <p>Số lượng bán</p>
         </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.SLM)
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.SLB)
         </dd>
     </dl>
     <dl class="row">
         <dt class="col-sm-2">
-            <p>Đơn giá mua</p>
+            <p>Đơn giá bán</p>
         </dt>
         <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.DGM)
+            @Html.DisplayFor(model => model.DGB)
         </dd>
     </dl>
 </div>
 <div>
-    @* <a asp-action="Edit" asp-route-id="@Model?.MaDMH">Edit</a> | *@
-    @Html.ActionLink("Sửa", "Edit", new { MaDMH = Model?.MaDMH, MaSP = Model?.MaSP }) |
+    @* <a asp-action="Edit" asp-route-id="@Model?.MaDBH">Edit</a> | *@
+    @Html.ActionLink("Sửa", "Edit", new { MaDBH = Model?.MaDBH, MaSP = Model?.MaSP }) |
     <a asp-action="Index">Back to List</a>
 </div>
 

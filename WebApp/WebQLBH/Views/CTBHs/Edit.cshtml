@@ -1,40 +1,37 @@
-﻿@model WebQLBH.Models.CTMH
+@model WebQLBH.Models.CTBH
 
 @{
-    ViewData["Title"] = "Sửa chi tiết mua hàng";
+    ViewData["Title"] = "Sửa chi tiết bán hàng";
 }
 
-<h1>Sửa chi tiết mua hàng</h1>
+<h1>Sửa thông tin chi tiết bán hàng</h1>
 
-<h4>Chi tiết mua hàng</h4>
+<h4>Chi tiết bán hàng</h4>
 <hr />
 <div class="row">
     <div class="col-md-4">
         <form asp-action="Edit">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <input type="hidden" asp-for="MaDMH" />
+            <input type="hidden" asp-for="MaDBH" />
             <input type="hidden" asp-for="MaSP" />
             <div class="form-group">
-                <label asp-for="MaDMH" class="control-label"></label>
-                <input asp-for="MaDMH" class="form-control" readonly />
+                <label asp-for="MaDBH" class="control-label"></label>
+                <input asp-for="MaDBH" class="form-control" disabled />
             </div>
-
             <div class="form-group">
                 <label asp-for="MaSP" class="control-label"></label>
-                <input asp-for="MaSP" class="form-control" readonly />
+                <input asp-for="MaSP" class="form-control" disabled />
             </div>
             <div class="form-group">
-                <label asp-for="SLM" class="control-label"></label>
-                <input asp-for="SLM" class="form-control" />
-                <span asp-validation-for="SLM" class="text-danger"></span>
+                <label asp-for="SLB" class="control-label"></label>
+                <input asp-for="SLB" class="form-control" />
+                <span asp-validation-for="SLB" class="text-danger"></span>
             </div>
-
             <div class="form-group">
-                <label asp-for="DGM" class="control-label"></label>
-                <input asp-for="DGM" class="form-control" />
-                <span asp-validation-for="DGM" class="text-danger"></span>
+                <label asp-for="DGB" class="control-label"></label>
+                <input asp-for="DGB" class="form-control" />
+                <span asp-validation-for="DGB" class="text-danger"></span>
             </div>
-
             <div class="form-group mt-3">
                 <input type="submit" value="Save" class="btn btn-primary btn-success" />
             </div>
@@ -49,4 +46,3 @@
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
 }
-

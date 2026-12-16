@@ -1,10 +1,10 @@
-﻿@model WebQLBH.Models.CTMH 
+@model WebQLBH.Models.CTBH
 
 @{
-    ViewData["Title"] = "Thêm mới chi tiết mua hàng";
+    ViewData["Title"] = "Thêm mới chi tiết bán hàng";
 }
 
-<h1>Thêm mới chi tiết mua hàng</h1>
+<h1>Thêm mới chi tiết bán hàng</h1>
 
 <h4>Nhập thông tin thêm</h4>
 <hr />
@@ -14,9 +14,9 @@
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
             <div class="form-group">
-                <label asp-for="MaDMH" class="control-label"></label>
-                <input asp-for="MaDMH" class="form-control" />
-                <span asp-validation-for="MaDMH" class="text-danger"></span>
+                <label asp-for="MaDBH" class="control-label"></label>
+                <input asp-for="MaDBH" class="form-control" />
+                <span asp-validation-for="MaDBH" class="text-danger"></span>
             </div>
 
             <div class="form-group">
@@ -26,15 +26,17 @@
             </div>
 
             <div class="form-group">
-                <label asp-for="SLM" class="control-label"></label>
-                <input asp-for="SLM" class="form-control" />
-                <span asp-validation-for="SLM" class="text-danger"></span>
+                <label asp-for="SLB" class="control-label"></label>
+                <input asp-for="SLB" class="form-control" />
+                <span asp-validation-for="SLB" class="text-danger"></span>
             </div>
+
             <div class="form-group">
-                <label asp-for="DGM" class="control-label"></label>
-                <input asp-for="DGM" class="form-control" />
-                <span asp-validation-for="DGM" class="text-danger"></span>
+                <label asp-for="DGB" class="control-label"></label>
+                <input asp-for="DGB" class="form-control" />
+                <span asp-validation-for="DGB" class="text-danger"></span>
             </div>
+
             <div class="form-group">
                 <input type="submit" value="Create" class="btn btn-primary btn-success" />
             </div>
@@ -45,4 +47,3 @@
 <div>
     <a asp-action="Index">Back to List</a>
 </div>
-
