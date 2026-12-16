@@ -44,31 +44,20 @@ public class KhachHangsController : Controller
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create([Bind("MaKH,HoKH,TenKH,DienThoai,Email,DiaChi,MaXP,XaPhuong,TenDN,MatKhau")] KhachHang khachhang)
+    public async Task<IActionResult> Create([Bind("MaKH,HoKH,TenKH,DienThoai,Email,DiaChi,MaXP,TenDN,MatKhau")] KhachHang kh)
     {
-        if (ModelState.IsValid)
-        {
-            _context.Add(khachhang);
-            await _context.SaveChangesAsync();
-            return RedirectToAction(nameof(Index));
-        }
-        return View(khachhang);
+        string matKhauNhap = Request.Form["MatKhau"].ToString();
+        kh.MatKhau = System.Text.Encoding.UTF8.GetBytes(matKhauNhap);
+        _context.KhachHang_Them(kh);
+        return RedirectToAction(nameof(Index));
     }
 
     // GET: KHACHHANGS/Edit/5
-    public async Task<IActionResult> Edit(short? makh)
+    public async Task<IActionResult> Edit(KhachHang kh)
     {
-        if (makh == null)
-        {
-            return NotFound();
-        }
-
-        var khachhang = await _context.KhachHangs.FindAsync(makh);
-        if (khachhang == null)
-        {
-            return NotFound();
-        }
-        return View(khachhang);
+        var dsKhachHang = _context.KhachHang_CT(kh.MaKH);
+        dsKhachHang.XaPhuong = _context.XaPhuong_CT(dsKhachHang.MaXP);
+        return View(dsKhachHang);
     }
 
     // POST: KHACHHANGS/Edit/5
@@ -76,66 +65,26 @@ public class KhachHangsController : Controller
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(short? makh, [Bind("MaKH,HoKH,TenKH,DienThoai,Email,DiaChi,MaXP,XaPhuong,TenDN,MatKhau")] KhachHang khachhang)
+    public async Task<IActionResult> Edit(short? Id, [Bind("MaKH,HoKH,TenKH,DienThoai,Email,DiaChi,MaXP,TenDN,MatKhau")] KhachHang kh)
     {
-        if (makh != khachhang.MaKH)
-        {
-            return NotFound();
-        }
-
-        if (ModelState.IsValid)
-        {
-            try
-            {
-                _context.Update(khachhang);
-                await _context.SaveChangesAsync();
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                if (!KhachHangExists(khachhang.MaKH))
-                {
-                    return NotFound();
-                }
-                else
-                {
-                    throw;
-                }
-            }
-            return RedirectToAction(nameof(Index));
-        }
-        return View(khachhang);
+        _context.KhachHang_Sua(kh);
+        return RedirectToAction(nameof(Index));
     }
 
     // GET: KHACHHANGS/Delete/5
-    public async Task<IActionResult> Delete(short? makh)
+    public async Task<IActionResult> Delete(KhachHang kh)
     {
-        if (makh == null)
-        {
-            return NotFound();
-        }
-
-        var khachhang = await _context.KhachHangs
-            .FirstOrDefaultAsync(m => m.MaKH == makh);
-        if (khachhang == null)
-        {
-            return NotFound();
-        }
-
-        return View(khachhang);
+        var dsKhachHang = _context.KhachHang_CT(kh.MaKH);
+        dsKhachHang.XaPhuong = _context.XaPhuong_CT(dsKhachHang.MaXP);
+        return View(dsKhachHang);
     }
 
     // POST: KHACHHANGS/Delete/5
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteConfirmed(short? makh)
+    public async Task<IActionResult> DeleteConfirmed(KhachHang kh)
     {
-        var khachhang = await _context.KhachHangs.FindAsync(makh);
-        if (khachhang != null)
-        {
-            _context.KhachHangs.Remove(khachhang);
-        }
-
-        await _context.SaveChangesAsync();
+        _context.KhachHang_Xoa(kh.MaKH);
         return RedirectToAction(nameof(Index));
     }
 
