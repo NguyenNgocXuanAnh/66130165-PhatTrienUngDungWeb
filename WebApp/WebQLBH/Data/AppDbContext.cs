@@ -462,9 +462,9 @@ namespace WebQLBH.Data
             return kq;
         }
         public DbSet<PhanQuyen> PhanQuyens { get; set; }
-        public async Task<List<PhanQuyen>> PhanQuyen_DS()
+        public List<PhanQuyen> PhanQuyen_DS()
         {
-            return await PhanQuyens.FromSqlRaw("EXEC PhanQuyen_DS").ToListAsync();
+            return PhanQuyens.FromSqlRaw("EXEC PhanQuyen_DS").ToList();
         }
         public PhanQuyen? PhanQuyen_CT(byte MaQuyen, byte MaNV)
         {
@@ -629,9 +629,9 @@ namespace WebQLBH.Data
         //}
         public DbSet<CTMH> CTMHs { get; set; }
         
-        public async Task<List<CTMH>> CTMH_DS()
+        public List<CTMH> CTMH_DS()
         {
-            return await CTMHs.FromSqlRaw("EXEC CTMH_DS").ToListAsync();
+            return CTMHs.FromSqlRaw("EXEC CTMH_DS").ToList();
         }
         public CTMH? CTMH_CT(string MaDMH, string MaSP)
         {
@@ -686,6 +686,14 @@ namespace WebQLBH.Data
         public List<KhachHang> KhachHang_DS()
         {
             return KhachHangs.FromSqlRaw("EXEC KhachHang_DS").ToList();
+        }
+        public KhachHang? KhachHang_CT(short MaKH)
+        {
+            var p = new[]
+            {
+                new Microsoft.Data.SqlClient.SqlParameter("@MaKH", MaKH)
+            };
+            return KhachHangs.FromSqlRaw("EXEC KhachHang_CT @MaKH", p).ToList().FirstOrDefault();
         }
     }
 }
