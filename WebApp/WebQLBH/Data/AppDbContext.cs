@@ -746,5 +746,13 @@ namespace WebQLBH.Data
         {
             return DonBHs.FromSqlRaw("EXEC DonBH_DS").ToList();
         }
+        public DonBH? DonBH_CT(string MaDBH)
+        {
+            var p = new[]
+            {
+                new Microsoft.Data.SqlClient.SqlParameter("@MaDBH", MaDBH)
+            };
+            return DonBHs.FromSqlRaw("EXEC DonBH_CT @MaDBH", p).ToList().FirstOrDefault(); 
+        }
     }
 }
