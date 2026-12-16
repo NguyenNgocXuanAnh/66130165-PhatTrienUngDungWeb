@@ -623,9 +623,9 @@ namespace WebQLBH.Data
         //{
         //    modelBuilder.Entity<PhanQuyen>().HasKey(c => new { c.MaQuyen, c.MaNV });
         //}
-        //public async Task<List<PhanQuyen>> PhanQuyen_DS()
+        //public List<PhanQuyen> PhanQuyen_DS()
         //{
-        //    return await PhanQuyens.FromSqlRaw("EXEC PhanQuyen_DS").ToListAsync();
+        //    return PhanQuyens.FromSqlRaw("EXEC PhanQuyen_DS").ToList();
         //}
         public DbSet<CTMH> CTMHs { get; set; }
         
@@ -694,6 +694,23 @@ namespace WebQLBH.Data
                 new Microsoft.Data.SqlClient.SqlParameter("@MaKH", MaKH)
             };
             return KhachHangs.FromSqlRaw("EXEC KhachHang_CT @MaKH", p).ToList().FirstOrDefault();
+        }
+        public int KhachHang_Them(KhachHang kh)
+        {
+            var cmd = Database.GetDbConnection().CreateCommand();
+            cmd.CommandText = "KhachHang_Them";
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@TenKH", kh.TenKH));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@DienThoai", kh.DienThoai ?? (object)DBNull.Value));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@Email", kh.Email ?? (object)DBNull.Value));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@DiaChi", kh.DiaChi));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaXP", kh.MaXP));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@TenDN", kh.TenDN));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MatKhau", kh.MatKhau));
+            Database.OpenConnection();
+            var kq = cmd.ExecuteNonQuery();
+            Database.CloseConnection();
+            return kq;
         }
     }
 }
