@@ -28,16 +28,10 @@
                 @Html.DisplayNameFor(model => model.DiaChi)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.MaXP)
-            </th>
-            <th>
                 @Html.DisplayNameFor(model => model.XaPhuong)
             </th>
             <th>
                 @Html.DisplayNameFor(model => model.TenDN)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.MatKhau)
             </th>
             <th></th>
         </tr>
@@ -61,21 +55,15 @@
                 @Html.DisplayFor(model => item.DiaChi)
             </td>
             <td>
-                @Html.DisplayFor(model => item.MaXP)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.XaPhuong)
+                @Html.DisplayFor(model => item.XaPhuong.TenXP)
             </td>
             <td>
                 @Html.DisplayFor(model => item.TenDN)
             </td>
             <td>
-                @Html.DisplayFor(model => item.MatKhau)
-            </td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.MaKH">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.MaKH">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.MaKH">Delete</a>
+                 @Html.ActionLink("Sửa", "Edit", new { MaKH = item.MaKH }) |
+                @Html.ActionLink("Chi tiết", "Details", new { MaKH = item.MaKH }) |
+                @Html.ActionLink("Xóa", "Delete", new { MaKH = item.MaKH })
             </td>
         </tr>
 }

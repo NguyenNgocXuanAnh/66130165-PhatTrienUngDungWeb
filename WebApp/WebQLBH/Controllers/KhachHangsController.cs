@@ -16,10 +16,11 @@ public class KhachHangsController : Controller
     // GET: KHACHHANGS
     public async Task<IActionResult> Index()    
     {
-        var dsKhachHang = _context.KhachHangs.ToList();
+        var dsKhachHang = _context.KhachHang_DS();
+        var dsXaPhuong = _context.XaPhuong_DS();
         foreach (var item in dsKhachHang)
         {
-            item.XaPhuong = _context.XaPhuongs.FirstOrDefault(xp => xp.MaXP == item.MaXP);
+            item.XaPhuong = dsXaPhuong.FirstOrDefault(xp => xp.MaXP == item.MaXP);
         }
         return View(dsKhachHang);
     }
