@@ -682,5 +682,7 @@ namespace WebQLBH.Data
             Database.CloseConnection();
             return kq;
         }
+        public DbSet<KhachHang> KhachHangs { get; set; }
+
     }
 }
