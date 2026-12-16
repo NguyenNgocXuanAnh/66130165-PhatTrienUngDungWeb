@@ -759,8 +759,16 @@ namespace WebQLBH.Data
             var cmd = Database.GetDbConnection().CreateCommand();
             cmd.CommandText = "DonBH_Them";
             cmd.CommandType = CommandType.StoredProcedure;
-            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@NgayDat", dbh.NgayDat));
-
+            cmd.Parameters.Add (new Microsoft.Data.SqlClient.SqlParameter("@NgayDat", dbh.NgayDat));
+            cmd.Parameters.Add (new Microsoft.Data.SqlClient.SqlParameter("@NgayGiao", dbh.NgayGiao?? (object)DBNull.Value));
+            cmd.Parameters.Add (new Microsoft.Data.SqlClient.SqlParameter("DCGH", dbh.DCGH));
+            cmd.Parameters.Add (new Microsoft.Data.SqlClient.SqlParameter("@MaXP", dbh.MaXP));
+            cmd.Parameters.Add (new Microsoft.Data.SqlClient.SqlParameter("@MaNV", dbh.MaNV));
+            cmd.Parameters.Add (new Microsoft.Data.SqlClient.SqlParameter("@MaKH", dbh.MaKH));
+            Database.OpenConnection();
+            var kq = cmd.ExecuteNonQuery();
+            Database.CloseConnection();
+            return kq;
         }
     }
 }
