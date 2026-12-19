@@ -73,16 +73,17 @@
 <style>
     .table {
         width: 100%;
-        border-collapse: separate;
+        border-collapse: separate; /* Bắt buộc có để border-radius hoạt động */
         border-spacing: 0;
         border: 2px solid #8a9a5b;
         border-radius: 20px;
-        overflow: hidden;
+        overflow: hidden; /* Cắt phần nền/viền tràn ra ở 4 góc */
     }
 
+        /* Bo viền trên cùng cho hàng tiêu đề */
         .table th {
             border-bottom: 1px solid #8a9a5b;
-            background-color: #8c8c8c;
+            background-color: #8c8c8c; /* Màu nền cho bảng */
         }
 
         .table th, .table td {
