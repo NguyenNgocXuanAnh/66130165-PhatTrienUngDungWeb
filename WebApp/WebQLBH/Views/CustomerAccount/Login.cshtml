@@ -1,0 +1,42 @@
+@{
+    Layout = "_CustomerLayout";
+    ViewData["Title"] = "Đăng nhập khách hàng";
+    var returnUrl = ViewData["ReturnUrl"] as string ?? Context.Request.Query["returnUrl"].ToString();
+}
+
+<div class="row justify-content-center mt-4">
+    <div class="col-md-5 col-lg-4">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h3 class="mb-3 text-center">Đăng nhập khách hàng</h3>
+
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <div asp-validation-summary="All" class="alert alert-danger py-2 small"></div>
+                }
+
+                <form asp-controller="CustomerAccount" asp-action="Login" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="returnUrl" value="@returnUrl" />
+
+                    <div class="mb-3">
+                        <label class="form-label">Tên đăng nhập</label>
+                        <input type="text" name="TenDN" class="form-control" required />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Mật khẩu</label>
+                        <input type="password" name="MatKhau" class="form-control" required />
+                    </div>
+
+                    <button type="submit" class="btn btn-success w-100">Đăng nhập</button>
+                </form>
+
+                <hr class="my-3" />
+                <div class="text-center small">
+                    Bạn là nhân viên? <a asp-controller="Account" asp-action="Login">Đăng nhập quản trị</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

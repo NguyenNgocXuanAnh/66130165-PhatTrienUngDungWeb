@@ -1,0 +1,105 @@
+@model WebQLBH.Models.CheckoutViewModel
+@using WebQLBH.Models
+@{
+    Layout = "_CustomerLayout";
+    ViewData["Title"] = "Đặt hàng";
+    var cart = ViewBag.Cart as List<Cart> ?? new List<Cart>();
+    decimal tongTien = ViewBag.TongTien ?? 0m;
+}
+
+<h2 class="mb-4">Thông tin đặt hàng</h2>
+
+<div class="row g-4">
+    <div class="col-md-7">
+        <div class="card shadow-sm">
+            <div class="card-header bg-light">
+                <h5 class="mb-0">Thông tin người nhận hàng</h5>
+            </div>
+            <div class="card-body">
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <div asp-validation-summary="All" class="alert alert-danger"></div>
+                }
+
+                <form asp-controller="Cart" asp-action="Checkout" method="post">
+                    @Html.AntiForgeryToken()
+
+                    <div class="row mb-3">
+                        <div class="col-md-7">
+                            <label asp-for="HoKH" class="form-label">Họ đệm <span class="text-danger">*</span></label>
+                            <input asp-for="HoKH" class="form-control" placeholder="Ví dụ: Nguyễn Văn" />
+                            <span asp-validation-for="HoKH" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-5">
+                            <label asp-for="TenKH" class="form-label">Tên <span class="text-danger">*</span></label>
+                            <input asp-for="TenKH" class="form-control" placeholder="Ví dụ: An" />
+                            <span asp-validation-for="TenKH" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="DienThoai" class="form-label">Số điện thoại <span class="text-danger">*</span></label>
+                            <input asp-for="DienThoai" class="form-control" placeholder="09xxxxxxxx" />
+                            <span asp-validation-for="DienThoai" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Email" class="form-label">Email</label>
+                            <input asp-for="Email" class="form-control" placeholder="email@example.com" />
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="DCGH" class="form-label">Địa chỉ giao hàng <span class="text-danger">*</span></label>
+                        <input asp-for="DCGH" class="form-control" placeholder="Số nhà, tên đường..." />
+                        <span asp-validation-for="DCGH" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="MaXP" class="form-label">Xã / Phường <span class="text-danger">*</span></label>
+                        <select asp-for="MaXP" asp-items="ViewBag.XaPhuongs" class="form-select">
+                            <option value="">-- Chọn Xã / Phường --</option>
+                        </select>
+                        <span asp-validation-for="MaXP" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <a asp-controller="Cart" asp-action="Index" class="btn btn-outline-secondary">Quay lại giỏ hàng</a>
+                        <button type="submit" class="btn btn-success px-4">Xác nhận đặt hàng</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-5">
+        <div class="card shadow-sm">
+            <div class="card-header bg-light">
+                <h5 class="mb-0">Tóm tắt đơn hàng (@cart.Sum(x => x.SoLuong) sản phẩm)</h5>
+            </div>
+            <div class="card-body p-0">
+                <ul class="list-group list-group-flush">
+                    @foreach (var item in cart)
+                    {
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <div class="fw-semibold">@item.TenSP</div>
+                                <small class="text-muted">@item.DonGia.ToString("N0") đ &times; @item.SoLuong</small>
+                            </div>
+                            <span class="fw-bold">@item.ThanhTien.ToString("N0") đ</span>
+                        </li>
+                    }
+                </ul>
+            </div>
+            <div class="card-footer d-flex justify-content-between align-items-center bg-white">
+                <span class="fs-5 fw-bold">Tổng thanh toán:</span>
+                <span class="fs-4 fw-bold text-danger">@tongTien.ToString("N0") đ</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

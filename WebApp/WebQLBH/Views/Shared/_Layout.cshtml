@@ -1,26 +1,30 @@
+@using Microsoft.AspNetCore.Http
+@{
+    var displayName = Context.Session.GetString("DisplayName") ?? Context.Session.GetString("Username") ?? "Nhân viên";
+}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - WebQLBH</title>
+    <title>@ViewData["Title"] - WebQLBH (Quản trị)</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/WebQLBH.styles.css" asp-append-version="true" />
 </head>
 <body>
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark custom-navbar mb-3">
+        <nav class="navbar navbar-expand-lg navbar-dark custom-navbar mb-3">
             <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">WebQLBH</a>
+                <a class="navbar-brand fw-bold" asp-area="" asp-controller="Admin" asp-action="Index">WebQLBH Admin</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
+                <div class="navbar-collapse collapse d-lg-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1 flex-wrap">
                         <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                            <a class="nav-link" asp-area="" asp-controller="Admin" asp-action="Index">Dashboard</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" asp-area="" asp-controller="DonViTinhs" asp-action="Index">Đơn Vị Tính</a>
@@ -70,8 +74,18 @@
                         <li class="nav-item">
                             <a class="nav-link" asp-area="" asp-controller="CTBHs" asp-action="Index">Chi tiết bán hàng</a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                    </ul>
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle fw-semibold text-white" href="#" id="adminUserDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                @displayName
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="adminUserDropdown">
+                                <li><a class="dropdown-item" asp-controller="Account" asp-action="Profile">Thông tin tài khoản</a></li>
+                                <li><a class="dropdown-item" asp-controller="Home" asp-action="Index">Xem trang chủ</a></li>
+                                <li><hr class="dropdown-divider" /></li>
+                                <li><a class="dropdown-item text-danger" asp-controller="Account" asp-action="Logout">Đăng xuất</a></li>
+                            </ul>
                         </li>
                     </ul>
                 </div>
@@ -86,7 +100,7 @@
 
     <footer class="border-top footer text-muted">
         <div class="container">
-            &copy; 2026 - WebQLBH - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            &copy; 2026 - WebQLBH - Hệ thống quản trị bán hàng
         </div>
     </footer>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>

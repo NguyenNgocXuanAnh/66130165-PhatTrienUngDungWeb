@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using System.Text.Json;
 using WebQLBH.Data;
 using WebQLBH.Models;
@@ -54,7 +55,7 @@ namespace WebQLBH.Controllers
                 soLuong = 1;
             }
 
-            var sp = _context.SanPhams.FirstOrDefault(x => x.MaSP == id);
+            var sp = _context.SanPham_CT(id);
             if (sp == null)
             {
                 return NotFound();
@@ -123,6 +124,116 @@ namespace WebQLBH.Controllers
         {
             HttpContext.Session.Remove(CartKey);
             return RedirectToAction(nameof(Index));
+        }
+
+        private void LoadCheckoutViewBag(List<Cart> cart, string? selectedMaXP = null)
+        {
+            var dsXP = _context.XaPhuong_DS()
+                .Select(x => new
+                {
+                    x.MaXP,
+                    TenHienThi = x.Tinh != null ? $"{x.TenXP} - {x.Tinh.TenTinh}" : x.TenXP
+                })
+                .ToList();
+
+            ViewBag.XaPhuongs = new SelectList(dsXP, "MaXP", "TenHienThi", selectedMaXP);
+            ViewBag.Cart = cart;
+            ViewBag.TongTien = cart.Sum(x => x.ThanhTien);
+        }
+
+        // Trang đặt hàng: GET /Cart/Checkout
+        [HttpGet]
+        public IActionResult Checkout()
+        {
+            var cart = GetCart();
+            if (!cart.Any())
+            {
+                return RedirectToAction(nameof(Index));
+            }
+
+            var model = new CheckoutViewModel();
+            var maKH = HttpContext.Session.GetInt32("MaKH");
+            if (maKH.HasValue && HttpContext.Session.GetString("Role") == "KhachHang")
+            {
+                var kh = _context.KhachHang_CT((short)maKH.Value);
+                if (kh != null)
+                {
+                    model.HoKH = kh.HoKH;
+                    model.TenKH = kh.TenKH;
+                    model.DienThoai = kh.DienThoai ?? string.Empty;
+                    model.Email = kh.Email;
+                    model.DCGH = kh.DiaChi;
+                    model.MaXP = kh.MaXP;
+                }
+            }
+
+            LoadCheckoutViewBag(cart, model.MaXP);
+            return View(model);
+        }
+
+        // Xác nhận đặt hàng: POST /Cart/Checkout
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult Checkout(CheckoutViewModel model)
+        {
+            var cart = GetCart();
+            if (!cart.Any())
+            {
+                return RedirectToAction(nameof(Index));
+            }
+
+            if (!ModelState.IsValid)
+            {
+                LoadCheckoutViewBag(cart, model.MaXP);
+                return View(model);
+            }
+
+            try
+            {
+                short? existingMaKH = null;
+                if (HttpContext.Session.GetString("Role") == "KhachHang")
+                {
+                    var sessionMaKH = HttpContext.Session.GetInt32("MaKH");
+                    if (sessionMaKH.HasValue)
+                    {
+                        existingMaKH = (short)sessionMaKH.Value;
+                    }
+                }
+
+                var maDBH = _context.DatHang_Checkout(model, cart, existingMaKH);
+                HttpContext.Session.Remove(CartKey);
+                return RedirectToAction(nameof(CheckoutSuccess), new { id = maDBH });
+            }
+            catch (Exception ex)
+            {
+                ModelState.AddModelError(string.Empty, "Không thể hoàn tất đặt hàng: " + ex.Message);
+                LoadCheckoutViewBag(cart, model.MaXP);
+                return View(model);
+            }
+        }
+
+        // Trang xác nhận đặt hàng thành công: GET /Cart/CheckoutSuccess/DBH000006
+        [HttpGet]
+        public IActionResult CheckoutSuccess(string id)
+        {
+            if (string.IsNullOrWhiteSpace(id))
+            {
+                return RedirectToAction("Index", "Home");
+            }
+
+            var donBH = _context.DonBH_CT(id);
+            if (donBH == null)
+            {
+                return RedirectToAction("Index", "Home");
+            }
+
+            var chiTiet = _context.CTBH_DS()
+                .Where(ct => ct.MaDBH == id)
+                .ToList();
+
+            ViewBag.ChiTiet = chiTiet;
+            ViewBag.TongTien = chiTiet.Sum(x => x.SLB * x.DGB);
+            return View(donBH);
         }
     }
 }

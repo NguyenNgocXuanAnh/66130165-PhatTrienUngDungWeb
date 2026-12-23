@@ -1,0 +1,21 @@
+@{
+    Layout = "_CustomerLayout";
+    ViewData["Title"] = "Không có quyền truy cập";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6 text-center">
+        <div class="card shadow-sm border-danger">
+            <div class="card-body p-4">
+                <h2 class="text-danger mb-3">Truy cập bị từ chối</h2>
+                <p class="text-muted mb-4">
+                    Bạn không có quyền truy cập vào khu vực quản trị này. Vui lòng quay lại trang chủ hoặc đăng nhập bằng tài khoản nhân viên có thẩm quyền.
+                </p>
+                <div class="d-flex justify-content-center gap-2">
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-primary">Về trang chủ</a>
+                    <a asp-controller="Account" asp-action="Login" class="btn btn-outline-secondary">Đăng nhập tài khoản khác</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

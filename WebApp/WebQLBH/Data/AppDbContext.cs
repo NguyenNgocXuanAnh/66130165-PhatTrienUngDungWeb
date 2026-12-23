@@ -1,6 +1,9 @@
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Storage;
 using System.Data;
+using System.Security.Cryptography;
+using System.Text;
 using WebQLBH.Models;
 
 namespace WebQLBH.Data
@@ -11,10 +14,22 @@ namespace WebQLBH.Data
         // không có 2 hàm trùng tên (OnModelCreating) nên bảng nào có từ 2 khóa chính trở lên khai báo ở trên này
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            modelBuilder.Entity<PhanQuyen>().HasKey(c => new { c.MaQuyen, c.MaNV });
-            modelBuilder.Entity<CTMH>().HasKey(c => new { c.MaDMH, c.MaSP });
-            modelBuilder.Entity<CTBH>().HasKey(c => new { c.MaDBH, c.MaSP });
-
+            modelBuilder.Entity<DonViTinh>().ToTable("DonViTinh");
+            modelBuilder.Entity<NhomSP>().ToTable("NhomSP");
+            modelBuilder.Entity<LoaiSP>().ToTable("LoaiSP");
+            modelBuilder.Entity<SanPham>().ToTable("SanPham");
+            modelBuilder.Entity<Tinh>().ToTable("Tinh");
+            modelBuilder.Entity<XaPhuong>().ToTable("XaPhuong");
+            modelBuilder.Entity<PhongBan>().ToTable("PhongBan");
+            modelBuilder.Entity<NhanVien>().ToTable("NhanVien");
+            modelBuilder.Entity<Quyen>().ToTable("Quyen");
+            modelBuilder.Entity<PhanQuyen>().ToTable("PhanQuyen").HasKey(c => new { c.MaQuyen, c.MaNV });
+            modelBuilder.Entity<NhaCC>().ToTable("NhaCC");
+            modelBuilder.Entity<DonMH>().ToTable("DonMH");
+            modelBuilder.Entity<CTMH>().ToTable("CTMH").HasKey(c => new { c.MaDMH, c.MaSP });
+            modelBuilder.Entity<KhachHang>().ToTable("KhachHang");
+            modelBuilder.Entity<DonBH>().ToTable("DonBH");
+            modelBuilder.Entity<CTBH>().ToTable("CTBH").HasKey(c => new { c.MaDBH, c.MaSP });
         }
 
         //1. Lập trình các hàm thao tác trên bảng DonViTinh
@@ -456,20 +471,40 @@ namespace WebQLBH.Data
         }
         public byte NhanVien_DangNhap(string TenDN, string MatKhau) //Trả về Mã nhân viên nếu đăng nhập thành công
         {
-            var cmd = Database.GetDbConnection().CreateCommand();
-            cmd.CommandText = "NhanVien_DangNhap";
-            cmd.CommandType = CommandType.StoredProcedure;
-            cmd.Parameters.Add(new SqlParameter("@TenDN", TenDN));
-            cmd.Parameters.Add(new SqlParameter("@MatKhau", MatKhau));
-            Database.OpenConnection();
-            var reader = cmd.ExecuteReader();
-            byte maNV = 0;
-            if (reader.Read()) //Nếu có dữ liệu để đọc
+            if (string.IsNullOrWhiteSpace(TenDN) || string.IsNullOrEmpty(MatKhau))
             {
-                maNV = byte.Parse(reader["MaNV"].ToString());
+                return 0;
             }
-            Database.CloseConnection();
-            return maNV;
+
+            var conn = Database.GetDbConnection();
+            var shouldClose = conn.State != ConnectionState.Open;
+            if (shouldClose)
+            {
+                conn.Open();
+            }
+
+            try
+            {
+                using var cmd = conn.CreateCommand();
+                cmd.CommandText = "NhanVien_DangNhap";
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.Parameters.Add(new SqlParameter("@TenDN", TenDN.Trim()));
+                cmd.Parameters.Add(new SqlParameter("@MatKhau", MatKhau));
+
+                using var reader = cmd.ExecuteReader();
+                if (reader.Read() && byte.TryParse(reader["MaNV"]?.ToString(), out var maNV))
+                {
+                    return maNV;
+                }
+                return 0;
+            }
+            finally
+            {
+                if (shouldClose && conn.State == ConnectionState.Open)
+                {
+                    conn.Close();
+                }
+            }
         }
         public DbSet<Quyen> Quyens { get; set; }
         public List<Quyen> Quyen_DS()
@@ -816,6 +851,7 @@ namespace WebQLBH.Data
             var cmd = Database.GetDbConnection().CreateCommand();
             cmd.CommandText = "KhachHang_Them";
             cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@HoKH", kh.HoKH));
             cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@TenKH", kh.TenKH));
             cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@DienThoai", kh.DienThoai ?? (object)DBNull.Value));
             cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@Email", kh.Email ?? (object)DBNull.Value));
@@ -857,6 +893,50 @@ namespace WebQLBH.Data
             Database.CloseConnection();
             return kq;
         }
+
+        public short KhachHang_DangNhap(string TenDN, string MatKhau)
+        {
+            if (string.IsNullOrWhiteSpace(TenDN) || string.IsNullOrEmpty(MatKhau))
+            {
+                return 0;
+            }
+
+            var conn = Database.GetDbConnection();
+            var shouldClose = conn.State != ConnectionState.Open;
+            if (shouldClose)
+            {
+                conn.Open();
+            }
+
+            try
+            {
+                using var cmd = conn.CreateCommand();
+                cmd.CommandText = "KhachHang_DangNhap";
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.Parameters.Add(new SqlParameter("@TenDN", TenDN.Trim()));
+                cmd.Parameters.Add(new SqlParameter("@MatKhau", MatKhau));
+
+                using var reader = cmd.ExecuteReader();
+                if (reader.Read() && short.TryParse(reader["MaKH"]?.ToString(), out var maKH))
+                {
+                    return maKH;
+                }
+                return 0;
+            }
+            catch (SqlException ex) when (ex.Number == 2812)
+            {
+                throw new InvalidOperationException(
+                    "Chưa có Stored Procedure 'KhachHang_DangNhap' trong SQL Server. Vui lòng chạy script SQL tạo procedure trước khi đăng nhập khách hàng.",
+                    ex);
+            }
+            finally
+            {
+                if (shouldClose && conn.State == ConnectionState.Open)
+                {
+                    conn.Close();
+                }
+            }
+        }
         public DbSet <DonBH> DonBHs { get; set; }
         public List<DonBH> DonBH_DS()
         {
@@ -889,12 +969,13 @@ namespace WebQLBH.Data
             var cmd = Database.GetDbConnection().CreateCommand();
             cmd.CommandText = "DonBH_Them";
             cmd.CommandType = CommandType.StoredProcedure;
-            cmd.Parameters.Add (new Microsoft.Data.SqlClient.SqlParameter("@NgayDat", dbh.NgayDat));
-            cmd.Parameters.Add (new Microsoft.Data.SqlClient.SqlParameter("@NgayGiao", dbh.NgayGiao?? (object)DBNull.Value));
-            cmd.Parameters.Add (new Microsoft.Data.SqlClient.SqlParameter("DCGH", dbh.DCGH));
-            cmd.Parameters.Add (new Microsoft.Data.SqlClient.SqlParameter("@MaXP", dbh.MaXP));
-            cmd.Parameters.Add (new Microsoft.Data.SqlClient.SqlParameter("@MaNV", dbh.MaNV));
-            cmd.Parameters.Add (new Microsoft.Data.SqlClient.SqlParameter("@MaKH", dbh.MaKH));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaDBH", dbh.MaDBH));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@NgayDat", dbh.NgayDat));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@NgayGiao", dbh.NgayGiao ?? (object)DBNull.Value));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@DCGH", dbh.DCGH));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaXP", dbh.MaXP));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaNV", dbh.MaNV));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaKH", dbh.MaKH));
             Database.OpenConnection();
             var kq = cmd.ExecuteNonQuery();
             Database.CloseConnection();
@@ -908,7 +989,7 @@ namespace WebQLBH.Data
             cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaDBH", dbh.MaDBH));
             cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@NgayDat", dbh.NgayDat));
             cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@NgayGiao", dbh.NgayGiao ?? (object)DBNull.Value));
-            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("DCGH", dbh.DCGH));
+            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@DCGH", dbh.DCGH));
             cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaXP", dbh.MaXP));
             cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaNV", dbh.MaNV));
             cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaKH", dbh.MaKH));
@@ -916,6 +997,121 @@ namespace WebQLBH.Data
             var kq = cmd.ExecuteNonQuery();
             Database.CloseConnection();
             return kq;
+        }
+
+        /// <summary>
+        /// Tạo đơn bán hàng và chi tiết bán hàng từ giỏ hàng trong một transaction an toàn bằng Stored Procedure.
+        /// </summary>
+        public string DatHang_Checkout(CheckoutViewModel model, List<Cart> cart, short? existingMaKH = null)
+        {
+            if (cart == null || cart.Count == 0)
+                throw new InvalidOperationException("Giỏ hàng trống.");
+
+            using var transaction = Database.BeginTransaction();
+            var conn = Database.GetDbConnection();
+            var dbTran = transaction.GetDbTransaction();
+
+            try
+            {
+                short maKH;
+                if (existingMaKH.HasValue && existingMaKH.Value > 0)
+                {
+                    maKH = existingMaKH.Value;
+                }
+                else
+                {
+                    var guestUser = "guest_" + Guid.NewGuid().ToString("N")[..12];
+                    var guestPassHash = SHA512.HashData(Encoding.Unicode.GetBytes(Guid.NewGuid().ToString("N")));
+
+                    using (var cmdKH = conn.CreateCommand())
+                    {
+                        cmdKH.Transaction = dbTran;
+                        cmdKH.CommandText = "KhachHang_Them";
+                        cmdKH.CommandType = CommandType.StoredProcedure;
+                        cmdKH.Parameters.Add(new SqlParameter("@HoKH", model.HoKH.Trim()));
+                        cmdKH.Parameters.Add(new SqlParameter("@TenKH", model.TenKH.Trim()));
+                        cmdKH.Parameters.Add(new SqlParameter("@DienThoai", string.IsNullOrWhiteSpace(model.DienThoai) ? DBNull.Value : model.DienThoai.Trim()));
+                        cmdKH.Parameters.Add(new SqlParameter("@Email", string.IsNullOrWhiteSpace(model.Email) ? DBNull.Value : model.Email.Trim()));
+                        cmdKH.Parameters.Add(new SqlParameter("@DiaChi", model.DCGH.Trim()));
+                        cmdKH.Parameters.Add(new SqlParameter("@MaXP", model.MaXP));
+                        cmdKH.Parameters.Add(new SqlParameter("@TenDN", guestUser));
+                        cmdKH.Parameters.Add(new SqlParameter("@MatKhau", guestPassHash));
+                        cmdKH.ExecuteNonQuery();
+                    }
+
+                    using (var cmdGetKH = conn.CreateCommand())
+                    {
+                        cmdGetKH.Transaction = dbTran;
+                        cmdGetKH.CommandText = "SELECT TOP 1 MaKH FROM KhachHang WHERE TenDN = @TenDN ORDER BY MaKH DESC";
+                        cmdGetKH.Parameters.Add(new SqlParameter("@TenDN", guestUser));
+                        var result = cmdGetKH.ExecuteScalar();
+                        if (result == null || !short.TryParse(result.ToString(), out maKH))
+                            throw new InvalidOperationException("Không thể tạo thông tin khách hàng.");
+                    }
+                }
+
+                // Sinh mã đơn bán hàng mới dạng DBH000001
+                int nextNum = 1;
+                using (var cmdMax = conn.CreateCommand())
+                {
+                    cmdMax.Transaction = dbTran;
+                    cmdMax.CommandText = "SELECT ISNULL(MAX(TRY_CAST(SUBSTRING(MaDBH, 4, 6) AS INT)), 0) FROM DonBH WHERE MaDBH LIKE 'DBH%'";
+                    var maxRes = cmdMax.ExecuteScalar();
+                    if (maxRes != null && int.TryParse(maxRes.ToString(), out int maxId))
+                        nextNum = maxId + 1;
+                }
+                string maDBH = $"DBH{nextNum:D6}";
+
+                // Lấy nhân viên mặc định (MaNV = 1 hoặc nhân viên đầu tiên)
+                byte maNV = 1;
+                using (var cmdNV = conn.CreateCommand())
+                {
+                    cmdNV.Transaction = dbTran;
+                    cmdNV.CommandText = "SELECT TOP 1 MaNV FROM NhanVien ORDER BY MaNV ASC";
+                    var nvRes = cmdNV.ExecuteScalar();
+                    if (nvRes != null && byte.TryParse(nvRes.ToString(), out byte firstNV))
+                        maNV = firstNV;
+                }
+
+                using (var cmdDon = conn.CreateCommand())
+                {
+                    cmdDon.Transaction = dbTran;
+                    cmdDon.CommandText = "DonBH_Them";
+                    cmdDon.CommandType = CommandType.StoredProcedure;
+                    cmdDon.Parameters.Add(new SqlParameter("@MaDBH", maDBH));
+                    cmdDon.Parameters.Add(new SqlParameter("@NgayDat", DateTime.Now));
+                    cmdDon.Parameters.Add(new SqlParameter("@NgayGiao", DBNull.Value));
+                    cmdDon.Parameters.Add(new SqlParameter("@DCGH", model.DCGH.Trim()));
+                    cmdDon.Parameters.Add(new SqlParameter("@MaXP", model.MaXP));
+                    cmdDon.Parameters.Add(new SqlParameter("@MaNV", maNV));
+                    cmdDon.Parameters.Add(new SqlParameter("@MaKH", maKH));
+                    cmdDon.ExecuteNonQuery();
+                }
+
+                foreach (var item in cart)
+                {
+                    if (item.SoLuong < 1 || item.SoLuong > byte.MaxValue)
+                        throw new InvalidOperationException($"Số lượng sản phẩm '{item.TenSP}' phải từ 1 đến {byte.MaxValue}.");
+
+                    using var cmdCT = conn.CreateCommand();
+                    cmdCT.Transaction = dbTran;
+                    cmdCT.CommandText = "CTBH_Them";
+                    cmdCT.CommandType = CommandType.StoredProcedure;
+                    cmdCT.Parameters.Add(new SqlParameter("@MaDBH", maDBH));
+                    cmdCT.Parameters.Add(new SqlParameter("@MaSP", item.MaSP));
+                    cmdCT.Parameters.Add(new SqlParameter("@SLB", (byte)item.SoLuong));
+                    cmdCT.Parameters.Add(new SqlParameter("@DGB", item.DonGia));
+                    cmdCT.ExecuteNonQuery();
+                }
+
+                transaction.Commit();
+                return maDBH;
+            }
+            catch
+            {
+                transaction.Rollback();
+                throw;
+            }
         }
         public int DonBH_Xoa(string MaDBH)
         {

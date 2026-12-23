@@ -1,53 +1,106 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using WebQLBH.Data;
+using WebQLBH.Filters;
 using WebQLBH.Models;
+
 namespace WebQLBH.Controllers
 {
     public class AccountController : Controller
     {
         private readonly AppDbContext _context;
+
         public AccountController(AppDbContext context)
         {
             _context = context;
         }
 
         [HttpGet]
-        public IActionResult Login(string returnUrl = null)
+        public IActionResult Login(string? returnUrl = null)
         {
+            // Nếu đã đăng nhập nhân viên rồi thì chuyển thẳng vào Dashboard
+            if (HttpContext.Session.GetInt32("MaNV") != null && HttpContext.Session.GetString("Role") == "NhanVien")
+            {
+                return RedirectToAction("Index", "Admin");
+            }
+
             ViewData["ReturnUrl"] = returnUrl;
             return View();
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Login(string TenDN, string MatKhau, string returnUrl = null)
+        public IActionResult Login(string TenDN, string MatKhau, string? returnUrl = null)
         {
-            var MaNV = _context.NhanVien_DangNhap(TenDN, MatKhau);
-            if (MaNV == 0)
+            if (string.IsNullOrWhiteSpace(TenDN) || string.IsNullOrEmpty(MatKhau))
+            {
+                ModelState.AddModelError(string.Empty, "Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu.");
+                ViewData["ReturnUrl"] = returnUrl;
+                return View();
+            }
+
+            var maNV = _context.NhanVien_DangNhap(TenDN, MatKhau);
+            if (maNV == 0)
             {
                 ModelState.AddModelError(string.Empty, "Sai tên đăng nhập hoặc mật khẩu.");
                 ViewData["ReturnUrl"] = returnUrl;
                 return View();
             }
 
-            // đọc thông tin chi tiết nhân viên và Lưu vào session
-            var nv = _context.NhanVien_CT(MaNV);
+            var nv = _context.NhanVien_CT(maNV);
+            if (nv == null)
+            {
+                ModelState.AddModelError(string.Empty, "Không tìm thấy thông tin nhân viên.");
+                ViewData["ReturnUrl"] = returnUrl;
+                return View();
+            }
+
+            HttpContext.Session.SetInt32("MaNV", maNV);
+            HttpContext.Session.SetString("Role", "NhanVien");
             HttpContext.Session.SetString("Username", nv.TenDN);
-            HttpContext.Session.SetString("DisplayName", nv.HoNV + " " + nv.TenNV);
+            HttpContext.Session.SetString("DisplayName", $"{nv.HoNV} {nv.TenNV}".Trim());
 
-            // Redirect về returnUrl nếu an toàn
             if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
+            {
                 return Redirect(returnUrl);
+            }
 
-            return RedirectToAction("Index", "NhanViens");
+            return RedirectToAction("Index", "Admin");
+        }
+
+        [AdminAuthorize]
+        [HttpGet]
+        public IActionResult Profile()
+        {
+            var maNV = HttpContext.Session.GetInt32("MaNV");
+            if (maNV == null)
+            {
+                return RedirectToAction(nameof(Login));
+            }
+
+            var nv = _context.NhanVien_CT((byte)maNV.Value);
+            if (nv == null)
+            {
+                return RedirectToAction(nameof(Logout));
+            }
+
+            var vm = new ProfileViewModel
+            {
+                MaNV = nv.MaNV,
+                HoTen = $"{nv.HoNV} {nv.TenNV}".Trim(),
+                TenDN = nv.TenDN,
+                DienThoai = nv.DienThoai,
+                Email = nv.Email,
+                AnhNV = nv.AnhNV,
+                TenPhongBan = nv.PhongBan?.TenPB ?? "Chưa phân công"
+            };
+
+            return View(vm);
         }
 
         public IActionResult Logout()
         {
-            HttpContext.Session.Remove("Username");
-            HttpContext.Session.Remove("DisplayName");
             HttpContext.Session.Clear();
-            return RedirectToAction("Login");
+            return RedirectToAction("Index", "Home");
         }
 
         public IActionResult AccessDenied()
@@ -56,4 +109,3 @@ namespace WebQLBH.Controllers
         }
     }
 }
-

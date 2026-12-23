@@ -16,7 +16,7 @@ builder.Services.AddSession(options =>
     options.Cookie.IsEssential = true;
 });
 var app = builder.Build();
-app.UseSession();
+
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
@@ -26,9 +26,11 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-// KẾT: bật session trước khi MapControllerRoute và trước khi xử lý Authorization nếu có
-app.UseSession();
+app.UseStaticFiles();
+
 app.UseRouting();
+// Bật session sau UseRouting và trước UseAuthorization / MapControllerRoute
+app.UseSession();
 app.UseAuthorization();
 
 
