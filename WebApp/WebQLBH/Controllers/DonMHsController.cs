@@ -10,6 +10,7 @@ using WebQLBH.Models;
 
 namespace WebQLBH.Controllers
 {
+    [SessionAuthorize]
     public class DonMHsController : Controller
     {
         private readonly AppDbContext _context;

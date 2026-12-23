@@ -1,61 +1,31 @@
 ﻿@{
+    Layout = "_CustomerLayout";
     ViewData["Title"] = "Trang chủ";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-    <ul class="navbar-nav flex-grow-1">
-        <li class="nav-item">
-            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link text-dark" asp-area="" asp-controller="SanPhams" asp-action="Index">Sản phẩm</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link text-dark" asp-area="" asp-controller="NhomSPs" asp-action="Index">Nhóm sản phẩm</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link text-dark" asp-area="" asp-controller="LoaiSanPhams" asp-action="Index">Loại sản phẩm</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link text-dark" asp-area="" asp-controller="DonViTinhs" asp-action="Index">Đơn Vị Tính</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link text-dark" asp-area="" asp-controller="Tinhs" asp-action="Index">Tỉnh</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link text-dark" asp-area="" asp-controller="PhongBans" asp-action="Index">Phòng ban</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link text-dark" asp-area="" asp-controller="NhanViens" asp-action="Index">Nhân viên</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link text-dark" asp-area="" asp-controller="Quyens" asp-action="Index">Quyền</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link text-dark" asp-area="" asp-controller="PhanQuyens" asp-action="Index">Phân quyền</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link text-dark" asp-area="" asp-controller="NhaCCs" asp-action="Index">Nhà cung cấp</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link text-dark" asp-area="" asp-controller="DonMHs" asp-action="Index">Đơn mua hàng</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link text-dark" asp-area="" asp-controller="CTMHs" asp-action="Index">Chi tiết mặt hàng</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link text-dark" asp-area="" asp-controller="KhachHangs" asp-action="Index">Khách hàng</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link text-dark" asp-area="" asp-controller="DonBHs" asp-action="Index">Đơn bán hàng</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link text-dark" asp-area="" asp-controller="CTBHs" asp-action="Index">Chi tiết bán hàng</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-        </li>
-    </ul>
-</div>
+    <h1 class="mb-4 text-center">Danh sách sản phẩm</h1>
+
+    <div class="row row-cols-1 row-cols-md-4 g-4">
+        @foreach (var item in Model)
+        {
+            <div class="col">
+                <div class="card h-100 shadow-sm">
+                    @* TODO: Kiểm tra lại đúng tên cột ảnh và giá trong Models/SanPham.cs *@
+                    @if (!string.IsNullOrEmpty(item.AnhSP))
+                    {
+                        <img src="~/images/@item.AnhSP" class="card-img-top" alt="@item.TenSP" style="height: 180px; object-fit: cover;" />
+                    }
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">@item.TenSP</h5>
+                        <p class="card-text text-danger fw-bold">@item.DonGia.ToString("N0") đ</p>
+
+                        <form asp-controller="Cart" asp-action="Add" method="post" class="mt-auto">
+                            <input type="hidden" name="id" value="@item.MaSP" />
+                            <input type="hidden" name="soLuong" value="1" />
+                            <button type="submit" class="btn btn-success btn-sm w-100">Thêm vào giỏ</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>

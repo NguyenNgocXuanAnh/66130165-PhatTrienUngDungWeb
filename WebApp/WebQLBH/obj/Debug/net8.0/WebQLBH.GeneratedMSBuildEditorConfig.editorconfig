@@ -27,6 +27,10 @@ build_property.EnableCodeStyleSeverity =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxMb2dpbi5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
+[E:/BAITAP/66130165-PhatTrienUngDungWeb/WebApp/WebQLBH/Views/Cart/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2FydFxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
 [E:/BAITAP/66130165-PhatTrienUngDungWeb/WebApp/WebQLBH/Views/CTBHs/Create.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ1RCSHNcQ3JlYXRlLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
@@ -317,6 +321,10 @@ build_metadata.AdditionalFiles.CssScope =
 
 [E:/BAITAP/66130165-PhatTrienUngDungWeb/WebApp/WebQLBH/Views/Shared/Error.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[E:/BAITAP/66130165-PhatTrienUngDungWeb/WebApp/WebQLBH/Views/Shared/_CustomerLayout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9DdXN0b21lckxheW91dC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
 [E:/BAITAP/66130165-PhatTrienUngDungWeb/WebApp/WebQLBH/Views/Shared/_ValidationScriptsPartial.cshtml]

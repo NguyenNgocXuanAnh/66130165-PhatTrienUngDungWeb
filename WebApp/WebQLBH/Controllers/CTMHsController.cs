@@ -10,6 +10,8 @@ using WebQLBH.Models;
 
 namespace WebQLBH.Controllers
 {
+    [SessionAuthorize]
+
     public class CTMHsController : Controller
     {
         private readonly AppDbContext _context;

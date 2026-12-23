@@ -1,0 +1,77 @@
+﻿@model List<WebQLBH.Models.Cart>
+@{
+    Layout = "_CustomerLayout";
+    ViewData["Title"] = "Giỏ hàng";
+    decimal tongTien = ViewBag.TongTien ?? 0m;
+}
+
+<h2 class="mb-4">Giỏ hàng của bạn</h2>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        Giỏ hàng đang trống.
+        <a asp-controller="Home" asp-action="Index" class="alert-link">Quay lại mua sắm</a>
+    </div>
+}
+else
+{
+    <table class="table table-bordered align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Ảnh</th>
+                <th>Sản phẩm</th>
+                <th class="text-end">Đơn giá</th>
+                <th style="width: 190px;">Số lượng</th>
+                <th class="text-end">Thành tiền</th>
+                <th class="text-center">Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td style="width: 90px;">
+                        @if (!string.IsNullOrEmpty(item.AnhSP))
+                        {
+                            <img src="~/images/@item.AnhSP" alt="@item.TenSP" style="width: 70px; height: 70px; object-fit: cover;" />
+                        }
+                    </td>
+                    <td>@item.TenSP</td>
+                    <td class="text-end">@item.DonGia.ToString("N0") đ</td>
+                    <td>
+                        <form asp-controller="Cart" asp-action="Update" method="post" class="d-flex gap-1">
+                            <input type="hidden" name="id" value="@item.MaSP" />
+                            <input type="number" name="soLuong" value="@item.SoLuong" min="1" class="form-control form-control-sm" />
+                            <button type="submit" class="btn btn-sm btn-primary">Lưu</button>
+                        </form>
+                    </td>
+                    <td class="text-end">@item.ThanhTien.ToString("N0") đ</td>
+                    <td class="text-center">
+                        <form asp-controller="Cart" asp-action="Remove" method="post">
+                            <input type="hidden" name="id" value="@item.MaSP" />
+                            <button type="submit" class="btn btn-sm btn-danger">Xóa</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+        <tfoot>
+            <tr>
+                <th colspan="4" class="text-end">Tổng tiền:</th>
+                <th class="text-end text-danger fs-5">@tongTien.ToString("N0") đ</th>
+                <th></th>
+            </tr>
+        </tfoot>
+    </table>
+
+    <div class="d-flex justify-content-between mt-3">
+        <div class="d-flex gap-2">
+            <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Tiếp tục mua hàng</a>
+            <form asp-controller="Cart" asp-action="Clear" method="post">
+                <button type="submit" class="btn btn-outline-danger">Xóa toàn bộ giỏ</button>
+            </form>
+        </div>
+        <a asp-controller="Cart" asp-action="Checkout" class="btn btn-success">Tiến hành đặt hàng</a>
+    </div>
+}
