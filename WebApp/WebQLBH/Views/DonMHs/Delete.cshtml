@@ -1,4 +1,4 @@
-﻿@model WebQLBH.Models.DonMH
+@model WebQLBH.Models.DonMH
 
 @{
     ViewData["Title"] = "Xóa đơn mua hàng";
@@ -11,51 +11,59 @@
     <h4>Hành động không thể hoàn tác</h4>
     <hr />
     <dl class="row">
-        <dt class = "col-sm-2">
-            <p>N g a y D a t</p>
+        <dt class="col-sm-2">
+            <p>Mã đơn mua hàng</p>
         </dt>
-        <dd class = "col-sm-10">
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.MaDMH)
+        </dd>
+    </dl>
+    <dl class="row">
+        <dt class="col-sm-2">
+            <p>Ngày đặt</p>
+        </dt>
+        <dd class="col-sm-10">
             @Html.DisplayFor(model => model.NgayDat)
         </dd>
     </dl>
     <dl class="row">
-        <dt class = "col-sm-2">
-            <p>N g a y G i a o</p>
+        <dt class="col-sm-2">
+            <p>Ngày giao</p>
         </dt>
-        <dd class = "col-sm-10">
+        <dd class="col-sm-10">
             @Html.DisplayFor(model => model.NgayGiao)
         </dd>
     </dl>
     <dl class="row">
-        <dt class = "col-sm-2">
+        <dt class="col-sm-2">
             <p>Mã nhân viên</p>
         </dt>
-        <dd class = "col-sm-10">
+        <dd class="col-sm-10">
             @Html.DisplayFor(model => model.MaNV)
         </dd>
     </dl>
     <dl class="row">
-        <dt class = "col-sm-2">
+        <dt class="col-sm-2">
             <p>Nhân viên</p>
         </dt>
-        <dd class = "col-sm-10">
+        <dd class="col-sm-10">
             @Html.DisplayFor(model => model.NhanVien.HoNV)
             @Html.DisplayFor(model => model.NhanVien.TenNV)
         </dd>
     </dl>
     <dl class="row">
-        <dt class = "col-sm-2">
+        <dt class="col-sm-2">
             <p>Mã nhà cung cấp</p>
         </dt>
-        <dd class = "col-sm-10">
+        <dd class="col-sm-10">
             @Html.DisplayFor(model => model.MaNCC)
         </dd>
     </dl>
     <dl class="row">
-        <dt class = "col-sm-2">
-            <p>N h a C C</p>
+        <dt class="col-sm-2">
+            <p>Nhà cung cấp</p>
         </dt>
-        <dd class = "col-sm-10">
+        <dd class="col-sm-10">
             @Html.DisplayFor(model => model.NhaCC.TenNCC)
         </dd>
     </dl>

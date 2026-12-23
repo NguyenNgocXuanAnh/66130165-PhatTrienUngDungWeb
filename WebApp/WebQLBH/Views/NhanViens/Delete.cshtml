@@ -1,4 +1,4 @@
-﻿@model WebQLBH.Models.NhanVien
+@model WebQLBH.Models.NhanVien
 
 @{
     ViewData["Title"] = "Xóa nhân viên";
@@ -11,67 +11,83 @@
     <h4>Hành động không thể hoàn tác</h4>
     <hr />
     <dl class="row">
-        <dt class = "col-sm-2">
+        <dt class="col-sm-2">
+            <p>Mã nhân viên</p>
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.MaNV)
+        </dd>
+    </dl>
+    <dl class="row">
+        <dt class="col-sm-2">
             <p>Họ nhân viên</p>
         </dt>
-        <dd class = "col-sm-10">
+        <dd class="col-sm-10">
             @Html.DisplayFor(model => model.HoNV)
         </dd>
     </dl>
     <dl class="row">
-        <dt class = "col-sm-2">
+        <dt class="col-sm-2">
             <p>Tên nhân viên</p>
         </dt>
-        <dd class = "col-sm-10">
+        <dd class="col-sm-10">
             @Html.DisplayFor(model => model.TenNV)
         </dd>
     </dl>
     <dl class="row">
-        <dt class = "col-sm-2">
+        <dt class="col-sm-2">
             <p>Điện thoại</p>
         </dt>
-        <dd class = "col-sm-10">
+        <dd class="col-sm-10">
             @Html.DisplayFor(model => model.DienThoai)
         </dd>
     </dl>
     <dl class="row">
-        <dt class = "col-sm-2">
+        <dt class="col-sm-2">
             <p>Email</p>
         </dt>
-        <dd class = "col-sm-10">
+        <dd class="col-sm-10">
             @Html.DisplayFor(model => model.Email)
         </dd>
     </dl>
     <dl class="row">
-        <dt class = "col-sm-2">
+        <dt class="col-sm-2">
             <p>Tên đăng nhập</p>
         </dt>
-        <dd class = "col-sm-10">
+        <dd class="col-sm-10">
             @Html.DisplayFor(model => model.TenDN)
         </dd>
     </dl>
     <dl class="row">
-        <dt class = "col-sm-2">
+        <dt class="col-sm-2">
             <p>Mật khẩu</p>
         </dt>
-        <dd class = "col-sm-10">
+        <dd class="col-sm-10">
             @Html.DisplayFor(model => model.MatKhau)
         </dd>
     </dl>
     <dl class="row">
-        <dt class = "col-sm-2">
+        <dt class="col-sm-2">
             <p>Ảnh nhân viên</p>
         </dt>
-        <dd class = "col-sm-10">
+        <dd class="col-sm-10">
             @Html.DisplayFor(model => model.AnhNV)
         </dd>
     </dl>
     <dl class="row">
-        <dt class = "col-sm-2">
+        <dt class="col-sm-2">
             <p>Mã phòng ban</p>
         </dt>
-        <dd class = "col-sm-10">
+        <dd class="col-sm-10">
             @Html.DisplayFor(model => model.MaPB)
+        </dd>
+    </dl>
+    <dl class="row">
+        <dt class="col-sm-2">
+            <p>Phòng ban</p>
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.PhongBan.TenPB)
         </dd>
     </dl>
     <form asp-action="Delete">

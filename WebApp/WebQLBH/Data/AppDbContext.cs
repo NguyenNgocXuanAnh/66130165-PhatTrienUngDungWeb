@@ -454,6 +454,23 @@ namespace WebQLBH.Data
             Database.CloseConnection();
             return kq;
         }
+        public byte NhanVien_DangNhap(string TenDN, string MatKhau) //Trả về Mã nhân viên nếu đăng nhập thành công
+        {
+            var cmd = Database.GetDbConnection().CreateCommand();
+            cmd.CommandText = "NhanVien_DangNhap";
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.Add(new SqlParameter("@TenDN", TenDN));
+            cmd.Parameters.Add(new SqlParameter("@MatKhau", MatKhau));
+            Database.OpenConnection();
+            var reader = cmd.ExecuteReader();
+            byte maNV = 0;
+            if (reader.Read()) //Nếu có dữ liệu để đọc
+            {
+                maNV = byte.Parse(reader["MaNV"].ToString());
+            }
+            Database.CloseConnection();
+            return maNV;
+        }
         public DbSet<Quyen> Quyens { get; set; }
         public List<Quyen> Quyen_DS()
         {

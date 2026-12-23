@@ -1,4 +1,4 @@
-﻿@model WebQLBH.Models.SanPham
+@model WebQLBH.Models.SanPham
 
 @{
     ViewData["Title"] = "Xóa sản phẩm";
@@ -11,74 +11,82 @@
     <h4>Hành động không thể hoàn tác</h4>
     <hr />
     <dl class="row">
-        <dt class = "col-sm-2">
+        <dt class="col-sm-2">
+            <p>Mã sản phẩm</p>
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.MaSP)
+        </dd>
+    </dl>
+    <dl class="row">
+        <dt class="col-sm-2">
             <p>Tên sản phẩm</p>
         </dt>
-        <dd class = "col-sm-10">
+        <dd class="col-sm-10">
             @Html.DisplayFor(model => model.TenSP)
         </dd>
     </dl>
     <dl class="row">
-        <dt class = "col-sm-2">
+        <dt class="col-sm-2">
             <p>Đơn giá</p>
         </dt>
-        <dd class = "col-sm-10">
+        <dd class="col-sm-10">
             @Html.DisplayFor(model => model.DonGia)
         </dd>
     </dl>
     <dl class="row">
-        <dt class = "col-sm-2">
+        <dt class="col-sm-2">
             <p>Ảnh sản phẩm</p>
         </dt>
-        <dd class = "col-sm-10">
+        <dd class="col-sm-10">
             @Html.DisplayFor(model => model.AnhSP)
         </dd>
     </dl>
     <dl class="row">
-        <dt class = "col-sm-2">
+        <dt class="col-sm-2">
             <p>Mô tả tóm tắt</p>
         </dt>
-        <dd class = "col-sm-10">
+        <dd class="col-sm-10">
             @Html.DisplayFor(model => model.MoTaTT)
         </dd>
     </dl>
     <dl class="row">
-        <dt class = "col-sm-2">
+        <dt class="col-sm-2">
             <p>Thông tin chi tiết</p>
         </dt>
-        <dd class = "col-sm-10">
+        <dd class="col-sm-10">
             @Html.DisplayFor(model => model.ThongTinCT)
         </dd>
     </dl>
     <dl class="row">
-        <dt class = "col-sm-2">
+        <dt class="col-sm-2">
             <p>Mã đơn vị tính</p>
         </dt>
-        <dd class = "col-sm-10">
+        <dd class="col-sm-10">
             @Html.DisplayFor(model => model.MaDVT)
         </dd>
     </dl>
     <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.DonViTinh.TenDVT)
+        <dt class="col-sm-2">
+            <p>Đơn vị tính</p>
         </dt>
-        <dd class = "col-sm-10">
+        <dd class="col-sm-10">
             @Html.DisplayFor(model => model.DonViTinh.TenDVT)
         </dd>
     </dl>
     <dl class="row">
-        <dt class = "col-sm-2">
+        <dt class="col-sm-2">
             <p>Mã loại sản phẩm</p>
         </dt>
-        <dd class = "col-sm-10">
+        <dd class="col-sm-10">
             @Html.DisplayFor(model => model.MaLSP)
         </dd>
     </dl>
     <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.LoaiSP.TenLSP)
+        <dt class="col-sm-2">
+            <p>Loại sản phẩm</p>
         </dt>
-        <dd class = "col-sm-10">
+        <dd class="col-sm-10">
             @Html.DisplayFor(model => model.LoaiSP.TenLSP)
         </dd>
     </dl>

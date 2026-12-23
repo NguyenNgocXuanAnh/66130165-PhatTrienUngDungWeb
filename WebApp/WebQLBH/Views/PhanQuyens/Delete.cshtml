@@ -1,4 +1,4 @@
-﻿@model WebQLBH.Models.PhanQuyen
+@model WebQLBH.Models.PhanQuyen
 
 @{
     ViewData["Title"] = "Xóa phân quyền";
@@ -11,26 +11,26 @@
     <h4>Hành động không thể hoàn tác</h4>
     <hr />
     <dl class="row">
-        <dt class = "col-sm-2">
+        <dt class="col-sm-2">
             <p>Mã quyền</p>
         </dt>
-        <dd class = "col-sm-10">
+        <dd class="col-sm-10">
             @Html.DisplayFor(model => model.MaQuyen)
         </dd>
     </dl>
     <dl class="row">
         <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.Quyen.TenQuyen)
+            <p>Quyền</p>
         </dt>
         <dd class="col-sm-10">
             @Html.DisplayFor(model => model.Quyen.TenQuyen)
         </dd>
     </dl>
     <dl class="row">
-        <dt class = "col-sm-2">
+        <dt class="col-sm-2">
             <p>Mã nhân viên</p>
         </dt>
-        <dd class = "col-sm-10">
+        <dd class="col-sm-10">
             @Html.DisplayFor(model => model.MaNV)
         </dd>
     </dl>

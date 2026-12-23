@@ -1,4 +1,4 @@
-﻿@model WebQLBH.Models.PhongBan
+@model WebQLBH.Models.PhongBan
 
 @{
     ViewData["Title"] = "Xóa phòng ban";
@@ -11,10 +11,18 @@
     <h4>Hành động không thể hoàn tác</h4>
     <hr />
     <dl class="row">
-        <dt class = "col-sm-2">
+        <dt class="col-sm-2">
+            <p>Mã phòng ban</p>
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.MaPB)
+        </dd>
+    </dl>
+    <dl class="row">
+        <dt class="col-sm-2">
             <p>Tên phòng ban</p>
         </dt>
-        <dd class = "col-sm-10">
+        <dd class="col-sm-10">
             @Html.DisplayFor(model => model.TenPB)
         </dd>
     </dl>

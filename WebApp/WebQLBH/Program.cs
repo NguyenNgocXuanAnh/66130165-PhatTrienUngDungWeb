@@ -1,14 +1,22 @@
 using Microsoft.EntityFrameworkCore;
 using WebQLBH.Data;
+using Microsoft.AspNetCore.Authentication.Cookies;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 builder.Services.AddDbContext<AppDbContext>(opt => opt.UseSqlServer(builder.Configuration.GetConnectionString ("PTUDWEB_NguyenNgocXuanAnh_6613165_DBConnection")));
-
+// Add Session
+builder.Services.AddDistributedMemoryCache(); // session lưu in-memory (dev)
+builder.Services.AddSession(options =>
+{
+    options.IdleTimeout = TimeSpan.FromHours(8); // timeout session
+    options.Cookie.HttpOnly = true;
+    options.Cookie.IsEssential = true;
+});
 var app = builder.Build();
-
+app.UseSession();
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
@@ -18,11 +26,11 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-app.UseStaticFiles();
-
+// KẾT: bật session trước khi MapControllerRoute và trước khi xử lý Authorization nếu có
+app.UseSession();
 app.UseRouting();
-
 app.UseAuthorization();
+
 
 app.MapControllerRoute(
     name: "default",
