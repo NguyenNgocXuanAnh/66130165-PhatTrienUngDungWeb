@@ -1,4 +1,10 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
 using WebQLBH.Data;
 using WebQLBH.Models;
 
@@ -16,26 +22,13 @@ namespace WebQLBH.Controllers
         // GET: PhanQuyens
         public async Task<IActionResult> Index()
         {
-            var dsPhanQuyen = _context.PhanQuyen_DS();
-            var dsQuyen = _context.Quyen_DS().ToList();
-            var dsNhanVien = _context.NhanVien_DS().ToList();
-
-            foreach (var item in dsPhanQuyen)
-            {
-                item.Quyen = dsQuyen.FirstOrDefault(q => q.MaQuyen == item.MaQuyen);
-                item.NhanVien = dsNhanVien.FirstOrDefault(nv => nv.MaNV == item.MaNV);
-            }
-
-            return View(dsPhanQuyen);
+            return View(_context.PhanQuyen_DS());
         }
 
         // GET: PhanQuyens/Details
         public async Task<IActionResult> Details(PhanQuyen pq)
         {
-            var dsPhanQuyen = _context.PhanQuyen_CT(pq.MaQuyen, pq.MaNV);
-            var dsQuyen = _context.Quyen_CT(dsPhanQuyen.MaQuyen);
-            var dsNhanVien = _context.NhanVien_CT(dsPhanQuyen.MaNV);
-            return View(dsPhanQuyen);
+            return View(_context.PhanQuyen_CT(pq.MaQuyen, pq.MaNV));
         }
 
         // GET: PhanQuyens/Create
@@ -52,13 +45,11 @@ namespace WebQLBH.Controllers
             _context.PhanQuyen_Them(pq);
             return RedirectToAction(nameof(Index));
         }
+
         // GET: PhanQuyens/Edit
         public async Task<IActionResult> Edit(PhanQuyen pq)
         {
-            var dsPhanQuyen = _context.PhanQuyen_CT(pq.MaQuyen, pq.MaNV);
-            var dsQuyen = _context.Quyen_CT(dsPhanQuyen.MaQuyen);
-            var dsNhanVien = _context.NhanVien_CT(dsPhanQuyen.MaNV);
-            return View(dsPhanQuyen);
+            return View(_context.PhanQuyen_CT(pq.MaQuyen, pq.MaNV));
         }
 
         // POST: PhanQuyens/Edit
@@ -69,14 +60,13 @@ namespace WebQLBH.Controllers
             _context.PhanQuyen_Sua(MaQuyenCu, MaNVCu, pq);
             return RedirectToAction(nameof(Index));
         }
+
         // GET: PhanQuyens/Delete
         public async Task<IActionResult> Delete(PhanQuyen pq)
         {
-            var dsPhanQuyen = _context.PhanQuyen_CT(pq.MaQuyen, pq.MaNV);
-            var dsQuyen = _context.Quyen_CT(dsPhanQuyen.MaQuyen);
-            var dsNhanVien = _context.NhanVien_CT(dsPhanQuyen.MaNV);
-            return View(dsPhanQuyen);
+            return View(_context.PhanQuyen_CT(pq.MaQuyen, pq.MaNV));
         }
+
         // POST: PhanQuyens/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
@@ -85,6 +75,7 @@ namespace WebQLBH.Controllers
             _context.PhanQuyen_Xoa(pq.MaQuyen, pq.MaNV);
             return RedirectToAction(nameof(Index));
         }
+
         private bool PhanQuyenExists(byte? maquyen)
         {
             return _context.PhanQuyens.Any(e => e.MaQuyen == maquyen);

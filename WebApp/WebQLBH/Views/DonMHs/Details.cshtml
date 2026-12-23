@@ -10,47 +10,51 @@
     <h4>Chi tiết</h4>
     <hr />
     <dl class="row">
-        <dt class = "col-sm-2">
-            <p>N g a y D a t</p>
+        <dt class="col-sm-2">
+            <p>Ngày đặt</p>
         </dt>
-        <dd class = "col-sm-10">
+        <dd class="col-sm-10">
             @Html.DisplayFor(model => model.NgayDat)
         </dd>
     </dl>
-        <dt class = "col-sm-2">
-            <p>N g a y G i a o</p>
+    <dl class="row">
+        <dt class="col-sm-2">
+            <p>Ngày giao</p>
         </dt>
-        <dd class = "col-sm-10">
+        <dd class="col-sm-10">
             @Html.DisplayFor(model => model.NgayGiao)
         </dd>
     </dl>
-        <dt class = "col-sm-2">
+    <dl class="row">
+        <dt class="col-sm-2">
             <p>Mã nhân viên</p>
         </dt>
-        <dd class = "col-sm-10">
+        <dd class="col-sm-10">
             @Html.DisplayFor(model => model.MaNV)
         </dd>
     </dl>
-        <dt class = "col-sm-2">
-            
-	        <p>Nhân viên</p>
+    <dl class="row">
+        <dt class="col-sm-2">
+            <p>Nhân viên</p>
         </dt>
-        <dd class = "col-sm-10">
+        <dd class="col-sm-10">
             @Html.DisplayFor(model => model.NhanVien.HoNV)
-	        @Html.DisplayFor(model => model.NhanVien.TenNV) 
+            @Html.DisplayFor(model => model.NhanVien.TenNV)
         </dd>
     </dl>
-        <dt class = "col-sm-2">
+    <dl class="row">
+        <dt class="col-sm-2">
             <p>Mã nhà cung cấp</p>
         </dt>
-        <dd class = "col-sm-10">
+        <dd class="col-sm-10">
             @Html.DisplayFor(model => model.MaNCC)
         </dd>
     </dl>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.NhaCC.TenNCC)
+    <dl class="row">
+        <dt class="col-sm-2">
+            <p>Nhà cung cấp</p>
         </dt>
-        <dd class = "col-sm-10">
+        <dd class="col-sm-10">
             @Html.DisplayFor(model => model.NhaCC.TenNCC)
         </dd>
     </dl>

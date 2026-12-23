@@ -1116,4 +1116,13 @@ C:\Users\Admin\.gemini\antigravity\brain\7744396b-7dbb-4ab8-a6d2-c6b146b1eb98\sc
 C:\Users\Admin\.gemini\antigravity\brain\7744396b-7dbb-4ab8-a6d2-c6b146b1eb98\scratch\build_check\WebQLBH.runtimeconfig.json
 C:\Users\Admin\.gemini\antigravity\brain\7744396b-7dbb-4ab8-a6d2-c6b146b1eb98\scratch\build_check\WebQLBH.dll
 C:\Users\Admin\.gemini\antigravity\brain\7744396b-7dbb-4ab8-a6d2-c6b146b1eb98\scratch\build_check\WebQLBH.pdb
+C:\Users\Admin\.gemini\antigravity\brain\7744396b-7dbb-4ab8-a6d2-c6b146b1eb98\scratch\build_check2\appsettings.Development.json
+C:\Users\Admin\.gemini\antigravity\brain\7744396b-7dbb-4ab8-a6d2-c6b146b1eb98\scratch\build_check2\appsettings.json
+C:\Users\Admin\.gemini\antigravity\brain\7744396b-7dbb-4ab8-a6d2-c6b146b1eb98\scratch\build_check2\WebQLBH.staticwebassets.runtime.json
+C:\Users\Admin\.gemini\antigravity\brain\7744396b-7dbb-4ab8-a6d2-c6b146b1eb98\scratch\build_check2\WebQLBH.staticwebassets.endpoints.json
+C:\Users\Admin\.gemini\antigravity\brain\7744396b-7dbb-4ab8-a6d2-c6b146b1eb98\scratch\build_check2\WebQLBH.exe
+C:\Users\Admin\.gemini\antigravity\brain\7744396b-7dbb-4ab8-a6d2-c6b146b1eb98\scratch\build_check2\WebQLBH.deps.json
+C:\Users\Admin\.gemini\antigravity\brain\7744396b-7dbb-4ab8-a6d2-c6b146b1eb98\scratch\build_check2\WebQLBH.runtimeconfig.json
+C:\Users\Admin\.gemini\antigravity\brain\7744396b-7dbb-4ab8-a6d2-c6b146b1eb98\scratch\build_check2\WebQLBH.dll
+C:\Users\Admin\.gemini\antigravity\brain\7744396b-7dbb-4ab8-a6d2-c6b146b1eb98\scratch\build_check2\WebQLBH.pdb
 E:\BAITAP\66130165-PhatTrienUngDungWeb\WebApp\WebQLBH\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt

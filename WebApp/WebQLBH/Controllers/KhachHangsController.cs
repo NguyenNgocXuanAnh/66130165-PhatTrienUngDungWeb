@@ -1,97 +1,100 @@
-
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-using WebQLBH.Models;
 using WebQLBH.Data;
+using WebQLBH.Models;
 
-public class KhachHangsController : Controller
+namespace WebQLBH.Controllers
 {
-    private readonly AppDbContext _context;
-
-    public KhachHangsController(AppDbContext context)
+    public class KhachHangsController : Controller
     {
-        _context = context;
-    }
+        private readonly AppDbContext _context;
 
-    // GET: KHACHHANGS
-    public async Task<IActionResult> Index()    
-    {
-        var dsKhachHang = _context.KhachHang_DS();
-        var dsXaPhuong = _context.XaPhuong_DS();
-        foreach (var item in dsKhachHang)
+        public KhachHangsController(AppDbContext context)
         {
-            item.XaPhuong = dsXaPhuong.FirstOrDefault(xp => xp.MaXP == item.MaXP);
+            _context = context;
         }
-        return View(dsKhachHang);
-    }
 
-    // GET: KHACHHANGS/Details/5
-    public async Task<IActionResult> Details(KhachHang kh)
-    {
-        var dsKhachHang = _context.KhachHang_CT(kh.MaKH);
-        dsKhachHang.XaPhuong = _context.XaPhuong_CT(dsKhachHang.MaXP);
-        return View(dsKhachHang);
-    }
+        // GET: KhachHangs
+        public async Task<IActionResult> Index()
+        {
+            return View(_context.KhachHang_DS());
+        }
 
-    // GET: KHACHHANGS/Create
-    public IActionResult Create()
-    {
-        return View();
-    }
+        // GET: KhachHangs/Details/5
+        public async Task<IActionResult> Details(KhachHang kh)
+        {
+            return View(_context.KhachHang_CT(kh.MaKH));
+        }
 
-    // POST: KHACHHANGS/Create
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
-    [HttpPost]
-    [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create([Bind("MaKH,HoKH,TenKH,DienThoai,Email,DiaChi,MaXP,TenDN,MatKhau")] KhachHang kh)
-    {
-        string matKhauNhap = Request.Form["MatKhau"].ToString();
-        kh.MatKhau = System.Text.Encoding.UTF8.GetBytes(matKhauNhap);
-        _context.KhachHang_Them(kh);
-        return RedirectToAction(nameof(Index));
-    }
+        // GET: KhachHangs/Create
+        public IActionResult Create()
+        {
+            return View();
+        }
 
-    // GET: KHACHHANGS/Edit/5
-    public async Task<IActionResult> Edit(KhachHang kh)
-    {
-        var dsKhachHang = _context.KhachHang_CT(kh.MaKH);
-        dsKhachHang.XaPhuong = _context.XaPhuong_CT(dsKhachHang.MaXP);
-        return View(dsKhachHang);
-    }
+        // POST: KhachHangs/Create
+        // To protect from overposting attacks, enable the specific properties you want to bind to.
+        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create([Bind("MaKH,HoKH,TenKH,DienThoai,Email,DiaChi,MaXP,TenDN,MatKhau")] KhachHang kh)
+        {
+            string matKhauNhap = Request.Form["MatKhau"].ToString();
+            kh.MatKhau = System.Text.Encoding.UTF8.GetBytes(matKhauNhap);
+            _context.KhachHang_Them(kh);
+            return RedirectToAction(nameof(Index));
+        }
 
-    // POST: KHACHHANGS/Edit/5
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
-    [HttpPost]
-    [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(short? Id, [Bind("MaKH,HoKH,TenKH,DienThoai,Email,DiaChi,MaXP,TenDN,MatKhau")] KhachHang kh)
-    {
-        string matKhauNhap = Request.Form["MatKhau"].ToString();
-        kh.MatKhau = System.Text.Encoding.UTF8.GetBytes(matKhauNhap);
-        _context.KhachHang_Sua(kh);
-        return RedirectToAction(nameof(Index));
-    }
+        // GET: KhachHangs/Edit/5
+        public async Task<IActionResult> Edit(KhachHang kh)
+        {
+            ModelState.Clear();
+            return View(_context.KhachHang_CT(kh.MaKH));
+        }
 
-    // GET: KHACHHANGS/Delete/5
-    public async Task<IActionResult> Delete(KhachHang kh)
-    {
-        var dsKhachHang = _context.KhachHang_CT(kh.MaKH);
-        dsKhachHang.XaPhuong = _context.XaPhuong_CT(dsKhachHang.MaXP);
-        return View(dsKhachHang);
-    }
+        // POST: KhachHangs/Edit/5
+        // To protect from overposting attacks, enable the specific properties you want to bind to.
+        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit(short? Id, [Bind("MaKH,HoKH,TenKH,DienThoai,Email,DiaChi,MaXP,TenDN,MatKhau")] KhachHang kh)
+        {
+            string matKhauNhap = Request.Form["MatKhau"].ToString();
+            if (!string.IsNullOrEmpty(matKhauNhap))
+            {
+                kh.MatKhau = System.Text.Encoding.UTF8.GetBytes(matKhauNhap);
+            }
+            else
+            {
+                kh.MatKhau = _context.KhachHang_CT(kh.MaKH)?.MatKhau ?? Array.Empty<byte>();
+            }
+            _context.KhachHang_Sua(kh);
+            return RedirectToAction(nameof(Index));
+        }
 
-    // POST: KHACHHANGS/Delete/5
-    [HttpPost, ActionName("Delete")]
-    [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteConfirmed(KhachHang kh)
-    {
-        _context.KhachHang_Xoa(kh.MaKH);
-        return RedirectToAction(nameof(Index));
-    }
+        // GET: KhachHangs/Delete/5
+        public async Task<IActionResult> Delete(KhachHang kh)
+        {
+            return View(_context.KhachHang_CT(kh.MaKH));
+        }
 
-    private bool KhachHangExists(short? makh)
-    {
-        return _context.KhachHangs.Any(e => e.MaKH == makh);
+        // POST: KhachHangs/Delete/5
+        [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteConfirmed(KhachHang kh)
+        {
+            _context.KhachHang_Xoa(kh.MaKH);
+            return RedirectToAction(nameof(Index));
+        }
+
+        private bool KhachHangExists(short? makh)
+        {
+            return _context.KhachHangs.Any(e => e.MaKH == makh);
+        }
     }
 }

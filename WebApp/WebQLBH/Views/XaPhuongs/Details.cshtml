@@ -18,25 +18,28 @@
         </dd>
     </dl>
     <dl class="row">
-        <dt class = "col-sm-2">
+        <dt class="col-sm-2">
             <p>Tên xã phường</p>
         </dt>
-        <dd class = "col-sm-10">
+        <dd class="col-sm-10">
             @Html.DisplayFor(model => model.TenXP)
         </dd>
     </dl>
-        <dt class = "col-sm-2">
+    <dl class="row">
+        <dt class="col-sm-2">
             <p>Mã tỉnh</p>
         </dt>
-        <dd class = "col-sm-10">
+        <dd class="col-sm-10">
             @Html.DisplayFor(model => model.MaTinh)
         </dd>
-    <dt class="col-sm-2">
-        @Html.DisplayNameFor(model => model.Tinh.TenTinh)
-    </dt>
-    <dd class="col-sm-10">
-        @Html.DisplayFor(model => model.Tinh.TenTinh)
-    </dd>
+    </dl>
+    <dl class="row">
+        <dt class="col-sm-2">
+            <p>Tỉnh</p>
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Tinh.TenTinh)
+        </dd>
     </dl>
 </div>
 <div>

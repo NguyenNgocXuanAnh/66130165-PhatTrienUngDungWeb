@@ -1,4 +1,4 @@
-﻿using Microsoft.Data.SqlClient;
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using System.Data;
 using WebQLBH.Models;
@@ -104,7 +104,12 @@ namespace WebQLBH.Data
         public DbSet<LoaiSP> LoaiSPs { get; set; }
         public List<LoaiSP> LoaiSP_DS()
         {
-            return LoaiSPs.FromSqlRaw("EXEC LoaiSP_DS").ToList();
+            var dsLoaiSP = LoaiSPs.FromSqlRaw("EXEC LoaiSP_DS").ToList();
+            foreach (var item in dsLoaiSP)
+            {
+                item.NhomSP = NhomSP_CT(item.MaNSP);
+            }
+            return dsLoaiSP;
         }
         public LoaiSP? LoaiSP_CT(short MaLSP)
         {
@@ -112,7 +117,12 @@ namespace WebQLBH.Data
             {
                 new Microsoft.Data.SqlClient.SqlParameter("@MaLSP", MaLSP)
             };
-            return LoaiSPs.FromSqlRaw("EXEC LoaiSP_CT @MaLSP", p).ToList().FirstOrDefault();
+            var loaiSP = LoaiSPs.FromSqlRaw("EXEC LoaiSP_CT @MaLSP", p).ToList().FirstOrDefault();
+            if (loaiSP != null)
+            {
+                loaiSP.NhomSP = NhomSP_CT(loaiSP.MaNSP);
+            }
+            return loaiSP;
         }
         public int LoaiSP_Them(LoaiSP loaisp)
         {
@@ -153,7 +163,13 @@ namespace WebQLBH.Data
         public DbSet<SanPham> SanPhams { get; set; }
         public List<SanPham> SanPham_DS()
         {
-            return SanPhams.FromSqlRaw("EXEC SanPham_DS").ToList();
+            var dsSanPham = SanPhams.FromSqlRaw("EXEC SanPham_DS").ToList();
+            foreach (var item in dsSanPham)
+            {
+                item.DonViTinh = DonViTinh_CT(item.MaDVT);
+                item.LoaiSP = LoaiSP_CT(item.MaLSP);
+            }
+            return dsSanPham;
         }
         public SanPham? SanPham_CT(string MaSP)
         {
@@ -161,7 +177,13 @@ namespace WebQLBH.Data
             {
                 new Microsoft.Data.SqlClient.SqlParameter("@MaSP", MaSP)
             };
-            return SanPhams.FromSqlRaw("EXEC SanPham_CT @MaSP", p).ToList().FirstOrDefault();
+            var sanPham = SanPhams.FromSqlRaw("EXEC SanPham_CT @MaSP", p).ToList().FirstOrDefault();
+            if (sanPham != null)
+            {
+                sanPham.DonViTinh = DonViTinh_CT(sanPham.MaDVT);
+                sanPham.LoaiSP = LoaiSP_CT(sanPham.MaLSP);
+            }
+            return sanPham;
         }
         public int SanPham_Them(SanPham sanpham)
         {
@@ -259,7 +281,12 @@ namespace WebQLBH.Data
         public DbSet<XaPhuong> XaPhuongs { get; set; }
         public List<XaPhuong> XaPhuong_DS()
         {
-            return XaPhuongs.FromSqlRaw("EXEC XaPhuong_DS").ToList();
+            var dsXaPhuong = XaPhuongs.FromSqlRaw("EXEC XaPhuong_DS").ToList();
+            foreach (var item in dsXaPhuong)
+            {
+                item.Tinh = Tinh_CT(item.MaTinh);
+            }
+            return dsXaPhuong;
         }
         public XaPhuong? XaPhuong_CT(string MaXP)
         {
@@ -267,7 +294,12 @@ namespace WebQLBH.Data
             {
                 new Microsoft.Data.SqlClient.SqlParameter("@MaXP", MaXP)
             };
-            return XaPhuongs.FromSqlRaw("EXEC XaPhuong_CT @MaXP", p).ToList().FirstOrDefault();
+            var xaPhuong = XaPhuongs.FromSqlRaw("EXEC XaPhuong_CT @MaXP", p).ToList().FirstOrDefault();
+            if (xaPhuong != null)
+            {
+                xaPhuong.Tinh = Tinh_CT(xaPhuong.MaTinh);
+            }
+            return xaPhuong;
         }
         public int XaPhuong_Them(XaPhuong xaphuong)
         {
@@ -355,7 +387,13 @@ namespace WebQLBH.Data
         public DbSet<NhanVien> NhanViens { get; set; }
         public List<NhanVien> NhanVien_DS()
         {
-            return NhanViens.FromSqlRaw("EXEC NhanVien_DS").ToList();
+            var dsNhanVien = NhanViens.FromSqlRaw("EXEC NhanVien_DS").ToList();
+
+            foreach (var item in dsNhanVien)
+            {
+                item.PhongBan = PhongBan_CT(item.MaPB);
+            }
+            return dsNhanVien;
         }
         public NhanVien? NhanVien_CT(byte MaNV)
         {
@@ -363,7 +401,12 @@ namespace WebQLBH.Data
             {
                 new Microsoft.Data.SqlClient.SqlParameter("@MaNV", MaNV)
             };
-            return NhanViens.FromSqlRaw("EXEC NhanVien_CT @MaNV", p).ToList().FirstOrDefault();
+            var nhanVien = NhanViens.FromSqlRaw("EXEC NhanVien_CT @MaNV", p).ToList().FirstOrDefault();
+            if (nhanVien != null)
+            {
+                nhanVien.PhongBan = PhongBan_CT(nhanVien.MaPB);
+            }
+            return nhanVien;
         }
         public int NhanVien_Them(NhanVien nhanvien)
         {
@@ -375,10 +418,8 @@ namespace WebQLBH.Data
             cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@DienThoai", nhanvien.DienThoai));
             cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@Email", nhanvien.Email));
             cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@TenDN", nhanvien.TenDN));
-            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MatKhau", nhanvien.MatKhau));
             cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@AnhNV", nhanvien.AnhNV ?? (object)DBNull.Value));
-            cmd.Parameters.Add(new Microsoft.Data.SqlClient.SqlParameter("@MaPB", nhanvien.MaPB));
-            Database.OpenConnection();
+            cmd.Parameters.Add(new SqlParameter("@MaPB", nhanvien.MaPB)); Database.OpenConnection();
             var kq = cmd.ExecuteNonQuery();
             Database.CloseConnection();
             return kq;
@@ -466,7 +507,13 @@ namespace WebQLBH.Data
         public DbSet<PhanQuyen> PhanQuyens { get; set; }
         public List<PhanQuyen> PhanQuyen_DS()
         {
-            return PhanQuyens.FromSqlRaw("EXEC PhanQuyen_DS").ToList();
+            var dsPhanQuyen = PhanQuyens.FromSqlRaw("EXEC PhanQuyen_DS").ToList();
+            foreach (var item in dsPhanQuyen)
+            {
+                item.Quyen = Quyen_CT(item.MaQuyen);
+                item.NhanVien = NhanVien_CT(item.MaNV);
+            }
+            return dsPhanQuyen;
         }
         public PhanQuyen? PhanQuyen_CT(byte MaQuyen, byte MaNV)
         {
@@ -475,7 +522,13 @@ namespace WebQLBH.Data
                 new Microsoft.Data.SqlClient.SqlParameter("@MaQuyen", MaQuyen),
                 new Microsoft.Data.SqlClient.SqlParameter("@MaNV", MaNV)
             };
-            return PhanQuyens.FromSqlRaw("EXEC PhanQuyen_CT @MaQuyen, @MaNV", p).ToList().FirstOrDefault();
+            var phanQuyen = PhanQuyens.FromSqlRaw("EXEC PhanQuyen_CT @MaQuyen, @MaNV", p).ToList().FirstOrDefault();
+            if (phanQuyen != null)
+            {
+                phanQuyen.Quyen = Quyen_CT(phanQuyen.MaQuyen);
+                phanQuyen.NhanVien = NhanVien_CT(phanQuyen.MaNV);
+            }
+            return phanQuyen;
         }
         public int PhanQuyen_Them(PhanQuyen pq)
         {
@@ -515,7 +568,12 @@ namespace WebQLBH.Data
         public DbSet <NhaCC> NhaCCs { get; set; }
         public List<NhaCC> NhaCC_DS()
         {
-            return NhaCCs.FromSqlRaw("EXEC NhaCC_DS").ToList();
+            var dsNhaCC = NhaCCs.FromSqlRaw("EXEC NhaCC_DS").ToList();
+            foreach (var item in dsNhaCC)
+            {
+                item.XaPhuong = XaPhuong_CT(item.MaXP);
+            }
+            return dsNhaCC;
         }
         public NhaCC? NhaCC_CT(short MaNCC)
         {
@@ -523,7 +581,12 @@ namespace WebQLBH.Data
             {
                 new Microsoft.Data.SqlClient.SqlParameter("@MaNCC", MaNCC)
             };
-            return NhaCCs.FromSqlRaw("EXEC NhaCC_CT @MaNCC", p).ToList().FirstOrDefault();
+            var nhaCC = NhaCCs.FromSqlRaw("EXEC NhaCC_CT @MaNCC", p).ToList().FirstOrDefault();
+            if (nhaCC != null)
+            {
+                nhaCC.XaPhuong = XaPhuong_CT(nhaCC.MaXP);
+            }
+            return nhaCC;
         }
         public int NhaCC_Them(NhaCC ncc)
         {
@@ -570,7 +633,13 @@ namespace WebQLBH.Data
         public DbSet<DonMH> DonMHs { get; set; }
         public List<DonMH> DonMH_DS()
         {
-            return DonMHs.FromSqlRaw("EXEC DonMH_DS").ToList();
+            var dsDonMH = DonMHs.FromSqlRaw("EXEC DonMH_DS").ToList();
+            foreach (var item in dsDonMH)
+            {
+                item.NhanVien = NhanVien_CT(item.MaNV);
+                item.NhaCC = NhaCC_CT(item.MaNCC);
+            }
+            return dsDonMH;
         }
         public DonMH? DonMH_CT(string MaDMH)
         {
@@ -578,7 +647,13 @@ namespace WebQLBH.Data
             {
                 new Microsoft.Data.SqlClient.SqlParameter("@MaDMH", MaDMH)
             };
-            return DonMHs.FromSqlRaw("EXEC DonMH_CT @MaDMH", p).ToList().FirstOrDefault();
+            var donMH = DonMHs.FromSqlRaw("EXEC DonMH_CT @MaDMH", p).ToList().FirstOrDefault();
+            if (donMH != null)
+            {
+                donMH.NhanVien = NhanVien_CT(donMH.MaNV);
+                donMH.NhaCC = NhaCC_CT(donMH.MaNCC);
+            }
+            return donMH;
         }
         public int DonMH_Them(DonMH dmh)
         {
@@ -633,7 +708,13 @@ namespace WebQLBH.Data
         
         public List<CTMH> CTMH_DS()
         {
-            return CTMHs.FromSqlRaw("EXEC CTMH_DS").ToList();
+            var dsCTMH = CTMHs.FromSqlRaw("EXEC CTMH_DS").ToList();
+            foreach (var item in dsCTMH)
+            {
+                item.DonMH = DonMH_CT(item.MaDMH);
+                item.SanPham = SanPham_CT(item.MaSP);
+            }
+            return dsCTMH;
         }
         public CTMH? CTMH_CT(string MaDMH, string MaSP)
         {
@@ -642,7 +723,13 @@ namespace WebQLBH.Data
                 new Microsoft.Data.SqlClient.SqlParameter("@MaDMH", MaDMH),
                 new Microsoft.Data.SqlClient.SqlParameter("@MaSP", MaSP)
             };
-            return CTMHs.FromSqlRaw("EXEC CTMH_CT @MaDMH, @MaSP", p).ToList().FirstOrDefault();
+            var ctmh = CTMHs.FromSqlRaw("EXEC CTMH_CT @MaDMH, @MaSP", p).ToList().FirstOrDefault();
+            if (ctmh != null)
+            {
+                ctmh.DonMH = DonMH_CT(ctmh.MaDMH);
+                ctmh.SanPham = SanPham_CT(ctmh.MaSP);
+            }
+            return ctmh;
         }
         public int CTMH_Them(CTMH ctmh)
         {
@@ -687,7 +774,12 @@ namespace WebQLBH.Data
         public DbSet<KhachHang> KhachHangs { get; set; }
         public List<KhachHang> KhachHang_DS()
         {
-            return KhachHangs.FromSqlRaw("EXEC KhachHang_DS").ToList();
+            var dsKhachHang = KhachHangs.FromSqlRaw("EXEC KhachHang_DS").ToList();
+            foreach (var item in dsKhachHang)
+            {
+                item.XaPhuong = XaPhuong_CT(item.MaXP);
+            }
+            return dsKhachHang;
         }
         public KhachHang? KhachHang_CT(short MaKH)
         {
@@ -695,7 +787,12 @@ namespace WebQLBH.Data
             {
                 new Microsoft.Data.SqlClient.SqlParameter("@MaKH", MaKH)
             };
-            return KhachHangs.FromSqlRaw("EXEC KhachHang_CT @MaKH", p).ToList().FirstOrDefault();
+            var khachHang = KhachHangs.FromSqlRaw("EXEC KhachHang_CT @MaKH", p).ToList().FirstOrDefault();
+            if (khachHang != null)
+            {
+                khachHang.XaPhuong = XaPhuong_CT(khachHang.MaXP);
+            }
+            return khachHang;
         }
         public int KhachHang_Them(KhachHang kh)
         {
@@ -746,7 +843,14 @@ namespace WebQLBH.Data
         public DbSet <DonBH> DonBHs { get; set; }
         public List<DonBH> DonBH_DS()
         {
-            return DonBHs.FromSqlRaw("EXEC DonBH_DS").ToList();
+            var dsDonBH = DonBHs.FromSqlRaw("EXEC DonBH_DS").ToList();
+            foreach (var item in dsDonBH)
+            {
+                item.XaPhuong = XaPhuong_CT(item.MaXP);
+                item.NhanVien = NhanVien_CT(item.MaNV);
+                item.KhachHang = KhachHang_CT(item.MaKH);
+            }
+            return dsDonBH;
         }
         public DonBH? DonBH_CT(string MaDBH)
         {
@@ -754,7 +858,14 @@ namespace WebQLBH.Data
             {
                 new Microsoft.Data.SqlClient.SqlParameter("@MaDBH", MaDBH)
             };
-            return DonBHs.FromSqlRaw("EXEC DonBH_CT @MaDBH", p).ToList().FirstOrDefault(); 
+            var donBH = DonBHs.FromSqlRaw("EXEC DonBH_CT @MaDBH", p).ToList().FirstOrDefault();
+            if (donBH != null)
+            {
+                donBH.XaPhuong = XaPhuong_CT(donBH.MaXP);
+                donBH.NhanVien = NhanVien_CT(donBH.MaNV);
+                donBH.KhachHang = KhachHang_CT(donBH.MaKH);
+            }
+            return donBH;
         }
         public int DonBH_Them(DonBH dbh)
         {
@@ -803,7 +914,13 @@ namespace WebQLBH.Data
         public DbSet<CTBH> CTBHs { get; set; }
         public List<CTBH> CTBH_DS()
         {
-            return CTBHs.FromSqlRaw("EXEC CTBH_DS").ToList();
+            var dsCTBH = CTBHs.FromSqlRaw("EXEC CTBH_DS").ToList();
+            foreach (var item in dsCTBH)
+            {
+                item.DonBH = DonBH_CT(item.MaDBH);
+                item.SanPham = SanPham_CT(item.MaSP);
+            }
+            return dsCTBH;
         }
         public CTBH? CTBH_CT(string MaDBH, string MaSP)
         {
@@ -812,7 +929,13 @@ namespace WebQLBH.Data
                 new Microsoft.Data.SqlClient.SqlParameter("@MaDBH", MaDBH),
                 new Microsoft.Data.SqlClient.SqlParameter("@MaSP", MaSP)
             };
-            return CTBHs.FromSqlRaw("EXEC CTBH_CT @MaDBH, @MaSP", p).ToList().FirstOrDefault();
+            var ctbh = CTBHs.FromSqlRaw("EXEC CTBH_CT @MaDBH, @MaSP", p).ToList().FirstOrDefault();
+            if (ctbh != null)
+            {
+                ctbh.DonBH = DonBH_CT(ctbh.MaDBH);
+                ctbh.SanPham = SanPham_CT(ctbh.MaSP);
+            }
+            return ctbh;
         }
 
         public int CTBH_Them(CTBH ctbh)

@@ -1,96 +1,88 @@
-
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-using WebQLBH.Models;
 using WebQLBH.Data;
+using WebQLBH.Models;
 
-public class XaPhuongsController : Controller
+namespace WebQLBH.Controllers
 {
-    private readonly AppDbContext _context;
-
-    public XaPhuongsController(AppDbContext context)
+    public class XaPhuongsController : Controller
     {
-        _context = context;
-    }
+        private readonly AppDbContext _context;
 
-    // GET: XAPHUONGS
-    public async Task<IActionResult> Index()    
-    {
-        var dsXaPhuong = _context.XaPhuong_DS().ToList();
-        var dsTinh = _context.Tinh_DS().ToList();
-
-        // Tự động ghép thông tin Tinh tương ứng với MaTinh
-        foreach (var item in dsXaPhuong)
+        public XaPhuongsController(AppDbContext context)
         {
-            item.Tinh = dsTinh.FirstOrDefault(t => t.MaTinh == item.MaTinh);
+            _context = context;
         }
 
-        return View(dsXaPhuong);
-    }
+        // GET: XaPhuongs
+        public async Task<IActionResult> Index()
+        {
+            return View(_context.XaPhuong_DS());
+        }
 
-    // GET: XAPHUONGS/Details/5
-    public async Task<IActionResult> Details(XaPhuong xp)
-    {
-        var dsXaPhuong = _context.XaPhuong_CT(xp.MaXP);
-        var dsTinh = _context.Tinh_CT(dsXaPhuong.MaTinh);
-        return View(dsXaPhuong);
-    }
+        // GET: XaPhuongs/Details/5
+        public async Task<IActionResult> Details(XaPhuong xp)
+        {
+            return View(_context.XaPhuong_CT(xp.MaXP));
+        }
 
-    // GET: XAPHUONGS/Create
-    public IActionResult Create()
-    {
-        return View();
-    }
+        // GET: XaPhuongs/Create
+        public IActionResult Create()
+        {
+            return View();
+        }
 
-    // POST: XAPHUONGS/Create
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
-    [HttpPost]
-    [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create([Bind("MaXP,TenXP,MaTinh")] XaPhuong xp)
-    {
-        _context.XaPhuong_Them(xp);
-        return RedirectToAction(nameof(Index));
-    }
+        // POST: XaPhuongs/Create
+        // To protect from overposting attacks, enable the specific properties you want to bind to.
+        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create([Bind("MaXP,TenXP,MaTinh")] XaPhuong xp)
+        {
+            _context.XaPhuong_Them(xp);
+            return RedirectToAction(nameof(Index));
+        }
 
-    // GET: XAPHUONGS/Edit/5
-    public async Task<IActionResult> Edit(XaPhuong xp)
-    {
-        var dsXaPhuong = _context.XaPhuong_CT(xp.MaXP);
-        var dsTinh = _context.Tinh_CT(dsXaPhuong.MaTinh);
-        return View(dsXaPhuong);
-    }
+        // GET: XaPhuongs/Edit/5
+        public async Task<IActionResult> Edit(XaPhuong xp)
+        {
+            return View(_context.XaPhuong_CT(xp.MaXP));
+        }
 
-    // POST: XAPHUONGS/Edit/5
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
-    [HttpPost]
-    [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(string? Id, [Bind("MaXP,TenXP,MaTinh")] XaPhuong xp)
-    {
-        _context.XaPhuong_Sua(xp);
-        return RedirectToAction(nameof(Index));
-    }
+        // POST: XaPhuongs/Edit/5
+        // To protect from overposting attacks, enable the specific properties you want to bind to.
+        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit(string? Id, [Bind("MaXP,TenXP,MaTinh")] XaPhuong xp)
+        {
+            _context.XaPhuong_Sua(xp);
+            return RedirectToAction(nameof(Index));
+        }
 
-    // GET: XAPHUONGS/Delete/5
-    public async Task<IActionResult> Delete(XaPhuong xp)
-    {
-        var dsXaPhuong = _context.XaPhuong_CT(xp.MaXP);
-        var dsTinh = _context.Tinh_CT(dsXaPhuong.MaTinh);
-        return View(dsXaPhuong);
-    }
+        // GET: XaPhuongs/Delete/5
+        public async Task<IActionResult> Delete(XaPhuong xp)
+        {
+            return View(_context.XaPhuong_CT(xp.MaXP));
+        }
 
-    // POST: XAPHUONGS/Delete/5
-    [HttpPost, ActionName("Delete")]
-    [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteConfirmed(XaPhuong xp)
-    {
-        _context.XaPhuong_Xoa(xp.MaXP);
-        return RedirectToAction(nameof(Index));
-    }
+        // POST: XaPhuongs/Delete/5
+        [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteConfirmed(XaPhuong xp)
+        {
+            _context.XaPhuong_Xoa(xp.MaXP);
+            return RedirectToAction(nameof(Index));
+        }
 
-    private bool XaPhuongExists(string? maxp)
-    {
-        return _context.XaPhuongs.Any(e => e.MaXP == maxp);
+        private bool XaPhuongExists(string? maxp)
+        {
+            return _context.XaPhuongs.Any(e => e.MaXP == maxp);
+        }
     }
 }

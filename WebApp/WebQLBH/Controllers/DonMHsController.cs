@@ -1,102 +1,88 @@
-
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-using WebQLBH.Models;
 using WebQLBH.Data;
+using WebQLBH.Models;
 
-public class DonMHsController : Controller
+namespace WebQLBH.Controllers
 {
-    private readonly AppDbContext _context;
-
-    public DonMHsController(AppDbContext context)
+    public class DonMHsController : Controller
     {
-        _context = context;
-    }
+        private readonly AppDbContext _context;
 
-    // GET: DONMHS
-    public async Task<IActionResult> Index()    
-    {
-        var dsDonMH = _context.DonMH_DS();
-        var dsNhanVien = _context.NhanVien_DS().ToList();
-        var dsNhaCC = _context.NhaCC_DS().ToList();
-
-        // Tự động ghép thông tin Tinh tương ứng với MaTinh
-        foreach (var item in dsDonMH)
+        public DonMHsController(AppDbContext context)
         {
-            item.NhanVien = dsNhanVien.FirstOrDefault(n => n.MaNV == item.MaNV);
-            item.NhaCC = dsNhaCC.FirstOrDefault(n => n.MaNCC == item.MaNCC);
+            _context = context;
         }
 
-        return View(dsDonMH);
-    }
+        // GET: DonMHs
+        public async Task<IActionResult> Index()
+        {
+            return View(_context.DonMH_DS());
+        }
 
-    // GET: DONMHS/Details/5
-    public async Task<IActionResult> Details(DonMH dmh)
-    {
-        var dsDonMH = _context.DonMH_CT(dmh.MaDMH);
-        dsDonMH.NhanVien = _context.NhanVien_CT(dsDonMH.MaNV);
-        dsDonMH.NhaCC = _context.NhaCC_CT(dsDonMH.MaNCC);
-        return View(dsDonMH);
-    }
+        // GET: DonMHs/Details/5
+        public async Task<IActionResult> Details(DonMH dmh)
+        {
+            return View(_context.DonMH_CT(dmh.MaDMH));
+        }
 
-    // GET: DONMHS/Create
-    public IActionResult Create()
-    {
-        return View();
-    }
+        // GET: DonMHs/Create
+        public IActionResult Create()
+        {
+            return View();
+        }
 
-    // POST: DONMHS/Create
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
-    [HttpPost]
-    [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create([Bind("MaDMH,NgayDat,NgayGiao,MaNV,MaNCC")] DonMH dmh)
-    {
-        _context.DonMH_Them(dmh);
-        return RedirectToAction(nameof(Index));
-    }
+        // POST: DonMHs/Create
+        // To protect from overposting attacks, enable the specific properties you want to bind to.
+        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create([Bind("MaDMH,NgayDat,NgayGiao,MaNV,MaNCC")] DonMH dmh)
+        {
+            _context.DonMH_Them(dmh);
+            return RedirectToAction(nameof(Index));
+        }
 
-    // GET: DONMHS/Edit/5
-    public async Task<IActionResult> Edit(DonMH dmh)
-    {
-        var dsDonMH = _context.DonMH_CT(dmh.MaDMH);
-        dsDonMH.NhanVien = _context.NhanVien_CT(dsDonMH.MaNV);
-        dsDonMH.NhaCC = _context.NhaCC_CT(dsDonMH.MaNCC);
-        return View(dsDonMH);
-    }
+        // GET: DonMHs/Edit/5
+        public async Task<IActionResult> Edit(DonMH dmh)
+        {
+            return View(_context.DonMH_CT(dmh.MaDMH));
+        }
 
-    // POST: DONMHS/Edit/5
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
-    [HttpPost]
-    [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(string? Id, [Bind("MaDMH,NgayDat,NgayGiao,MaNV,MaNCC")] DonMH dmh)
-    {
-        _context.DonMH_Sua(dmh);
-        return RedirectToAction(nameof(Index));
-    }
+        // POST: DonMHs/Edit/5
+        // To protect from overposting attacks, enable the specific properties you want to bind to.
+        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit(string? Id, [Bind("MaDMH,NgayDat,NgayGiao,MaNV,MaNCC")] DonMH dmh)
+        {
+            _context.DonMH_Sua(dmh);
+            return RedirectToAction(nameof(Index));
+        }
 
-    // GET: DONMHS/Delete/5
-    public async Task<IActionResult> Delete(DonMH dmh)
-    {
-        var dsDonMH = _context.DonMH_CT(dmh.MaDMH);
-        dsDonMH.NhanVien = _context.NhanVien_CT(dsDonMH.MaNV);
-        dsDonMH.NhaCC = _context.NhaCC_CT(dsDonMH.MaNCC);
-        return View(dsDonMH);
+        // GET: DonMHs/Delete/5
+        public async Task<IActionResult> Delete(DonMH dmh)
+        {
+            return View(_context.DonMH_CT(dmh.MaDMH));
+        }
 
-    }
+        // POST: DonMHs/Delete/5
+        [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteConfirmed(DonMH dmh)
+        {
+            _context.DonMH_Xoa(dmh.MaDMH);
+            return RedirectToAction(nameof(Index));
+        }
 
-    // POST: DONMHS/Delete/5
-    [HttpPost, ActionName("Delete")]
-    [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteConfirmed(DonMH dmh)
-    {
-        _context.DonMH_Xoa(dmh.MaDMH);
-        return RedirectToAction(nameof(Index));
-    }
-
-    private bool DonMHExists(string? madmh)
-    {
-        return _context.DonMHs.Any(e => e.MaDMH == madmh);
+        private bool DonMHExists(string? madmh)
+        {
+            return _context.DonMHs.Any(e => e.MaDMH == madmh);
+        }
     }
 }

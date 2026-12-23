@@ -1,4 +1,10 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
 using WebQLBH.Data;
 using WebQLBH.Models;
 
@@ -16,26 +22,13 @@ namespace WebQLBH.Controllers
         // GET: CTBHs
         public async Task<IActionResult> Index()
         {
-            var dsCTBH = _context.CTBH_DS();
-            var dsSanPham = _context.SanPham_DS().ToList();
-            var dsDonBH = _context.DonBH_DS().ToList();
-
-            foreach (var item in dsCTBH)
-            {
-                item.SanPham = dsSanPham.FirstOrDefault(sp => sp.MaSP == item.MaSP);
-                item.DonBH = dsDonBH.FirstOrDefault(db => db.MaDBH == item.MaDBH);
-            }
-
-            return View(dsCTBH);
+            return View(_context.CTBH_DS());
         }
 
         // GET: CTBHs/Details
         public async Task<IActionResult> Details(CTBH ctbh)
         {
-            var dsCTBH = _context.CTBH_CT(ctbh.MaDBH, ctbh.MaSP);
-            var dsSanPham = _context.SanPham_CT(dsCTBH.MaSP);
-            var dsDonBH = _context.DonBH_CT(dsCTBH.MaDBH);
-            return View(dsCTBH);
+            return View(_context.CTBH_CT(ctbh.MaDBH, ctbh.MaSP));
         }
 
         // GET: CTBHs/Create
@@ -52,13 +45,11 @@ namespace WebQLBH.Controllers
             _context.CTBH_Them(ctbh);
             return RedirectToAction(nameof(Index));
         }
+
         // GET: CTBHs/Edit
         public async Task<IActionResult> Edit(string MaDBH, string MaSP)
         {
-            var dsCTBH = _context.CTBH_CT(MaDBH, MaSP);
-            var dsSanPham = _context.SanPham_CT(dsCTBH.MaSP);
-            var dsDonBH = _context.DonBH_CT(dsCTBH.MaDBH);
-            return View(dsCTBH);
+            return View(_context.CTBH_CT(MaDBH, MaSP));
         }
 
         // POST: CTBHs/Edit
@@ -69,14 +60,13 @@ namespace WebQLBH.Controllers
             _context.CTBH_Sua(ctbh);
             return RedirectToAction(nameof(Index));
         }
+
         // GET: CTBHs/Delete
         public async Task<IActionResult> Delete(CTBH ctbh)
         {
-            var dsCTBH = _context.CTBH_CT(ctbh.MaDBH, ctbh.MaSP);
-            var dsSanPham = _context.SanPham_CT(dsCTBH.MaSP);
-            var dsDonMH = _context.DonMH_CT(dsCTBH.MaDBH);
-            return View(dsCTBH);
+            return View(_context.CTBH_CT(ctbh.MaDBH, ctbh.MaSP));
         }
+
         // POST: CTBHs/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
@@ -85,6 +75,7 @@ namespace WebQLBH.Controllers
             _context.CTBH_Xoa(ctbh.MaDBH, ctbh.MaSP);
             return RedirectToAction(nameof(Index));
         }
+
         private bool CTBHExists(string madbh, string mass)
         {
             return _context.CTBHs.Any(e => e.MaDBH == madbh && e.MaSP == mass);

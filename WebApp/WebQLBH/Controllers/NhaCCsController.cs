@@ -1,96 +1,88 @@
-
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-using WebQLBH.Models;
 using WebQLBH.Data;
+using WebQLBH.Models;
 
-public class NhaCCsController : Controller
+namespace WebQLBH.Controllers
 {
-    private readonly AppDbContext _context;
-
-    public NhaCCsController(AppDbContext context)
+    public class NhaCCsController : Controller
     {
-        _context = context;
-    }
+        private readonly AppDbContext _context;
 
-    // GET: NHACCS
-    public async Task<IActionResult> Index()    
-    {
-        var dsNhaCC = _context.NhaCC_DS().ToList();
-        var dsXaPhuong = _context.XaPhuong_DS().ToList();
-
-        // Tự động ghép thông tin Tinh tương ứng với MaTinh
-        foreach (var item in dsNhaCC)
+        public NhaCCsController(AppDbContext context)
         {
-            item.XaPhuong = dsXaPhuong.FirstOrDefault(x => x.MaXP == item.MaXP);
+            _context = context;
         }
 
-        return View(dsNhaCC);
-    }
+        // GET: NhaCCs
+        public async Task<IActionResult> Index()
+        {
+            return View(_context.NhaCC_DS());
+        }
 
-    // GET: NHACCS/Details/5
-    public async Task<IActionResult> Details(NhaCC ncc)
-    {
-        var dsNhaCC = _context.NhaCC_CT(ncc.MaNCC);
-        dsNhaCC.XaPhuong = _context.XaPhuong_CT(dsNhaCC.MaXP);
-        return View(dsNhaCC);
-    }
+        // GET: NhaCCs/Details/5
+        public async Task<IActionResult> Details(NhaCC ncc)
+        {
+            return View(_context.NhaCC_CT(ncc.MaNCC));
+        }
 
-    // GET: NHACCS/Create
-    public IActionResult Create()
-    {
-        return View();
-    }
+        // GET: NhaCCs/Create
+        public IActionResult Create()
+        {
+            return View();
+        }
 
-    // POST: NHACCS/Create
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
-    [HttpPost]
-    [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create([Bind("MaNCC,TenNCC,DienThoai,Email,DiaChi,MaXP")] NhaCC ncc)
-    {
-        _context.NhaCC_Them(ncc);
-        return RedirectToAction(nameof(Index));
-    }
+        // POST: NhaCCs/Create
+        // To protect from overposting attacks, enable the specific properties you want to bind to.
+        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create([Bind("MaNCC,TenNCC,DienThoai,Email,DiaChi,MaXP")] NhaCC ncc)
+        {
+            _context.NhaCC_Them(ncc);
+            return RedirectToAction(nameof(Index));
+        }
 
-    // GET: NHACCS/Edit/5
-    public async Task<IActionResult> Edit(NhaCC ncc)
-    {
-        var dsNhaCC = _context.NhaCC_CT(ncc.MaNCC);
-        dsNhaCC.XaPhuong = _context.XaPhuong_CT(dsNhaCC.MaXP);
-        return View(dsNhaCC);
-    }
+        // GET: NhaCCs/Edit/5
+        public async Task<IActionResult> Edit(NhaCC ncc)
+        {
+            return View(_context.NhaCC_CT(ncc.MaNCC));
+        }
 
-    // POST: NHACCS/Edit/5
-    // To protect from overposting attacks, enable the specific properties you want to bind to.
-    // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
-    [HttpPost]
-    [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(short? Id, [Bind("MaNCC,TenNCC,DienThoai,Email,DiaChi,MaXP")] NhaCC ncc)
-    {
-        _context.NhaCC_Sua(ncc);
-        return RedirectToAction(nameof(Index));
-    }
+        // POST: NhaCCs/Edit/5
+        // To protect from overposting attacks, enable the specific properties you want to bind to.
+        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit(short? Id, [Bind("MaNCC,TenNCC,DienThoai,Email,DiaChi,MaXP")] NhaCC ncc)
+        {
+            _context.NhaCC_Sua(ncc);
+            return RedirectToAction(nameof(Index));
+        }
 
-    // GET: NHACCS/Delete/5
-    public async Task<IActionResult> Delete(NhaCC ncc)
-    {
-        var dsNhaCC = _context.NhaCC_CT(ncc.MaNCC);
-        dsNhaCC.XaPhuong = _context.XaPhuong_CT(dsNhaCC.MaXP);
-        return View(dsNhaCC);
-    }
+        // GET: NhaCCs/Delete/5
+        public async Task<IActionResult> Delete(NhaCC ncc)
+        {
+            return View(_context.NhaCC_CT(ncc.MaNCC));
+        }
 
-    // POST: NHACCS/Delete/5
-    [HttpPost, ActionName("Delete")]
-    [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteConfirmed(NhaCC ncc)
-    {
-        _context.NhaCC_Xoa(ncc.MaNCC);
-        return RedirectToAction(nameof(Index));
-    }
+        // POST: NhaCCs/Delete/5
+        [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteConfirmed(NhaCC ncc)
+        {
+            _context.NhaCC_Xoa(ncc.MaNCC);
+            return RedirectToAction(nameof(Index));
+        }
 
-    private bool NhaCCExists(short? mancc)
-    {
-        return _context.NhaCCs.Any(e => e.MaNCC == mancc);
+        private bool NhaCCExists(short? mancc)
+        {
+            return _context.NhaCCs.Any(e => e.MaNCC == mancc);
+        }
     }
 }
